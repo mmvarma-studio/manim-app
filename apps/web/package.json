@@ -1,0 +1,53 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp build",
+    "serve": "vp preview",
+    "check-types": "vp build && tsc --noEmit",
+    "dev:bare": "vp dev",
+    "env:generate": "varlock codegen"
+  },
+  "dependencies": {
+    "@libsql/client": "catalog:",
+    "@manim-app/api": "workspace:*",
+    "@manim-app/auth": "workspace:*",
+    "@manim-app/db": "workspace:*",
+    "@manim-app/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router-ssr-query": "^1.167.3",
+    "@tanstack/react-start": "^1.170.1",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "@trpc/tanstack-react-query": "^11.36.15",
+    "better-auth": "catalog:",
+    "libsql": "catalog:",
+    "lucide-react": "catalog:",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sonner": "catalog:",
+    "tailwindcss": "catalog:",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@manim-app/config": "workspace:*",
+    "@manim-app/infra": "workspace:*",
+    "@tanstack/react-query-devtools": "^5.108.7",
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "catalog:",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "web-vitals": "^6.2.3"
+  }
+}
