@@ -25,12 +25,10 @@ import {
   cancelRendererJob,
   checkRendererHealth,
   deleteRendererJob,
-  dispatchGitHubActionsJob,
   getMissingRendererConfigKeys,
   getRendererJob,
   getRendererScenes,
   submitRendererJob,
-  type RendererConfig,
 } from "../renderer-client";
 
 const ACTIVE_STATUSES = new Set([
@@ -46,7 +44,7 @@ const ACTIVE_STATUSES = new Set([
 
 type JobRow = typeof animationJob.$inferSelect;
 
-function serializeJob(row: JobRow, backend: RendererConfig["backend"] = "local") {
+function serializeJob(row: JobRow) {
   let warnings: ParseWarning[] = [];
   try {
     warnings = JSON.parse(row.warningsJson) as ParseWarning[];
@@ -64,14 +62,6 @@ function serializeJob(row: JobRow, backend: RendererConfig["backend"] = "local")
     sceneIr = null;
   }
 
-  const useBrowserPlayer =
-    backend === "browser" ||
-    (row.status === "completed" &&
-      Boolean(sceneIr) &&
-      backend !== "local" &&
-      backend !== "github_actions" &&
-      backend !== "cloudflare_containers");
-
   return {
     id: row.id,
     prompt: row.prompt,
@@ -83,15 +73,14 @@ function serializeJob(row: JobRow, backend: RendererConfig["backend"] = "local")
     summary: row.summary,
     warnings,
     sceneIr,
-    renderMode: useBrowserPlayer ? ("browser" as const) : ("server" as const),
+    renderMode: "server" as const,
     errorMessage: row.errorMessage,
     durationSec: row.durationSec,
     width: row.width,
     height: row.height,
     fps: row.fps,
-    videoUrl: row.status === "completed" && !useBrowserPlayer ? `/api/videos/${row.id}` : null,
-    downloadUrl:
-      row.status === "completed" && !useBrowserPlayer ? `/api/videos/${row.id}?download=1` : null,
+    videoUrl: row.status === "completed" ? `/api/videos/${row.id}` : null,
+    downloadUrl: row.status === "completed" ? `/api/videos/${row.id}?download=1` : null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     completedAt: row.completedAt,
@@ -100,18 +89,14 @@ function serializeJob(row: JobRow, backend: RendererConfig["backend"] = "local")
 
 async function reconcileJob(
   db: Parameters<typeof publicProcedure.query>[0] extends never ? never : any,
-  renderer: RendererConfig,
+  renderer: Parameters<typeof getRendererJob>[0],
   row: JobRow,
 ): Promise<JobRow> {
   if (!ACTIVE_STATUSES.has(row.status)) {
     return row;
   }
-  if (
-    renderer.backend === "github_actions" ||
-    renderer.backend === "cloudflare_containers" ||
-    renderer.backend === "browser"
-  ) {
-    // Async cloud backends update D1 directly; browser mode completes instantly with SceneIR.
+  if (renderer.backend === "cloudflare_containers") {
+    // Async cloud backend updates D1 directly.
     return row;
   }
 
@@ -236,7 +221,7 @@ export const jobsRouter = router({
       if (missingConfig.length > 0) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
-          message: `GitHub Actions renderer is not configured. Missing: ${missingConfig.join(", ")}. Run setup-github-renderer.ps1 and redeploy.`,
+          message: `Renderer is not configured. Missing: ${missingConfig.join(", ")}.`,
         });
       }
 
@@ -267,8 +252,8 @@ export const jobsRouter = router({
         prompt: trimmed,
         category: input.category ?? (plan.ok ? plan.sceneIR.category : "educational"),
         preset: input.preset,
-        status: ctx.renderer.backend === "browser" ? "completed" : "queued",
-        progress: ctx.renderer.backend === "browser" ? 100 : 0,
+        status: "queued",
+        progress: 0,
         title,
         summary,
         sceneIrJson: JSON.stringify(plan.ok ? plan.sceneIR : { prompt: trimmed }),
@@ -277,45 +262,37 @@ export const jobsRouter = router({
         width: presetRes.width,
         height: presetRes.height,
         fps: presetRes.fps,
-        completedAt: ctx.renderer.backend === "browser" ? new Date() : null,
+        completedAt: null,
       });
 
-      if (ctx.renderer.backend !== "browser") {
-        try {
-          if (ctx.renderer.backend === "cloudflare_containers") {
-            if (!ctx.renderer.renderQueue) {
-              throw new Error("RENDER_QUEUE binding is not configured on this Worker.");
-            }
-            await ctx.renderer.renderQueue.send({
-              jobId,
-              enqueuedAt: Date.now(),
-            });
-          } else if (ctx.renderer.backend === "github_actions") {
-            await dispatchGitHubActionsJob(ctx.renderer, jobId, {
-              resolution: presetRes.resolution,
-              fps: presetRes.fps,
-              style: input.category ?? "educational",
-            });
-          } else {
-            await submitRendererJob(ctx.renderer, jobId, trimmed, {
-              resolution: presetRes.resolution,
-              fps: presetRes.fps,
-              style: input.category ?? "educational",
-              sceneIR: plan.ok ? plan.sceneIR : null,
-            });
+      try {
+        if (ctx.renderer.backend === "cloudflare_containers") {
+          if (!ctx.renderer.renderQueue) {
+            throw new Error("RENDER_QUEUE binding is not configured on this Worker.");
           }
-        } catch (err) {
-          const message =
-            err instanceof Error ? err.message : "Could not connect to FastAPI renderer service.";
-          await ctx.db
-            .update(animationJob)
-            .set({ status: "failed", errorMessage: message })
-            .where(eq(animationJob.id, jobId));
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: `Renderer unavailable: ${message}`,
+          await ctx.renderer.renderQueue.send({
+            jobId,
+            enqueuedAt: Date.now(),
+          });
+        } else {
+          await submitRendererJob(ctx.renderer, jobId, trimmed, {
+            resolution: presetRes.resolution,
+            fps: presetRes.fps,
+            style: input.category ?? "educational",
+            sceneIR: plan.ok ? plan.sceneIR : null,
           });
         }
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : "Could not connect to FastAPI renderer service.";
+        await ctx.db
+          .update(animationJob)
+          .set({ status: "failed", errorMessage: message })
+          .where(eq(animationJob.id, jobId));
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: `Renderer unavailable: ${message}`,
+        });
       }
 
       const [row] = await ctx.db
@@ -327,7 +304,7 @@ export const jobsRouter = router({
       if (!row) {
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Job record missing." });
       }
-      return serializeJob(row, ctx.renderer.backend);
+      return serializeJob(row);
     }),
 
   get: studioJobProcedure
@@ -344,7 +321,7 @@ export const jobsRouter = router({
       }
 
       const reconciled = await reconcileJob(ctx.db, ctx.renderer, row);
-      return serializeJob(reconciled, ctx.renderer.backend);
+      return serializeJob(reconciled);
     }),
 
   scenes: studioJobProcedure
@@ -356,12 +333,7 @@ export const jobsRouter = router({
         .where(and(eq(animationJob.id, input.id), eq(animationJob.userId, ctx.ownerId)))
         .limit(1);
 
-      if (
-        !row ||
-        ctx.renderer.backend === "github_actions" ||
-        ctx.renderer.backend === "cloudflare_containers" ||
-        ctx.renderer.backend === "browser"
-      ) {
+      if (!row || ctx.renderer.backend === "cloudflare_containers") {
         return [];
       }
       return getRendererScenes(ctx.renderer, row.id);
@@ -384,7 +356,7 @@ export const jobsRouter = router({
         ),
       );
 
-      return synced.map((row) => serializeJob(row, ctx.renderer.backend));
+      return synced.map((row) => serializeJob(row));
     }),
 
   cancel: studioJobProcedure
@@ -419,7 +391,7 @@ export const jobsRouter = router({
         .where(eq(animationJob.id, row.id))
         .limit(1);
 
-      return serializeJob(updated ?? row, ctx.renderer.backend);
+      return serializeJob(updated ?? row);
     }),
 
   delete: studioJobProcedure

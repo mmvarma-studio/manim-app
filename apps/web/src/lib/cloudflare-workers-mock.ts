@@ -13,11 +13,6 @@ export const env = {
   BETTER_AUTH_SECRET:
     process.env.BETTER_AUTH_SECRET ?? "local-dev-secret-change-me-in-production-123456",
   RENDER_BACKEND: process.env.RENDER_BACKEND ?? "local",
-  GITHUB_REPO: process.env.GITHUB_REPO ?? "",
-  GITHUB_WORKFLOW_FILE: process.env.GITHUB_WORKFLOW_FILE ?? "render-manim.yml",
-  GITHUB_REF: process.env.GITHUB_REF ?? "main",
-  GITHUB_TOKEN: process.env.GITHUB_TOKEN ?? "",
-  RENDER_WEBHOOK_SECRET: process.env.RENDER_WEBHOOK_SECRET ?? "",
   MANIM_SERVICE_URL: serviceUrl,
   MANIM_SERVICE_API_KEY: serviceApiKey,
   RENDERER_URL: serviceUrl,

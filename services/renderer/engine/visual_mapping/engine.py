@@ -57,6 +57,20 @@ CONCEPT_DEFAULTS: dict[str, tuple[str, list[str]]] = {
     "computer_processing": ("Computer Science", ["keyboard", "cpu", "monitor"]),
     "electricity": ("Physics", ["battery", "bulb"]),
     "classroom": ("Education", ["teacher", "student", "desk"]),
+    "time": ("Mathematics", ["clock"]),
+    "measurement": ("Mathematics", ["ruler", "balance_scale"]),
+    "balance": ("Mathematics", ["balance_scale"]),
+    "temperature": ("Science", ["thermometer", "beaker"]),
+    "magnetism": ("Physics", ["magnet"]),
+    "optics": ("Physics", ["prism", "sun"]),
+    "mechanics": ("Engineering", ["gear", "pendulum"]),
+    "chemistry_lab": ("Chemistry", ["beaker", "thermometer"]),
+    "travel": ("Everyday", ["airplane", "train"]),
+    "weather": ("Geography", ["sun", "cloud", "umbrella", "water_drop"]),
+    "finance": ("Mathematics", ["coin", "basket"]),
+    "nature_life": ("Biology", ["flower", "leaf", "bird"]),
+    "communication": ("Technology", ["phone", "laptop"]),
+    "safety": ("Everyday", ["traffic_light", "car"]),
     "comparison": ("General", ["circle", "square"]),
 }
 
@@ -80,6 +94,36 @@ def _extract_quantities(lower: str) -> list[int]:
 
 
 def _detect_concept(lower: str) -> str:
+    if _has_word(lower, ("thermometer", "temperature", "heat", "boiling", "freezing")):
+        return "temperature"
+    if _has_word(lower, ("magnet", "magnetic", "magnetism")):
+        return "magnetism"
+    if _has_word(lower, ("prism", "rainbow", "spectrum", "refraction")):
+        return "optics"
+    if _has_word(lower, ("gear", "gears", "pendulum", "machine", "engine")):
+        return "mechanics"
+    if _has_word(lower, ("beaker", "chemistry", "chemical", "experiment", "lab")):
+        return "chemistry_lab"
+    if _has_word(lower, ("clock", "time", "hour", "minute", "schedule")):
+        return "time"
+    if _has_word(lower, ("balance", "weigh", "weight", "scale", "heavy", "light")):
+        return "balance"
+    if _has_word(lower, ("ruler", "length", "measure", "measurement")):
+        return "measurement"
+    if _has_word(lower, ("rocket", "spaceship", "launch", "astronaut")):
+        return "solar_system"
+    if _has_word(lower, ("airplane", "plane", "flight", "train", "boat", "travel", "journey")):
+        return "travel"
+    if _has_word(lower, ("weather", "rain", "umbrella", "storm")):
+        return "weather"
+    if _has_word(lower, ("coin", "money", "price", "cost", "shop", "buy", "sell")):
+        return "finance"
+    if _has_word(lower, ("flower", "leaf", "bird", "fish", "nature", "animal")):
+        return "nature_life"
+    if _has_word(lower, ("traffic light", "stoplight", "signal", "safety")):
+        return "safety"
+    if _has_word(lower, ("phone", "laptop", "message", "email", "internet")):
+        return "communication"
     if _has_word(lower, ("water cycle", "evaporation", "condensation")):
         return "water_cycle"
     if _has_word(lower, ("solar system", "orbit", "planets", "planet")):

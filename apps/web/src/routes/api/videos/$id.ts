@@ -98,7 +98,7 @@ export const Route = createFileRoute("/api/videos/$id")({
           }
         }
 
-        const renderer = getRendererConfig(request);
+        const renderer = getRendererConfig();
         const headers: Record<string, string> = {};
         if (renderer.apiKey) {
           headers["X-Renderer-Api-Key"] = renderer.apiKey;

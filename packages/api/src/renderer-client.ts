@@ -1,39 +1,22 @@
 import type { JobStatus, SceneIR } from "@manim-app/scene-engine";
 
-export type RendererBackend = "local" | "github_actions" | "cloudflare_containers" | "browser";
+export type RendererBackend = "local" | "cloudflare_containers";
 
 export type RenderQueueProducer = {
   send: (body: { jobId: string; enqueuedAt?: number }) => Promise<void>;
-};
-
-export type GitHubActionsConfig = {
-  repo: string;
-  workflowFile: string;
-  ref: string;
-  token: string;
-  callbackUrl: string;
-  webhookSecret?: string;
 };
 
 export function getMissingRendererConfigKeys(cfg: RendererConfig): string[] {
   if (cfg.backend === "cloudflare_containers") {
     return cfg.renderQueue ? [] : ["RENDER_QUEUE"];
   }
-  if (cfg.backend !== "github_actions") return [];
-  const gh = cfg.github;
-  const missing: string[] = [];
-  if (!gh?.repo?.trim()) missing.push("GITHUB_REPO");
-  if (!gh?.token?.trim()) missing.push("GITHUB_TOKEN");
-  if (!gh?.webhookSecret?.trim()) missing.push("RENDER_WEBHOOK_SECRET");
-  if (!gh?.callbackUrl?.trim()) missing.push("BETTER_AUTH_URL");
-  return missing;
+  return [];
 }
 
 export type RendererConfig = {
   backend: RendererBackend;
   baseUrl: string;
   apiKey?: string;
-  github?: GitHubActionsConfig;
   renderQueue?: RenderQueueProducer;
 };
 
@@ -86,20 +69,6 @@ function normalizeBaseUrl(baseUrl: string): string {
 }
 
 export async function checkRendererHealth(cfg: RendererConfig): Promise<RendererHealth | null> {
-  if (cfg.backend === "browser") {
-    return {
-      status: "ok",
-      service: "browser-canvas",
-      latexAvailable: true,
-      ffmpegAvailable: false,
-      ffprobeAvailable: false,
-      activeRenders: 0,
-      queuedRenders: 0,
-      maxConcurrentRenders: 100,
-      totalJobs: 0,
-    };
-  }
-
   if (cfg.backend === "cloudflare_containers") {
     if (!cfg.renderQueue) return null;
     return {
@@ -115,23 +84,6 @@ export async function checkRendererHealth(cfg: RendererConfig): Promise<Renderer
     };
   }
 
-  if (cfg.backend === "github_actions") {
-    if (getMissingRendererConfigKeys(cfg).length > 0) {
-      return null;
-    }
-    return {
-      status: "ok",
-      service: `github-actions:${cfg.github!.repo}`,
-      latexAvailable: true,
-      ffmpegAvailable: true,
-      ffprobeAvailable: true,
-      activeRenders: 0,
-      queuedRenders: 0,
-      maxConcurrentRenders: 5,
-      totalJobs: 0,
-    };
-  }
-
   try {
     const res = await fetch(`${normalizeBaseUrl(cfg.baseUrl)}/health`, {
       method: "GET",
@@ -141,53 +93,6 @@ export async function checkRendererHealth(cfg: RendererConfig): Promise<Renderer
     return (await res.json()) as RendererHealth;
   } catch {
     return null;
-  }
-}
-
-export async function dispatchGitHubActionsJob(
-  cfg: RendererConfig,
-  jobId: string,
-  opts: {
-    resolution?: "480p" | "720p" | "1080p";
-    fps?: number;
-    style?: string;
-  } = {},
-): Promise<void> {
-  const missing = getMissingRendererConfigKeys(cfg);
-  if (missing.length > 0) {
-    throw new Error(
-      `GitHub Actions renderer is not configured. Missing: ${missing.join(", ")}. Run setup-github-renderer.ps1 and redeploy.`,
-    );
-  }
-  const gh = cfg.github!;
-
-  const workflow = gh.workflowFile || "render-manim.yml";
-  const url = `https://api.github.com/repos/${gh.repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${gh.token}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
-      "User-Agent": "manim-app-cloudflare-worker",
-    },
-    body: JSON.stringify({
-      ref: gh.ref || "main",
-      inputs: {
-        job_id: jobId,
-        callback_url: gh.callbackUrl,
-        resolution: opts.resolution ?? "480p",
-        fps: String(opts.fps ?? 15),
-        style: opts.style === "general" ? "general" : "educational",
-      },
-    }),
-    signal: AbortSignal.timeout(10000),
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`GitHub Actions dispatch failed (${res.status}): ${text.slice(0, 240)}`);
   }
 }
 

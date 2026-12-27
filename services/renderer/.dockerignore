@@ -9,6 +9,5 @@ work/*
 storage/*
 tests
 cli_milestone.py
-cli_render_job.py
 *.log
 .DS_Store

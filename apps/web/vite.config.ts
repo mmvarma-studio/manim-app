@@ -18,11 +18,6 @@ const SERVER_ONLY_DEV_ENV_KEYS = [
   "SITE_ACCESS_SESSION_TTL_HOURS",
   "LOCAL_SQLITE_URL",
   "RENDER_BACKEND",
-  "GITHUB_REPO",
-  "GITHUB_WORKFLOW_FILE",
-  "GITHUB_REF",
-  "GITHUB_TOKEN",
-  "RENDER_WEBHOOK_SECRET",
 ] as const;
 
 export default defineConfig(({ command, mode }) => {

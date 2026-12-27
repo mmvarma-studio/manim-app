@@ -1,17 +1,6 @@
 name: Build & Push Manim Renderer Container Image
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - "services/renderer/Dockerfile"
-      - "services/renderer/.dockerignore"
-      - "services/renderer/pyproject.toml"
-      - "services/renderer/uv.lock"
-      - "services/renderer/app/**"
-      - "services/renderer/engine/**"
-      - "services/renderer/assets/**"
-      - ".github/workflows/build-renderer-image.yml"
   workflow_dispatch:
     inputs:
       install_latex:

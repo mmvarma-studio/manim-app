@@ -62,11 +62,6 @@ export function getVideosBucket(): R2Bucket | undefined {
   return envAny?.VIDEOS_BUCKET;
 }
 
-export function getRenderWebhookSecret(): string {
-  const envAny = ENV as unknown as { RENDER_WEBHOOK_SECRET?: string };
-  return envAny?.RENDER_WEBHOOK_SECRET?.trim() ?? "";
-}
-
 export async function getSiteAccessSessionFromRequest(request: Request, database?: Database) {
   const db = database ?? (await getDb());
   const token = getSiteAccessCookieToken(request);

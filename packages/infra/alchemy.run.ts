@@ -45,16 +45,7 @@ export const web = Cloudflare.Website.Vite("web", {
     RENDER_QUEUE: renderQueue,
     BETTER_AUTH_SECRET: Config.Redacted("BETTER_AUTH_SECRET"),
     BETTER_AUTH_URL: Cloudflare.Worker.URL,
-    RENDER_BACKEND: process.env.RENDER_BACKEND ?? "browser",
-    GITHUB_REPO: process.env.GITHUB_REPO ?? "",
-    GITHUB_WORKFLOW_FILE: process.env.GITHUB_WORKFLOW_FILE ?? "render-manim.yml",
-    GITHUB_REF: process.env.GITHUB_REF ?? "master",
-    GITHUB_TOKEN: Config.Redacted("GITHUB_TOKEN").pipe(
-      Config.withDefault(Redacted.make("")),
-    ),
-    RENDER_WEBHOOK_SECRET: Config.Redacted("RENDER_WEBHOOK_SECRET").pipe(
-      Config.withDefault(Redacted.make("")),
-    ),
+    RENDER_BACKEND: process.env.RENDER_BACKEND ?? "local",
     MANIM_SERVICE_URL:
       process.env.MANIM_SERVICE_URL ?? process.env.RENDERER_URL ?? "http://127.0.0.1:8000",
     MANIM_SERVICE_API_KEY:

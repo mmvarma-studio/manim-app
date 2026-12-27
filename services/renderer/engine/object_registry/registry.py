@@ -93,7 +93,14 @@ class ObjectRegistry:
             mob.scale(overrides.get("scale", meta.default_scale))
             return mob
         builder = self._builders[obj_id]
-        return builder(**overrides)
+        try:
+            return builder(**overrides)
+        except TypeError:
+            scale_val = overrides.pop("scale", None)
+            mob = builder(**overrides)
+            if scale_val is not None:
+                mob.scale(scale_val)
+            return mob
 
     def _seed_defaults(self) -> None:
         specs: list[ObjectMetadata] = [
@@ -141,6 +148,37 @@ class ObjectRegistry:
             ObjectMetadata("square", "Square", "mathematics", ["squares"], ["geometry", "area", "perimeter", "transform"], bbox=(1.5, 1.5), default_color="#22C55E", available_actions=["appear", "draw", "move", "scale", "rotate", "transform", "highlight"]),
             ObjectMetadata("rectangle", "Rectangle", "mathematics", ["rectangles", "garden"], ["geometry", "area", "perimeter"], bbox=(2.1, 1.3), default_color="#22C55E", available_actions=["appear", "draw", "highlight", "scale"]),
             ObjectMetadata("triangle", "Triangle", "mathematics", ["triangles"], ["geometry", "pythagorean_theorem"], bbox=(1.8, 1.6), default_color="#3B82F6", available_actions=["appear", "draw", "rotate", "highlight"]),
+            # Everyday & Time (extended real-world catalog)
+            ObjectMetadata("clock", "Clock", "everyday", ["clocks", "time", "watch", "hour", "minute"], ["time", "measurement", "schedule"], bbox=(1.5, 1.5), default_color="#2563EB", components=["hour_hand", "minute_hand"], available_actions=["appear", "tick", "rotate", "highlight"]),
+            ObjectMetadata("coin", "Coin", "everyday", ["coins", "money", "rupee", "dollar", "currency", "price"], ["finance", "shopping", "probability", "addition"], bbox=(0.9, 0.9), default_color="#FACC15", available_actions=["appear", "count", "combine", "group", "highlight"]),
+            ObjectMetadata("bottle", "Bottle", "everyday", ["bottles", "cup", "glass", "jar", "flask"], ["volume", "measurement", "water_cycle"], bbox=(0.8, 1.5), default_color="#38BDF8", components=["liquid"], available_actions=["appear", "fill", "highlight"]),
+            ObjectMetadata("chair", "Chair", "everyday", ["chairs", "seat", "stool"], ["classroom", "workspace"], bbox=(0.9, 1.3), default_color="#D97706", available_actions=["appear", "highlight"]),
+            ObjectMetadata("ruler", "Ruler", "mathematics", ["rulers", "scale", "measure", "length", "cm"], ["measurement", "geometry", "perimeter"], bbox=(2.4, 0.5), default_color="#FACC15", available_actions=["appear", "highlight"]),
+            ObjectMetadata("balance_scale", "Balance Scale", "mathematics", ["balance", "weighing", "weight", "mass", "equality"], ["balance", "comparison", "measurement"], bbox=(2.6, 1.7), default_color="#475569", components=["beam", "left_pan", "right_pan"], available_actions=["appear", "tip", "compare", "highlight"]),
+            ObjectMetadata("umbrella", "Umbrella", "everyday", ["umbrellas", "parasol"], ["weather", "water_cycle"], bbox=(1.6, 1.4), default_color="#EF4444", available_actions=["appear", "highlight"]),
+            ObjectMetadata("school", "School", "everyday", ["schools", "college", "university"], ["classroom", "education"], bbox=(2.5, 2.2), default_color="#FEF3C7", available_actions=["appear", "highlight"]),
+            ObjectMetadata("phone", "Phone", "everyday", ["phones", "smartphone", "mobile", "cellphone"], ["communication", "computer_processing"], bbox=(0.8, 1.3), default_color="#1E293B", available_actions=["appear", "send_data", "highlight"]),
+            ObjectMetadata("laptop", "Laptop", "everyday", ["laptops", "notebook", "macbook", "pc"], ["communication", "computer_processing"], bbox=(2.2, 1.4), default_color="#334155", available_actions=["appear", "process", "send_data", "highlight"]),
+            # Vehicles & Infrastructure
+            ObjectMetadata("rocket", "Rocket", "vehicles", ["rockets", "spaceship", "shuttle", "missile"], ["solar_system", "travel", "motion", "gravity"], bbox=(1.4, 2.4), default_color="#F8FAFC", components=["flame"], available_actions=["appear", "launch", "move", "highlight"]),
+            ObjectMetadata("airplane", "Airplane", "vehicles", ["airplanes", "plane", "planes", "jet", "flight", "aircraft"], ["travel", "speed", "motion"], bbox=(2.4, 1.4), default_color="#FFFFFF", available_actions=["appear", "move", "follow_path", "highlight"]),
+            ObjectMetadata("train", "Train", "vehicles", ["trains", "locomotive", "railway", "metro"], ["travel", "speed", "motion"], bbox=(2.6, 1.5), default_color="#EF4444", components=["wheels"], available_actions=["appear", "drive", "move", "rotate_wheels", "highlight"]),
+            ObjectMetadata("boat", "Boat", "vehicles", ["boats", "ship", "sailboat", "yacht"], ["travel", "water_cycle", "motion"], bbox=(2.1, 1.8), default_color="#B45309", available_actions=["appear", "move", "highlight"]),
+            ObjectMetadata("traffic_light", "Traffic Light", "everyday", ["signal", "stoplight", "traffic"], ["safety", "road", "speed"], bbox=(0.8, 2.0), default_color="#1E293B", components=["red", "yellow", "green"], available_actions=["appear", "glow", "highlight"]),
+            # Nature & Life
+            ObjectMetadata("mountain", "Mountain", "science", ["mountains", "hill", "peak", "volcano"], ["water_cycle", "weather", "nature_life"], bbox=(2.5, 1.8), default_color="#64748B", available_actions=["appear", "highlight"]),
+            ObjectMetadata("water_drop", "Water Drop", "science", ["drop", "droplet", "raindrop", "water"], ["water_cycle", "weather"], bbox=(0.8, 1.1), default_color="#0EA5E9", available_actions=["appear", "fall", "rain", "highlight"]),
+            ObjectMetadata("flower", "Flower", "science", ["flowers", "rose", "blossom", "petal"], ["nature_life", "photosynthesis", "garden"], bbox=(1.1, 1.5), default_color="#EC4899", available_actions=["appear", "grow", "highlight"]),
+            ObjectMetadata("leaf", "Leaf", "science", ["leaves", "foliage"], ["nature_life", "photosynthesis"], bbox=(1.0, 0.8), default_color="#22C55E", available_actions=["appear", "grow", "fall", "highlight"]),
+            ObjectMetadata("bird", "Bird", "science", ["birds", "sparrow", "crow", "eagle"], ["nature_life", "travel"], bbox=(1.6, 1.0), default_color="#38BDF8", components=["wing"], available_actions=["appear", "move", "fly", "highlight"]),
+            ObjectMetadata("fish", "Fish", "science", ["fishes", "shark", "goldfish"], ["nature_life", "water_cycle"], bbox=(1.8, 0.9), default_color="#F97316", available_actions=["appear", "move", "highlight"]),
+            # Science & Engineering Lab
+            ObjectMetadata("thermometer", "Thermometer", "science", ["thermometers", "temperature", "heat", "temp", "fever"], ["temperature", "weather", "chemistry_lab"], bbox=(0.7, 1.8), default_color="#EF4444", components=["mercury", "bulb"], available_actions=["appear", "fill", "highlight"]),
+            ObjectMetadata("magnet", "Magnet", "science", ["magnets", "magnetic", "pole", "compass"], ["magnetism", "physics"], bbox=(1.3, 1.3), default_color="#EF4444", available_actions=["appear", "glow", "highlight"]),
+            ObjectMetadata("prism", "Prism", "science", ["prisms", "rainbow", "optics", "light", "spectrum"], ["optics", "physics"], bbox=(2.6, 1.4), default_color="#38BDF8", components=["beams"], available_actions=["appear", "glow", "highlight"]),
+            ObjectMetadata("gear", "Gear", "science", ["gears", "cog", "wheel", "machine", "engine"], ["mechanics", "engineering"], bbox=(1.3, 1.3), default_color="#64748B", available_actions=["appear", "rotate", "highlight"]),
+            ObjectMetadata("pendulum", "Pendulum", "science", ["pendulums", "swing", "oscillation"], ["mechanics", "gravity", "time"], bbox=(1.1, 1.7), default_color="#2563EB", components=["arm"], available_actions=["appear", "swing", "highlight"]),
+            ObjectMetadata("beaker", "Beaker", "science", ["beakers", "test tube", "potion", "chemical"], ["chemistry_lab", "science", "temperature"], bbox=(1.1, 1.3), default_color="#22C55E", available_actions=["appear", "fill", "glow", "highlight"]),
         ]
         for meta in specs:
             self.register(meta, BUILDER_MAP[meta.id])

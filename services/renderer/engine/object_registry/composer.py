@@ -96,7 +96,7 @@ class AutomaticObjectComposer:
                 components=bp["components"],
                 creation_method="composed",
             )
-            self.registry.register(meta, lambda **kw: _build_primitive_composite(key, bp["color"]))
+            self.registry.register(meta, lambda **kw: _build_primitive_composite(key, bp["color"], scale=kw.get("scale", 1.0)))
             return ComposeResult(ok=True, object_meta=meta, reason=f"Composed from blueprint: {bp['components']}")
 
         # Category-based primitive fallback only when category hint is explicit & meaningful
@@ -110,7 +110,7 @@ class AutomaticObjectComposer:
                 components=["primitive_body", "label"],
                 creation_method="composed",
             )
-            self.registry.register(meta, lambda **kw: _build_primitive_composite(key, "#38BDF8"))
+            self.registry.register(meta, lambda **kw: _build_primitive_composite(key, "#38BDF8", scale=kw.get("scale", 1.0)))
             return ComposeResult(ok=True, object_meta=meta, reason=f"Composed via {category_hint} primitive template.")
 
         return ComposeResult(
@@ -119,9 +119,9 @@ class AutomaticObjectComposer:
         )
 
 
-def _build_primitive_composite(label: str, color: str) -> Any:
+def _build_primitive_composite(label: str, color: str, scale: float = 1.0) -> Any:
     from manim import RoundedRectangle, Text, VGroup
 
-    body = RoundedRectangle(width=1.4, height=0.95, corner_radius=0.16, color=color, stroke_width=3).set_fill(color, opacity=0.35)
-    txt = Text(label.title()[:12], font_size=22, color="#F8FAFC").move_to(body.get_center())
-    return VGroup(body, txt)
+    body = RoundedRectangle(width=1.45, height=0.98, corner_radius=0.16, color=color, stroke_width=3).set_fill("#FFFFFF", opacity=0.96)
+    txt = Text(label.title()[:12], font_size=22, color="#0F172A", weight="BOLD").move_to(body.get_center())
+    return VGroup(body, txt).scale(scale)

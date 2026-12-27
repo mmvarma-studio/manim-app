@@ -28,8 +28,6 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import { BrowserVideoPlayer } from "@/components/browser-video-player";
-import { buildVisualStory } from "@/lib/visual-renderer/planner";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_auth/studio")({
@@ -371,27 +369,6 @@ function StudioPage() {
       ? `/api/videos/${selectedJob.id}?scene=${encodeURIComponent(selectedSceneId)}`
       : selectedJob?.videoUrl ?? null;
 
-  const visualStory = useMemo(() => {
-    if (!selectedJob || selectedJob.status !== "completed" || activePlayerSrc) {
-      return null;
-    }
-    return buildVisualStory(selectedJob.prompt, {
-      title: selectedJob.title,
-      width: selectedJob.width || 1280,
-      height: selectedJob.height || 720,
-      fps: selectedJob.fps || 30,
-    });
-  }, [
-    selectedJob?.id,
-    selectedJob?.prompt,
-    selectedJob?.title,
-    selectedJob?.width,
-    selectedJob?.height,
-    selectedJob?.fps,
-    selectedJob?.status,
-    activePlayerSrc,
-  ]);
-
   const isRendererOnline = rendererHealth.data?.online === true;
   const userName = session?.user.name ?? "ManimStudio";
   const userInitial = userName.charAt(0).toUpperCase();
@@ -703,28 +680,26 @@ function StudioPage() {
                 </div>
               )}
 
-              {/* HUGE Centered 16:9 Visual-First Object Animation (100% Cloudflare Free) */}
-              {selectedJob && visualStory && (
-                <div className="mx-auto w-full">
-                  <BrowserVideoPlayer
-                    key={selectedJob.id}
-                    story={visualStory}
-                    title={selectedJob.title}
-                    width={selectedJob.width || 1280}
-                    height={selectedJob.height || 720}
-                    fps={selectedJob.fps || 30}
-                  />
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-zinc-400">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-medium text-zinc-200">{selectedJob.title}</span>
-                      <span>·</span>
-                      <span>
-                        {selectedJob.width}×{selectedJob.height} @ {selectedJob.fps}fps
-                      </span>
-                      <span>·</span>
-                      <span className="text-emerald-400">Rendered in Browser</span>
-                    </div>
-                  </div>
+              {/* Explicit unavailable/error panel when no Manim MP4 is available */}
+              {selectedJob && !isSelectedActive && !activePlayerSrc && (
+                <div className="mx-auto w-full rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 text-center">
+                  <AlertCircle className="mx-auto mb-3 h-7 w-7 text-amber-400" />
+                  <p className="text-sm font-medium text-zinc-100">
+                    Manim video unavailable
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-400">
+                    {selectedJob.errorMessage ||
+                      "No rendered MP4 file was returned by the Manim renderer for this job."}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleGenerate(selectedJob.prompt)}
+                    disabled={createMutation.isPending}
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+                  >
+                    <Film className="h-3.5 w-3.5" />
+                    Retry with Manim
+                  </button>
                 </div>
               )}
 
