@@ -1,0 +1,261 @@
+import type { ActionType, Direction, ObjectType } from "./schema";
+
+export const OBJECT_SYNONYMS: Record<string, ObjectType> = {
+  circle: "circle",
+  circles: "circle",
+  disc: "circle",
+  disk: "circle",
+  ball: "circle",
+  orb: "circle",
+  round: "circle",
+  square: "square",
+  squares: "square",
+  box: "square",
+  block: "square",
+  rectangle: "rectangle",
+  rectangles: "rectangle",
+  rect: "rectangle",
+  triangle: "triangle",
+  triangles: "triangle",
+  line: "line",
+  lines: "line",
+  segment: "line",
+  arrow: "arrow",
+  arrows: "arrow",
+  vector: "arrow",
+  dot: "dot",
+  dots: "dot",
+  point: "dot",
+  text: "text",
+  label: "text",
+  title: "text",
+  caption: "text",
+  equation: "equation",
+  formula: "equation",
+  expression: "equation",
+  graph: "graph",
+  plot: "graph",
+  chart: "graph",
+  axes: "graph",
+  stickman: "stickman",
+  "stick figure": "stickman",
+  person: "stickman",
+  character: "stickman",
+  figure: "stickman",
+};
+
+export const ACTION_SYNONYMS: Record<string, ActionType> = {
+  create: "create",
+  make: "create",
+  add: "create",
+  build: "create",
+  spawn: "create",
+  place: "create",
+  put: "create",
+  generate: "create",
+  draw: "draw",
+  sketch: "draw",
+  outline: "draw",
+  render: "draw",
+  show: "show",
+  display: "show",
+  reveal: "show",
+  present: "show",
+  explain: "show",
+  demonstrate: "show",
+  hide: "hide",
+  remove: "hide",
+  disappear: "hide",
+  vanish: "hide",
+  erase: "hide",
+  move: "move",
+  moves: "move",
+  shift: "move",
+  slide: "move",
+  translate: "move",
+  go: "move",
+  rotate: "rotate",
+  rotates: "rotate",
+  turn: "rotate",
+  spin: "rotate",
+  scale: "scale",
+  scales: "scale",
+  resize: "scale",
+  grow: "scale",
+  shrink: "scale",
+  enlarge: "scale",
+  transform: "transform",
+  transforms: "transform",
+  morph: "transform",
+  convert: "transform",
+  change: "transform",
+  fade: "fade",
+  fades: "fade",
+  bounce: "bounce",
+  bounces: "bounce",
+  hop: "bounce",
+  jump: "bounce",
+  highlight: "highlight",
+  emphasize: "highlight",
+  focus: "highlight",
+  circle_around: "highlight",
+  wait: "wait",
+  pause: "wait",
+  hold: "wait",
+};
+
+export const DIRECTION_SYNONYMS: Record<string, Direction> = {
+  left: "left",
+  leftward: "left",
+  leftwards: "left",
+  right: "right",
+  rightward: "right",
+  rightwards: "right",
+  up: "up",
+  upward: "up",
+  upwards: "up",
+  top: "up",
+  down: "down",
+  downward: "down",
+  downwards: "down",
+  bottom: "down",
+  center: "center",
+  centre: "center",
+  middle: "center",
+  origin: "center",
+  forward: "forward",
+  forwards: "forward",
+  ahead: "forward",
+  backward: "backward",
+  backwards: "backward",
+  back: "backward",
+};
+
+export const COLOR_PALETTE: Record<string, string> = {
+  blue: "#3B82F6",
+  "sky blue": "#38BDF8",
+  "light blue": "#60A5FA",
+  "dark blue": "#1D4ED8",
+  red: "#EF4444",
+  crimson: "#DC2626",
+  green: "#22C55E",
+  lime: "#84CC16",
+  emerald: "#10B981",
+  yellow: "#EAB308",
+  gold: "#F59E0B",
+  amber: "#F59E0B",
+  orange: "#F97316",
+  purple: "#A855F7",
+  violet: "#8B5CF6",
+  pink: "#EC4899",
+  cyan: "#06B6D4",
+  teal: "#14B8A6",
+  white: "#F8FAFC",
+  gray: "#94A3B8",
+  grey: "#94A3B8",
+  silver: "#CBD5E1",
+};
+
+export const SIZE_SCALES: Record<string, number> = {
+  tiny: 0.5,
+  small: 0.7,
+  little: 0.7,
+  mini: 0.6,
+  medium: 1.0,
+  normal: 1.0,
+  regular: 1.0,
+  large: 1.35,
+  big: 1.35,
+  huge: 1.7,
+  giant: 1.85,
+};
+
+export const DEFAULT_COLORS = {
+  background: "#0F172A",
+  foreground: "#F8FAFC",
+  primary: "#3B82F6",
+  secondary: "#22C55E",
+  accent: "#EAB308",
+  highlight: "#F97316",
+  muted: "#94A3B8",
+} as const;
+
+export const PRONOUNS = new Set(["it", "this", "that", "them"]);
+
+export const EDUCATIONAL_KEYWORDS = {
+  pythagorean: [
+    "pythagorean",
+    "pythagoras",
+    "a^2 + b^2 = c^2",
+    "a^2+b^2=c^2",
+    "hypotenuse",
+  ],
+  equation: ["equation", "formula", "solve", "calculate", "sum", "addition", "subtraction"],
+  labelSides: ["label its sides", "label the sides", "label sides", "with side labels", "sides labeled"],
+  geometry: ["triangle", "right triangle", "angle", "perimeter", "area", "geometry"],
+  physics: ["motion", "velocity", "acceleration", "force", "gravity", "projectile", "vector"],
+} as const;
+
+export const SUPPORTED_EXAMPLES = [
+  "Create a blue circle.",
+  "Create a square and move it to the right.",
+  "Draw a triangle and label its sides.",
+  "Show the equation 2 + 3 = 5.",
+  "Explain the Pythagorean theorem using an animated triangle.",
+] as const;
+
+export const FILLER_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "to",
+  "of",
+  "in",
+  "on",
+  "at",
+  "by",
+  "with",
+  "using",
+  "for",
+  "from",
+  "into",
+  "onto",
+  "please",
+  "can",
+  "you",
+  "me",
+  "its",
+  "their",
+  "as",
+  "is",
+  "are",
+  "be",
+  "then",
+  "next",
+  "finally",
+  "afterwards",
+  "slowly",
+  "smoothly",
+  "animated",
+  "animation",
+]);
+
+export function resolveColorHex(word: string): string | undefined {
+  return COLOR_PALETTE[word.toLowerCase()];
+}
+
+export function resolveObjectType(word: string): ObjectType | undefined {
+  return OBJECT_SYNONYMS[word.toLowerCase()];
+}
+
+export function resolveActionType(word: string): ActionType | undefined {
+  return ACTION_SYNONYMS[word.toLowerCase()];
+}
+
+export function resolveDirection(word: string): Direction | undefined {
+  return DIRECTION_SYNONYMS[word.toLowerCase()];
+}
+
+export function resolveSizeScale(word: string): number | undefined {
+  return SIZE_SCALES[word.toLowerCase()];
+}

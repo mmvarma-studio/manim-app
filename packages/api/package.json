@@ -11,8 +11,10 @@
   "dependencies": {
     "@manim-app/auth": "workspace:*",
     "@manim-app/db": "workspace:*",
+    "@manim-app/scene-engine": "workspace:*",
     "@trpc/client": "catalog:",
     "@trpc/server": "catalog:",
+    "drizzle-orm": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

@@ -14,6 +14,15 @@ function createQueryClient() {
   return new QueryClient({
     queryCache: new QueryCache({
       onError: (error, query) => {
+        if (error.message === "Website access locked") {
+          if (typeof window !== "undefined" && window.location.pathname !== "/unlock") {
+            const target = encodeURIComponent(
+              `${window.location.pathname}${window.location.search}`,
+            );
+            window.location.assign(`/unlock?redirect=${target}`);
+          }
+          return;
+        }
         toast.error(error.message, {
           action: {
             label: "retry",

@@ -1,0 +1,30 @@
+{
+  "name": "@manim-app/scene-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./normalize": "./src/normalize.ts",
+    "./tokenize": "./src/tokenize.ts",
+    "./vocabulary": "./src/vocabulary.ts",
+    "./parser": "./src/parser.ts",
+    "./validate": "./src/validate.ts",
+    "./planners/general": "./src/planners/general.ts",
+    "./planners/educational": "./src/planners/educational.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "export-schema": "jiti scripts/export-schema.ts",
+    "emit-milestone": "jiti scripts/emit-milestone.ts"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@manim-app/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,9 @@
+# pip-compatible mirror of pyproject.toml (uv is recommended: `uv sync --python 3.12`)
+manim>=0.18.1
+pydantic>=2.7.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pytest>=8.0.0
+httpx>=0.27.0
+# Planned for Phase 4 (deterministic dependency NLP, zero generative AI):
+# spacy>=3.7.0
