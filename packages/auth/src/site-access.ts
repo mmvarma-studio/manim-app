@@ -432,6 +432,7 @@ const EXEMPT_EXACT_PATHS = new Set([
   "/api/site-access/status",
   "/api/site-access/unlock",
   "/api/site-access/logout",
+  "/api/render-webhook",
   "/favicon.ico",
   "/favicon.svg",
   "/robots.txt",
