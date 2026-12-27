@@ -200,6 +200,21 @@ class SubjectRecognitionEngine:
                 metadata={"vectors_opposite": True},
             )
 
+        if _has(lower, "gravity", "gravitational", "free fall", "free-fall") or (_has(lower, "apple") and _has(lower, "fall", "falling", "earth", "newton")):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="gravity",
+                scene_kind="phys_gravity",
+                title="Gravity: Why Objects Fall Toward Earth",
+                raw_prompt=raw,
+                objects=["apple", "earth", "force_arrow", "tree", "ball"],
+                relationships=["earth_pulls_apple_downward", "gravitational_acceleration_toward_center"],
+                equations=["F = m × g", "g ≈ 9.8 m/s²"],
+                simplified_note="Air resistance neglected; apple & ball shown larger than Earth scale.",
+                metadata={"gravity_m_s2": 9.8, "downward_force": True},
+            )
+
         if _has(lower, "rocket") and _has(lower, "law", "force", "launch", "push", "reaction", "thrust"):
             return UniversalPlan(
                 supported=True,

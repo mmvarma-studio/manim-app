@@ -80,6 +80,16 @@ def cancel_job(job_id: str) -> dict[str, object]:
     return job
 
 
+@router.delete(
+    "/jobs/{job_id}/artifacts",
+    dependencies=[Depends(verify_service_api_key)],
+)
+def cleanup_job_artifacts(job_id: str) -> dict[str, object]:
+    ensure_safe_id(job_id, "job_id")
+    cleaned = job_manager.cleanup_job(job_id)
+    return {"ok": True, "jobId": job_id, "cleaned": cleaned}
+
+
 @router.post(
     "/scenes/{scene_id}/regenerate",
     status_code=status.HTTP_202_ACCEPTED,

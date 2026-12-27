@@ -7,6 +7,7 @@ const serviceApiKey =
 export const env = {
   DB: undefined,
   VIDEOS_BUCKET: undefined,
+  RENDER_QUEUE: undefined,
   NODE_ENV: process.env.NODE_ENV ?? "development",
   BETTER_AUTH_URL: process.env.BETTER_AUTH_URL ?? "http://localhost:3001",
   BETTER_AUTH_SECRET:

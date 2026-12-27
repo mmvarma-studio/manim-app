@@ -29,14 +29,17 @@ export function getRendererConfig(request?: Request): ApiContext["renderer"] {
     GITHUB_TOKEN?: string;
     RENDER_WEBHOOK_SECRET?: string;
     BETTER_AUTH_URL?: string;
+    RENDER_QUEUE?: { send: (body: { jobId: string; enqueuedAt?: number }) => Promise<void> };
   };
   const rawBackend = envAny.RENDER_BACKEND?.trim();
   const backend =
-    rawBackend === "github_actions"
-      ? "github_actions"
-      : rawBackend === "browser"
-        ? "browser"
-        : "local";
+    rawBackend === "cloudflare_containers"
+      ? "cloudflare_containers"
+      : rawBackend === "github_actions"
+        ? "github_actions"
+        : rawBackend === "browser"
+          ? "browser"
+          : "local";
   let origin = envAny.BETTER_AUTH_URL?.trim().replace(/\/+$/, "") || "";
   if (!origin && request) {
     try {
@@ -55,6 +58,7 @@ export function getRendererConfig(request?: Request): ApiContext["renderer"] {
       envAny.MANIM_SERVICE_API_KEY?.trim() ||
       envAny.RENDERER_API_KEY?.trim() ||
       undefined,
+    renderQueue: envAny.RENDER_QUEUE,
     github:
       backend === "github_actions"
         ? {

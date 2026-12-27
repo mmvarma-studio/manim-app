@@ -71,6 +71,21 @@ class ScientificCorrectnessValidator:
                         errors.append(f"Invalid electron shell / mass count for {el.symbol}.")
 
         # Physics validations
+        if plan.scene_kind == "phys_gravity":
+            g = float(plan.metadata.get("gravity_m_s2", 9.8))
+            down = bool(plan.metadata.get("downward_force", False))
+            ok_g = down and abs(g - 9.8) < 0.1
+            checks.append(
+                ScientificFactCheck(
+                    "gravitational_force",
+                    ok_g,
+                    f"Earth pulls objects toward its center with g ≈ {g} m/s² (F = m × g).",
+                    simplified=True,
+                )
+            )
+            if not ok_g:
+                errors.append("Gravity scene requires downward acceleration g ≈ 9.8 m/s².")
+
         if plan.scene_kind == "phys_newtons_third_law":
             opp = bool(plan.metadata.get("vectors_opposite", False))
             checks.append(ScientificFactCheck("equal_opposite_vectors", opp, "Action ↓ and Reaction ↑ force vectors oppose."))

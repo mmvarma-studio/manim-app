@@ -515,6 +515,33 @@ class JobManager:
                 self._persist_locked()
             return job.to_job_dict()
 
+    def cleanup_job(self, job_id: str) -> bool:
+        """Delete ephemeral MP4 and segment artifacts after durable upload to R2."""
+        import shutil
+
+        removed = False
+        try:
+            mp4_path = resolve_safe_child(self.generated_dir, f"{job_id}.mp4")
+            if mp4_path.exists():
+                mp4_path.unlink(missing_ok=True)
+                removed = True
+            seg_dir = resolve_safe_child(self.generated_dir, job_id)
+            if seg_dir.exists() and seg_dir.is_dir():
+                shutil.rmtree(seg_dir, ignore_errors=True)
+                removed = True
+        except Exception as exc:
+            logger.warning("Failed to clean up artifacts for %s: %s", job_id, exc)
+        with self._lock:
+            job = self._jobs.pop(job_id, None)
+            if job and job.videoId:
+                self._videos.pop(job.videoId, None)
+            self._cancel_events.pop(job_id, None)
+            for sid, jid in list(self._scene_index.items()):
+                if jid == job_id:
+                    self._scene_index.pop(sid, None)
+            self._persist_locked()
+        return removed or job is not None
+
     def regenerate_scene(self, scene_id: str) -> dict[str, object] | None:
         with self._lock:
             job_id = self._scene_index.get(scene_id)

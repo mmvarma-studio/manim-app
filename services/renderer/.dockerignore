@@ -1,0 +1,14 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+generated/*
+!generated/.gitkeep
+work/*
+storage/*
+tests
+cli_milestone.py
+cli_render_job.py
+*.log
+.DS_Store

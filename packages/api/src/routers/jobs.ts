@@ -64,7 +64,13 @@ function serializeJob(row: JobRow, backend: RendererConfig["backend"] = "local")
     sceneIr = null;
   }
 
-  const useBrowserPlayer = backend === "browser" || (row.status === "completed" && Boolean(sceneIr) && backend !== "local" && backend !== "github_actions");
+  const useBrowserPlayer =
+    backend === "browser" ||
+    (row.status === "completed" &&
+      Boolean(sceneIr) &&
+      backend !== "local" &&
+      backend !== "github_actions" &&
+      backend !== "cloudflare_containers");
 
   return {
     id: row.id,
@@ -100,8 +106,12 @@ async function reconcileJob(
   if (!ACTIVE_STATUSES.has(row.status)) {
     return row;
   }
-  if (renderer.backend === "github_actions" || renderer.backend === "browser") {
-    // GitHub Actions updates D1 via webhook; browser mode completes instantly with SceneIR.
+  if (
+    renderer.backend === "github_actions" ||
+    renderer.backend === "cloudflare_containers" ||
+    renderer.backend === "browser"
+  ) {
+    // Async cloud backends update D1 directly; browser mode completes instantly with SceneIR.
     return row;
   }
 
@@ -272,7 +282,15 @@ export const jobsRouter = router({
 
       if (ctx.renderer.backend !== "browser") {
         try {
-          if (ctx.renderer.backend === "github_actions") {
+          if (ctx.renderer.backend === "cloudflare_containers") {
+            if (!ctx.renderer.renderQueue) {
+              throw new Error("RENDER_QUEUE binding is not configured on this Worker.");
+            }
+            await ctx.renderer.renderQueue.send({
+              jobId,
+              enqueuedAt: Date.now(),
+            });
+          } else if (ctx.renderer.backend === "github_actions") {
             await dispatchGitHubActionsJob(ctx.renderer, jobId, {
               resolution: presetRes.resolution,
               fps: presetRes.fps,
@@ -338,7 +356,12 @@ export const jobsRouter = router({
         .where(and(eq(animationJob.id, input.id), eq(animationJob.userId, ctx.ownerId)))
         .limit(1);
 
-      if (!row || ctx.renderer.backend === "github_actions" || ctx.renderer.backend === "browser") {
+      if (
+        !row ||
+        ctx.renderer.backend === "github_actions" ||
+        ctx.renderer.backend === "cloudflare_containers" ||
+        ctx.renderer.backend === "browser"
+      ) {
         return [];
       }
       return getRendererScenes(ctx.renderer, row.id);

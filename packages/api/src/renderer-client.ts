@@ -1,6 +1,10 @@
 import type { JobStatus, SceneIR } from "@manim-app/scene-engine";
 
-export type RendererBackend = "local" | "github_actions" | "browser";
+export type RendererBackend = "local" | "github_actions" | "cloudflare_containers" | "browser";
+
+export type RenderQueueProducer = {
+  send: (body: { jobId: string; enqueuedAt?: number }) => Promise<void>;
+};
 
 export type GitHubActionsConfig = {
   repo: string;
@@ -12,6 +16,9 @@ export type GitHubActionsConfig = {
 };
 
 export function getMissingRendererConfigKeys(cfg: RendererConfig): string[] {
+  if (cfg.backend === "cloudflare_containers") {
+    return cfg.renderQueue ? [] : ["RENDER_QUEUE"];
+  }
   if (cfg.backend !== "github_actions") return [];
   const gh = cfg.github;
   const missing: string[] = [];
@@ -27,6 +34,7 @@ export type RendererConfig = {
   baseUrl: string;
   apiKey?: string;
   github?: GitHubActionsConfig;
+  renderQueue?: RenderQueueProducer;
 };
 
 export type RendererHealth = {
@@ -88,6 +96,21 @@ export async function checkRendererHealth(cfg: RendererConfig): Promise<Renderer
       activeRenders: 0,
       queuedRenders: 0,
       maxConcurrentRenders: 100,
+      totalJobs: 0,
+    };
+  }
+
+  if (cfg.backend === "cloudflare_containers") {
+    if (!cfg.renderQueue) return null;
+    return {
+      status: "ok",
+      service: "cloudflare-containers+queues",
+      latexAvailable: false,
+      ffmpegAvailable: true,
+      ffprobeAvailable: true,
+      activeRenders: 0,
+      queuedRenders: 0,
+      maxConcurrentRenders: 3,
       totalJobs: 0,
     };
   }

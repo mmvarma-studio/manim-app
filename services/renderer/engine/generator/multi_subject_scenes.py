@@ -51,6 +51,90 @@ def _card(w: float, h: float, border: str, fill: str = "#FFFFFF") -> Any:
 
 
 # ---------------------------------------------------------------------------
+# PHYSICS 0: Gravity — Falling Apple, Earth & Force Arrows
+# ---------------------------------------------------------------------------
+def _scene_phys_gravity(scene: Any, plan: UniversalPlan) -> None:
+    from manim import (
+        Arrow,
+        Circle,
+        DashedLine,
+        FadeIn,
+        GrowArrow,
+        GrowFromCenter,
+        Line,
+        RoundedRectangle,
+        Text,
+        VGroup,
+        rate_functions,
+    )
+    from engine.object_registry.builders import make_apple
+
+    theme = SUBJECT_THEMES["physics"]
+    _light_header(scene, f"{theme.label} · Gravitation", "Gravity: Falling Apple & Earth", theme.accent)
+
+    # Stylized Earth disk at bottom-left with continent patches and subtle glow
+    earth_center = np.array([-2.35, -3.55, 0])
+    earth_r = 2.35
+    earth_glow = Circle(radius=earth_r + 0.16, color="#7DD3FC", stroke_width=0).set_fill("#BAE6FD", opacity=0.45).move_to(earth_center)
+    earth_ocean = Circle(radius=earth_r, color="#0284C7", stroke_width=3.5).set_fill("#0EA5E9", opacity=1.0).move_to(earth_center)
+    land1 = RoundedRectangle(width=1.45, height=0.72, corner_radius=0.32, color="#15803D", stroke_width=0).set_fill("#22C55E", opacity=0.95).move_to(np.array([-2.95, -1.82, 0]))
+    land2 = RoundedRectangle(width=1.05, height=0.58, corner_radius=0.25, color="#15803D", stroke_width=0).set_fill("#4ADE80", opacity=0.95).move_to(np.array([-1.3, -2.08, 0]))
+    earth_lbl = Text("Earth", font_size=24, color="#FFFFFF", weight="BOLD").move_to(np.array([-2.35, -2.48, 0]))
+    earth = VGroup(earth_glow, earth_ocean, land1, land2, earth_lbl)
+
+    # Simple stylized tree on Earth surface (far left) holding the apple branch
+    trunk = RoundedRectangle(width=0.26, height=1.25, corner_radius=0.06, color="#78350F", stroke_width=2).set_fill("#92400E", opacity=1.0).move_to(np.array([-4.55, -0.92, 0]))
+    canopy_a = Circle(radius=0.58, color="#15803D", stroke_width=2.5).set_fill("#22C55E", opacity=0.98).move_to(np.array([-4.78, -0.08, 0]))
+    canopy_b = Circle(radius=0.48, color="#15803D", stroke_width=2.5).set_fill("#16A34A", opacity=0.98).move_to(np.array([-4.28, 0.08, 0]))
+    branch = Line(np.array([-4.45, -0.15, 0]), np.array([-3.0, 0.65, 0]), color="#78350F", stroke_width=5)
+    tree = VGroup(branch, trunk, canopy_a, canopy_b)
+
+    # Falling apple & real-world comparison ball above Earth
+    apple = make_apple(scale=0.68).move_to(np.array([-2.6, 1.32, 0]))
+    ball = VGroup(
+        Circle(radius=0.3, color="#1D4ED8", stroke_width=3).set_fill("#60A5FA", opacity=1.0),
+        Line(np.array([-0.22, 0.14, 0]), np.array([0.22, -0.14, 0]), color="#FFFFFF", stroke_width=2.5),
+    ).move_to(np.array([-0.95, 1.32, 0]))
+    ball_lbl = Text("Ball", font_size=16, color=C_BLUE, weight="BOLD").next_to(ball, np.array([0, 1, 0]), buff=0.14)
+    apple_lbl = Text("Apple", font_size=16, color=C_RED, weight="BOLD").next_to(apple, np.array([0, 1, 0]), buff=0.14)
+
+    scene.play(FadeIn(earth), FadeIn(tree), run_time=0.7)
+    scene.play(GrowFromCenter(apple), FadeIn(apple_lbl), GrowFromCenter(ball), FadeIn(ball_lbl), run_time=0.65)
+
+    # Vertical dashed trajectory guides
+    dash_apple = DashedLine(np.array([-2.6, 0.92, 0]), np.array([-2.6, -1.05, 0]), color="#94A3B8", stroke_width=2.2)
+    dash_ball = DashedLine(np.array([-0.95, 0.92, 0]), np.array([-0.95, -1.2, 0]), color="#94A3B8", stroke_width=2.2)
+
+    # Gravity force arrows pulling downward toward Earth's center (placed with clear label room)
+    f_apple = Arrow(np.array([-3.32, 1.15, 0]), np.array([-3.32, 0.05, 0]), color=C_RED, stroke_width=7, buff=0, max_tip_length_to_length_ratio=0.25)
+    f_apple_lbl = Text("Fg = mg", font_size=16, color=C_RED, weight="BOLD").next_to(f_apple, np.array([0, 1, 0]), buff=0.12)
+    f_ball = Arrow(np.array([-0.32, 1.15, 0]), np.array([-0.32, 0.05, 0]), color=C_RED, stroke_width=7, buff=0, max_tip_length_to_length_ratio=0.25)
+    g_lbl = Text("9.8 m/s²", font_size=17, color=C_AMBER, weight="BOLD").next_to(f_ball, np.array([1, 0, 0]), buff=0.12)
+
+    scene.play(FadeIn(dash_apple), FadeIn(dash_ball), GrowArrow(f_apple), FadeIn(f_apple_lbl), GrowArrow(f_ball), FadeIn(g_lbl), run_time=0.8)
+
+    # Accelerate both objects downward simultaneously (free-fall curve: rush_into)
+    apple_fall = VGroup(apple, apple_lbl, f_apple, f_apple_lbl)
+    ball_fall = VGroup(ball, ball_lbl, f_ball, g_lbl)
+    scene.play(
+        apple_fall.animate.shift(np.array([0, -1.75, 0])),
+        ball_fall.animate.shift(np.array([0, -1.9, 0])),
+        rate_func=rate_functions.rush_into,
+        run_time=1.35,
+    )
+
+    # Right explanation panel shifted cleanly clear of arrows & labels
+    eq_panel = _pill("F = m × g", C_BLUE, bg="#DBEAFE", font_size=28, pad_x=0.6, pad_y=0.26).move_to(np.array([3.95, 1.0, 0]))
+    c1 = _pill("g ≈ 9.8 m/s² downward", C_RED, bg="#FEE2E2", font_size=20, pad_x=0.4, pad_y=0.18).move_to(np.array([3.95, 0.05, 0]))
+    c2 = _pill("Mass attracts mass", C_TEAL, bg="#CCFBF1", font_size=20, pad_x=0.4, pad_y=0.18).move_to(np.array([3.95, -0.82, 0]))
+    c3 = _pill("All objects fall equally*", C_AMBER, bg="#FEF3C7", font_size=19, pad_x=0.38, pad_y=0.18).move_to(np.array([3.95, -1.68, 0]))
+
+    scene.play(GrowFromCenter(eq_panel), FadeIn(c1), FadeIn(c2), FadeIn(c3), run_time=0.85)
+    _disclaimer(scene, "*Ignoring air resistance (not to planetary scale).")
+    scene.wait(1.0)
+
+
+# ---------------------------------------------------------------------------
 # PHYSICS 1: Newton's Third Law — Rocket Propulsion
 # ---------------------------------------------------------------------------
 def _scene_phys_newtons_third_law(scene: Any, plan: UniversalPlan) -> None:
@@ -547,6 +631,7 @@ def _scene_geo_water_cycle(scene: Any, plan: UniversalPlan) -> None:
 
 
 MULTI_SUBJECT_DISPATCH = {
+    "phys_gravity": _scene_phys_gravity,
     "phys_newtons_third_law": _scene_phys_newtons_third_law,
     "phys_electric_circuit": _scene_phys_electric_circuit,
     "chem_atomic_structure": _scene_chem_atomic_structure,
