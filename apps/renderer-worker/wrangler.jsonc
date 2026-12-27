@@ -1,0 +1,75 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "manim-app-renderer-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ManimRendererDO"]
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MANIM_RENDERER_DO",
+        "class_name": "ManimRendererDO"
+      }
+    ]
+  },
+  "containers": [
+    {
+      "class_name": "ManimRendererDO",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "ManimRenderer": {
+          "dockerfile": "../../services/renderer/Dockerfile",
+          "build_context": "../../services/renderer"
+        }
+      }
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "manim-app-database-production-q5yujpc7hgt4pfuz",
+      "database_id": "502417ef-f3a5-4127-8c49-d466e3182c24"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "VIDEOS_BUCKET",
+      "bucket_name": "manim-app-videos-production-dungddehrwxwvem3"
+    }
+  ],
+  "queues": {
+    "consumers": [
+      {
+        "queue": "manim-app-render-queue-production-rprfbjvt7iqyabdn",
+        "max_batch_size": 1,
+        "max_concurrency": 3,
+        "max_retries": 2,
+        "retry_delay": 15
+      }
+    ]
+  },
+  "vars": {
+    "MAX_CONTAINERS": "3",
+    "CONTAINER_INSTANCE_TYPE": "standard-2",
+    "CONTAINER_INACTIVITY_MS": "120000",
+    "RENDER_TIMEOUT_MS": "300000"
+  }
+}
