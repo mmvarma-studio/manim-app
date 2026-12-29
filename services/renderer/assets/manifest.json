@@ -1,0 +1,398 @@
+[
+  {
+    "category": "characters",
+    "id": "boy",
+    "source": "fluent_flat",
+    "file": "characters/boy.svg"
+  },
+  {
+    "category": "characters",
+    "id": "girl",
+    "source": "fluent_flat",
+    "file": "characters/girl.svg"
+  },
+  {
+    "category": "characters",
+    "id": "child",
+    "source": "fluent_flat",
+    "file": "characters/child.svg"
+  },
+  {
+    "category": "characters",
+    "id": "teacher",
+    "source": "fluent_flat",
+    "file": "characters/teacher.svg"
+  },
+  {
+    "category": "characters",
+    "id": "student",
+    "source": "fluent_flat",
+    "file": "characters/student.svg"
+  },
+  {
+    "category": "characters",
+    "id": "human",
+    "source": "fluent_flat",
+    "file": "characters/human.svg"
+  },
+  {
+    "category": "fruits",
+    "id": "apple",
+    "source": "fluent_flat",
+    "file": "fruits/apple.svg"
+  },
+  {
+    "category": "fruits",
+    "id": "banana",
+    "source": "fluent_flat",
+    "file": "fruits/banana.svg"
+  },
+  {
+    "category": "fruits",
+    "id": "orange",
+    "source": "fluent_flat",
+    "file": "fruits/orange.svg"
+  },
+  {
+    "category": "fruits",
+    "id": "mango",
+    "source": "fluent_flat",
+    "file": "fruits/mango.svg"
+  },
+  {
+    "category": "food",
+    "id": "pizza",
+    "source": "fluent_flat",
+    "file": "food/pizza.svg"
+  },
+  {
+    "category": "food",
+    "id": "cake",
+    "source": "fluent_flat",
+    "file": "food/cake.svg"
+  },
+  {
+    "category": "food",
+    "id": "chocolate",
+    "source": "fluent_flat",
+    "file": "food/chocolate.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "car",
+    "source": "fluent_flat",
+    "file": "vehicles/car.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "bus",
+    "source": "fluent_flat",
+    "file": "vehicles/bus.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "bicycle",
+    "source": "fluent_flat",
+    "file": "vehicles/bicycle.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "rocket",
+    "source": "fluent_flat",
+    "file": "vehicles/rocket.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "airplane",
+    "source": "fluent_flat",
+    "file": "vehicles/airplane.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "train",
+    "source": "fluent_flat",
+    "file": "vehicles/train.svg"
+  },
+  {
+    "category": "vehicles",
+    "id": "boat",
+    "source": "fluent_flat",
+    "file": "vehicles/boat.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "ball",
+    "source": "fluent_flat",
+    "file": "everyday/ball.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "box",
+    "source": "fluent_flat",
+    "file": "everyday/box.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "basket",
+    "source": "fluent_flat",
+    "file": "everyday/basket.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "book",
+    "source": "fluent_flat",
+    "file": "everyday/book.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "desk",
+    "source": "fluent_flat",
+    "file": "everyday/desk.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "house",
+    "source": "fluent_flat",
+    "file": "everyday/house.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "keyboard",
+    "source": "fluent_flat",
+    "file": "everyday/keyboard.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "cpu",
+    "source": "fluent_flat",
+    "file": "everyday/cpu.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "monitor",
+    "source": "fluent_flat",
+    "file": "everyday/monitor.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "clock",
+    "source": "fluent_flat",
+    "file": "everyday/clock.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "coin",
+    "source": "fluent_flat",
+    "file": "everyday/coin.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "bottle",
+    "source": "fluent_flat",
+    "file": "everyday/bottle.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "chair",
+    "source": "fluent_flat",
+    "file": "everyday/chair.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "umbrella",
+    "source": "fluent_flat",
+    "file": "everyday/umbrella.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "school",
+    "source": "fluent_flat",
+    "file": "everyday/school.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "phone",
+    "source": "fluent_flat",
+    "file": "everyday/phone.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "laptop",
+    "source": "fluent_flat",
+    "file": "everyday/laptop.svg"
+  },
+  {
+    "category": "everyday",
+    "id": "traffic_light",
+    "source": "fluent_flat",
+    "file": "everyday/traffic_light.svg"
+  },
+  {
+    "category": "science",
+    "id": "tree",
+    "source": "fluent_flat",
+    "file": "science/tree.svg"
+  },
+  {
+    "category": "science",
+    "id": "sun",
+    "source": "fluent_flat",
+    "file": "science/sun.svg"
+  },
+  {
+    "category": "science",
+    "id": "moon",
+    "source": "fluent_flat",
+    "file": "science/moon.svg"
+  },
+  {
+    "category": "science",
+    "id": "planet",
+    "source": "fluent_flat",
+    "file": "science/planet.svg"
+  },
+  {
+    "category": "science",
+    "id": "cloud",
+    "source": "fluent_flat",
+    "file": "science/cloud.svg"
+  },
+  {
+    "category": "science",
+    "id": "atom",
+    "source": "fluent_flat",
+    "file": "science/atom.svg"
+  },
+  {
+    "category": "science",
+    "id": "battery",
+    "source": "fluent_flat",
+    "file": "science/battery.svg"
+  },
+  {
+    "category": "science",
+    "id": "bulb",
+    "source": "fluent_flat",
+    "file": "science/bulb.svg"
+  },
+  {
+    "category": "science",
+    "id": "mountain",
+    "source": "fluent_flat",
+    "file": "science/mountain.svg"
+  },
+  {
+    "category": "science",
+    "id": "water_drop",
+    "source": "fluent_flat",
+    "file": "science/water_drop.svg"
+  },
+  {
+    "category": "science",
+    "id": "flower",
+    "source": "fluent_flat",
+    "file": "science/flower.svg"
+  },
+  {
+    "category": "science",
+    "id": "leaf",
+    "source": "fluent_flat",
+    "file": "science/leaf.svg"
+  },
+  {
+    "category": "science",
+    "id": "bird",
+    "source": "fluent_flat",
+    "file": "science/bird.svg"
+  },
+  {
+    "category": "science",
+    "id": "fish",
+    "source": "fluent_flat",
+    "file": "science/fish.svg"
+  },
+  {
+    "category": "science",
+    "id": "thermometer",
+    "source": "fluent_flat",
+    "file": "science/thermometer.svg"
+  },
+  {
+    "category": "science",
+    "id": "magnet",
+    "source": "fluent_flat",
+    "file": "science/magnet.svg"
+  },
+  {
+    "category": "science",
+    "id": "prism",
+    "source": "fluent_flat",
+    "file": "science/prism.svg"
+  },
+  {
+    "category": "science",
+    "id": "gear",
+    "source": "fluent_flat",
+    "file": "science/gear.svg"
+  },
+  {
+    "category": "science",
+    "id": "pendulum",
+    "source": "fluent_flat",
+    "file": "science/pendulum.svg"
+  },
+  {
+    "category": "science",
+    "id": "beaker",
+    "source": "fluent_flat",
+    "file": "science/beaker.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "die",
+    "source": "fluent_flat",
+    "file": "mathematics/die.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "circle",
+    "source": "fluent_flat",
+    "file": "mathematics/circle.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "square",
+    "source": "fluent_flat",
+    "file": "mathematics/square.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "rectangle",
+    "source": "fluent_flat",
+    "file": "mathematics/rectangle.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "ruler",
+    "source": "fluent_flat",
+    "file": "mathematics/ruler.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "balance_scale",
+    "source": "fluent_flat",
+    "file": "mathematics/balance_scale.svg"
+  },
+  {
+    "category": "science",
+    "id": "earth",
+    "source": "fluent_flat",
+    "file": "science/earth.svg"
+  },
+  {
+    "category": "mathematics",
+    "id": "triangle",
+    "source": "fluent_flat",
+    "file": "mathematics/triangle.svg"
+  }
+]

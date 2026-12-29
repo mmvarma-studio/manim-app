@@ -1,0 +1,1488 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Temperature & Thermometer Scale",
+  "prompt": "Explain temperature using a thermometer and show how the reading changes when an object heats up and cools down.",
+  "language": "en",
+  "subject": "weather",
+  "conceptId": "weather_temperature_thermometer",
+  "style": "scientific_illustration",
+  "defaultEnvironment": "laboratory",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "What Is Temperature?",
+      "description": "Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "engine": "manim",
+      "templateKind": "weather_temperature_thermometer_introduction",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_thermometer",
+          "assetId": "thermometer",
+          "category": "laboratory",
+          "label": "Thermometer",
+          "groupId": null,
+          "continuityKey": "thermometer",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'temperature' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_flame",
+          "assetId": "flame",
+          "category": "laboratory",
+          "label": "Heat Source",
+          "groupId": null,
+          "continuityKey": "flame",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'heats' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_beaker",
+          "assetId": "beaker",
+          "category": "laboratory",
+          "label": "Beaker",
+          "groupId": null,
+          "continuityKey": "beaker",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ice_cube",
+          "assetId": "ice_cube",
+          "category": "laboratory",
+          "label": "Ice Cube",
+          "groupId": null,
+          "continuityKey": "ice_cube",
+          "color": "#93C5FD",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_thermometer",
+            "obj_flame",
+            "obj_beaker",
+            "obj_ice_cube"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "What Is Temperature?. Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "What Is Temperature?. Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "weather_temperature_thermometer",
+        "stepIndex": 0,
+        "stepRole": "introduction",
+        "tempSequenceC": [
+          22,
+          85,
+          10
+        ]
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Calibrated Thermometer",
+      "description": "Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "engine": "manim",
+      "templateKind": "weather_temperature_thermometer_setup",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_thermometer",
+          "assetId": "thermometer",
+          "category": "laboratory",
+          "label": "Thermometer",
+          "groupId": null,
+          "continuityKey": "thermometer",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'temperature' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_flame",
+          "assetId": "flame",
+          "category": "laboratory",
+          "label": "Heat Source",
+          "groupId": null,
+          "continuityKey": "flame",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'heats' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_beaker",
+          "assetId": "beaker",
+          "category": "laboratory",
+          "label": "Beaker",
+          "groupId": null,
+          "continuityKey": "beaker",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ice_cube",
+          "assetId": "ice_cube",
+          "category": "laboratory",
+          "label": "Ice Cube",
+          "groupId": null,
+          "continuityKey": "ice_cube",
+          "color": "#93C5FD",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_thermometer",
+            "obj_flame",
+            "obj_beaker",
+            "obj_ice_cube"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Calibrated Thermometer",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "Calibrated Thermometer",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "weather_temperature_thermometer",
+        "stepIndex": 1,
+        "stepRole": "setup",
+        "tempSequenceC": [
+          22,
+          85,
+          10
+        ]
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Heating Up (Rising)",
+      "description": "Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "engine": "manim",
+      "templateKind": "weather_temperature_thermometer_demonstration",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_thermometer",
+          "assetId": "thermometer",
+          "category": "laboratory",
+          "label": "Thermometer",
+          "groupId": null,
+          "continuityKey": "thermometer",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'temperature' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_flame",
+          "assetId": "flame",
+          "category": "laboratory",
+          "label": "Heat Source",
+          "groupId": null,
+          "continuityKey": "flame",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'heats' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_beaker",
+          "assetId": "beaker",
+          "category": "laboratory",
+          "label": "Beaker",
+          "groupId": null,
+          "continuityKey": "beaker",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ice_cube",
+          "assetId": "ice_cube",
+          "category": "laboratory",
+          "label": "Ice Cube",
+          "groupId": null,
+          "continuityKey": "ice_cube",
+          "color": "#93C5FD",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_thermometer",
+            "obj_flame",
+            "obj_beaker",
+            "obj_ice_cube"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Heating Up (Rising)",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.45,
+          "text": "Heating Up (Rising)",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "weather_temperature_thermometer",
+        "stepIndex": 2,
+        "stepRole": "demonstration",
+        "tempSequenceC": [
+          22,
+          85,
+          10
+        ]
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "Cooling Down (Falling)",
+      "description": "Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "engine": "manim",
+      "templateKind": "weather_temperature_thermometer_step_by_step",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_thermometer",
+          "assetId": "thermometer",
+          "category": "laboratory",
+          "label": "Thermometer",
+          "groupId": null,
+          "continuityKey": "thermometer",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'temperature' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_flame",
+          "assetId": "flame",
+          "category": "laboratory",
+          "label": "Heat Source",
+          "groupId": null,
+          "continuityKey": "flame",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'heats' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_beaker",
+          "assetId": "beaker",
+          "category": "laboratory",
+          "label": "Beaker",
+          "groupId": null,
+          "continuityKey": "beaker",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ice_cube",
+          "assetId": "ice_cube",
+          "category": "laboratory",
+          "label": "Ice Cube",
+          "groupId": null,
+          "continuityKey": "ice_cube",
+          "color": "#93C5FD",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_thermometer",
+            "obj_flame",
+            "obj_beaker",
+            "obj_ice_cube"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Cooling Down (Falling)",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.45,
+          "text": "Cooling Down (Falling)",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "weather_temperature_thermometer",
+        "stepIndex": 3,
+        "stepRole": "step_by_step",
+        "tempSequenceC": [
+          22,
+          85,
+          10
+        ]
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "Scale Comparison",
+      "description": "Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "engine": "manim",
+      "templateKind": "weather_temperature_thermometer_result",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_thermometer",
+          "assetId": "thermometer",
+          "category": "laboratory",
+          "label": "Thermometer",
+          "groupId": null,
+          "continuityKey": "thermometer",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'temperature' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_flame",
+          "assetId": "flame",
+          "category": "laboratory",
+          "label": "Heat Source",
+          "groupId": null,
+          "continuityKey": "flame",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'heats' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_beaker",
+          "assetId": "beaker",
+          "category": "laboratory",
+          "label": "Beaker",
+          "groupId": null,
+          "continuityKey": "beaker",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ice_cube",
+          "assetId": "ice_cube",
+          "category": "laboratory",
+          "label": "Ice Cube",
+          "groupId": null,
+          "continuityKey": "ice_cube",
+          "color": "#93C5FD",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_thermometer",
+            "obj_flame",
+            "obj_beaker",
+            "obj_ice_cube"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Scale Comparison: °F = (°C × 9/5) + 32",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.45,
+          "text": "Scale Comparison: °F = (°C × 9/5) + 32",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "weather_temperature_thermometer",
+        "stepIndex": 4,
+        "stepRole": "result",
+        "tempSequenceC": [
+          22,
+          85,
+          10
+        ]
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Summary",
+      "description": "Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "engine": "manim",
+      "templateKind": "weather_temperature_thermometer_summary",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_thermometer",
+          "assetId": "thermometer",
+          "category": "laboratory",
+          "label": "Thermometer",
+          "groupId": null,
+          "continuityKey": "thermometer",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'temperature' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_flame",
+          "assetId": "flame",
+          "category": "laboratory",
+          "label": "Heat Source",
+          "groupId": null,
+          "continuityKey": "flame",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'heats' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_beaker",
+          "assetId": "beaker",
+          "category": "laboratory",
+          "label": "Beaker",
+          "groupId": null,
+          "continuityKey": "beaker",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ice_cube",
+          "assetId": "ice_cube",
+          "category": "laboratory",
+          "label": "Ice Cube",
+          "groupId": null,
+          "continuityKey": "ice_cube",
+          "color": "#93C5FD",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'weather_temperature_thermometer'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_thermometer",
+            "obj_flame",
+            "obj_beaker",
+            "obj_ice_cube"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Summary. Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.05,
+          "text": "Summary. Shows thermal expansion of thermometer liquid as an object heats up and contracts as it cools down (°C / °F).",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "weather_temperature_thermometer",
+        "stepIndex": 5,
+        "stepRole": "summary",
+        "tempSequenceC": [
+          22,
+          85,
+          10
+        ]
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "flame",
+      "relation": "heats",
+      "target": "thermometer",
+      "description": "Heating raises thermometer reading."
+    },
+    {
+      "source": "ice_cube",
+      "relation": "cools",
+      "target": "thermometer",
+      "description": "Cooling lowers thermometer reading."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "illustrative",
+    "checks": [
+      {
+        "id": "model_fidelity_notice",
+        "passed": true,
+        "fidelity": "illustrative",
+        "message": "Temperature values (e.g., 20°C → 80°C → 10°C) are illustrative examples demonstrating liquid expansion/contraction."
+      },
+      {
+        "id": "temperature_scale_conversion",
+        "passed": true,
+        "fidelity": "exact",
+        "message": "20.0 °C = 68.0 °F"
+      }
+    ],
+    "warnings": [
+      "Approximation notice: Temperature values (e.g., 20°C → 80°C → 10°C) are illustrative examples demonstrating liquid expansion/contraction."
+    ],
+    "approximations": [
+      "Temperature values (e.g., 20°C → 80°C → 10°C) are illustrative examples demonstrating liquid expansion/contraction."
+    ],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

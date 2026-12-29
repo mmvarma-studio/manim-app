@@ -1,0 +1,2688 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Child Planting & Growing a Tree",
+  "prompt": "Create a short animated story about a child planting a tree, watering it and watching it grow.",
+  "language": "en",
+  "subject": "storytelling",
+  "conceptId": "story_child_planting_tree",
+  "style": "storytelling",
+  "defaultEnvironment": "outdoor",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "A Sunny Morning",
+      "description": "A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "engine": "svg",
+      "templateKind": "story_child_planting_tree_introduction",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_child",
+          "assetId": "child",
+          "category": "characters",
+          "label": "Child",
+          "groupId": null,
+          "continuityKey": "child",
+          "color": "#10B981",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2325,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'child' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'planting' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_tree",
+          "assetId": "tree",
+          "category": "plants",
+          "label": "Tree",
+          "groupId": null,
+          "continuityKey": "tree",
+          "color": "#16A34A",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'tree' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_watering_can",
+          "assetId": "watering_can",
+          "category": "everyday",
+          "label": "Watering Can",
+          "groupId": null,
+          "continuityKey": "watering_can",
+          "color": "#0EA5E9",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'watering' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_cloud",
+          "assetId": "cloud",
+          "category": "science",
+          "label": "Cloud",
+          "groupId": null,
+          "continuityKey": "cloud",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_seed",
+          "assetId": "seed",
+          "category": "plants",
+          "label": "Seed",
+          "groupId": null,
+          "continuityKey": "seed",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sprout",
+          "assetId": "sprout",
+          "category": "plants",
+          "label": "Sprout",
+          "groupId": null,
+          "continuityKey": "sprout",
+          "color": "#4ADE80",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.85,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_child",
+            "obj_plant",
+            "obj_tree",
+            "obj_watering_can",
+            "obj_cloud",
+            "obj_seed",
+            "obj_sprout",
+            "obj_sun",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "A Sunny Morning. A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.45,
+          "text": "A Sunny Morning. A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "story_child_planting_tree",
+        "stepIndex": 0,
+        "stepRole": "introduction"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Planting the Seed",
+      "description": "A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "engine": "svg",
+      "templateKind": "story_child_planting_tree_setup",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_child",
+          "assetId": "child",
+          "category": "characters",
+          "label": "Child",
+          "groupId": null,
+          "continuityKey": "child",
+          "color": "#10B981",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2325,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'child' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'planting' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_tree",
+          "assetId": "tree",
+          "category": "plants",
+          "label": "Tree",
+          "groupId": null,
+          "continuityKey": "tree",
+          "color": "#16A34A",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'tree' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_watering_can",
+          "assetId": "watering_can",
+          "category": "everyday",
+          "label": "Watering Can",
+          "groupId": null,
+          "continuityKey": "watering_can",
+          "color": "#0EA5E9",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'watering' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_cloud",
+          "assetId": "cloud",
+          "category": "science",
+          "label": "Cloud",
+          "groupId": null,
+          "continuityKey": "cloud",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_seed",
+          "assetId": "seed",
+          "category": "plants",
+          "label": "Seed",
+          "groupId": null,
+          "continuityKey": "seed",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sprout",
+          "assetId": "sprout",
+          "category": "plants",
+          "label": "Sprout",
+          "groupId": null,
+          "continuityKey": "sprout",
+          "color": "#4ADE80",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.85,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_child",
+            "obj_plant",
+            "obj_tree",
+            "obj_watering_can",
+            "obj_cloud",
+            "obj_seed",
+            "obj_sprout",
+            "obj_sun",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Planting the Seed",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Planting the Seed",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "story_child_planting_tree",
+        "stepIndex": 1,
+        "stepRole": "setup"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Watering With Care",
+      "description": "A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "engine": "svg",
+      "templateKind": "story_child_planting_tree_demonstration",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_child",
+          "assetId": "child",
+          "category": "characters",
+          "label": "Child",
+          "groupId": null,
+          "continuityKey": "child",
+          "color": "#10B981",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2325,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'child' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'planting' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_tree",
+          "assetId": "tree",
+          "category": "plants",
+          "label": "Tree",
+          "groupId": null,
+          "continuityKey": "tree",
+          "color": "#16A34A",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'tree' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_watering_can",
+          "assetId": "watering_can",
+          "category": "everyday",
+          "label": "Watering Can",
+          "groupId": null,
+          "continuityKey": "watering_can",
+          "color": "#0EA5E9",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'watering' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_cloud",
+          "assetId": "cloud",
+          "category": "science",
+          "label": "Cloud",
+          "groupId": null,
+          "continuityKey": "cloud",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_seed",
+          "assetId": "seed",
+          "category": "plants",
+          "label": "Seed",
+          "groupId": null,
+          "continuityKey": "seed",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sprout",
+          "assetId": "sprout",
+          "category": "plants",
+          "label": "Sprout",
+          "groupId": null,
+          "continuityKey": "sprout",
+          "color": "#4ADE80",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.85,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_child",
+            "obj_plant",
+            "obj_tree",
+            "obj_watering_can",
+            "obj_cloud",
+            "obj_seed",
+            "obj_sprout",
+            "obj_sun",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Watering With Care",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.05,
+          "text": "Watering With Care",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "story_child_planting_tree",
+        "stepIndex": 2,
+        "stepRole": "demonstration"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "Sprout Appears",
+      "description": "A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "engine": "svg",
+      "templateKind": "story_child_planting_tree_step_by_step",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_child",
+          "assetId": "child",
+          "category": "characters",
+          "label": "Child",
+          "groupId": null,
+          "continuityKey": "child",
+          "color": "#10B981",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2325,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'child' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'planting' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_tree",
+          "assetId": "tree",
+          "category": "plants",
+          "label": "Tree",
+          "groupId": null,
+          "continuityKey": "tree",
+          "color": "#16A34A",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'tree' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_watering_can",
+          "assetId": "watering_can",
+          "category": "everyday",
+          "label": "Watering Can",
+          "groupId": null,
+          "continuityKey": "watering_can",
+          "color": "#0EA5E9",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'watering' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_cloud",
+          "assetId": "cloud",
+          "category": "science",
+          "label": "Cloud",
+          "groupId": null,
+          "continuityKey": "cloud",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_seed",
+          "assetId": "seed",
+          "category": "plants",
+          "label": "Seed",
+          "groupId": null,
+          "continuityKey": "seed",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sprout",
+          "assetId": "sprout",
+          "category": "plants",
+          "label": "Sprout",
+          "groupId": null,
+          "continuityKey": "sprout",
+          "color": "#4ADE80",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.85,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_child",
+            "obj_plant",
+            "obj_tree",
+            "obj_watering_can",
+            "obj_cloud",
+            "obj_seed",
+            "obj_sprout",
+            "obj_sun",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Sprout Appears",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.05,
+          "text": "Sprout Appears",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "story_child_planting_tree",
+        "stepIndex": 3,
+        "stepRole": "step_by_step"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "A Healthy Tree Grows",
+      "description": "A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "engine": "svg",
+      "templateKind": "story_child_planting_tree_result",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_child",
+          "assetId": "child",
+          "category": "characters",
+          "label": "Child",
+          "groupId": null,
+          "continuityKey": "child",
+          "color": "#10B981",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2325,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'child' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'planting' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_tree",
+          "assetId": "tree",
+          "category": "plants",
+          "label": "Tree",
+          "groupId": null,
+          "continuityKey": "tree",
+          "color": "#16A34A",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'tree' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_watering_can",
+          "assetId": "watering_can",
+          "category": "everyday",
+          "label": "Watering Can",
+          "groupId": null,
+          "continuityKey": "watering_can",
+          "color": "#0EA5E9",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'watering' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_cloud",
+          "assetId": "cloud",
+          "category": "science",
+          "label": "Cloud",
+          "groupId": null,
+          "continuityKey": "cloud",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_seed",
+          "assetId": "seed",
+          "category": "plants",
+          "label": "Seed",
+          "groupId": null,
+          "continuityKey": "seed",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sprout",
+          "assetId": "sprout",
+          "category": "plants",
+          "label": "Sprout",
+          "groupId": null,
+          "continuityKey": "sprout",
+          "color": "#4ADE80",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.85,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_child",
+            "obj_plant",
+            "obj_tree",
+            "obj_watering_can",
+            "obj_cloud",
+            "obj_seed",
+            "obj_sprout",
+            "obj_sun",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "A Healthy Tree Grows",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.25,
+          "text": "A Healthy Tree Grows",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "story_child_planting_tree",
+        "stepIndex": 4,
+        "stepRole": "result"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Care Helps Nature Grow",
+      "description": "A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "engine": "svg",
+      "templateKind": "story_child_planting_tree_summary",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_child",
+          "assetId": "child",
+          "category": "characters",
+          "label": "Child",
+          "groupId": null,
+          "continuityKey": "child",
+          "color": "#10B981",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2325,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'child' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'planting' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_tree",
+          "assetId": "tree",
+          "category": "plants",
+          "label": "Tree",
+          "groupId": null,
+          "continuityKey": "tree",
+          "color": "#16A34A",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'tree' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_watering_can",
+          "assetId": "watering_can",
+          "category": "everyday",
+          "label": "Watering Can",
+          "groupId": null,
+          "continuityKey": "watering_can",
+          "color": "#0EA5E9",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'watering' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_cloud",
+          "assetId": "cloud",
+          "category": "science",
+          "label": "Cloud",
+          "groupId": null,
+          "continuityKey": "cloud",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_seed",
+          "assetId": "seed",
+          "category": "plants",
+          "label": "Seed",
+          "groupId": null,
+          "continuityKey": "seed",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sprout",
+          "assetId": "sprout",
+          "category": "plants",
+          "label": "Sprout",
+          "groupId": null,
+          "continuityKey": "sprout",
+          "color": "#4ADE80",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.85,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.805,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'story_child_planting_tree'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_child",
+            "obj_plant",
+            "obj_tree",
+            "obj_watering_can",
+            "obj_cloud",
+            "obj_seed",
+            "obj_sprout",
+            "obj_sun",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Care Helps Nature Grow. A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "Care Helps Nature Grow. A multi-scene story where a child plants a seed, waters it, and watches it sprout and grow into a leafy tree.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "story_child_planting_tree",
+        "stepIndex": 5,
+        "stepRole": "summary"
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "child",
+      "relation": "plants",
+      "target": "seed",
+      "description": "Child plants a seed in soil."
+    },
+    {
+      "source": "watering_can",
+      "relation": "waters",
+      "target": "sprout",
+      "description": "Water helps the seed sprout and grow."
+    },
+    {
+      "source": "sprout",
+      "relation": "grows_into",
+      "target": "tree",
+      "description": "Sprout grows into a full tree."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "illustrative",
+    "checks": [
+      {
+        "id": "model_fidelity_notice",
+        "passed": true,
+        "fidelity": "illustrative",
+        "message": "Tree growth time is compressed into animated stages for storytelling."
+      }
+    ],
+    "warnings": [
+      "Approximation notice: Tree growth time is compressed into animated stages for storytelling."
+    ],
+    "approximations": [
+      "Tree growth time is compressed into animated stages for storytelling."
+    ],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

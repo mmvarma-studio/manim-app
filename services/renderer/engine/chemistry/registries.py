@@ -254,6 +254,45 @@ MOLECULE_REGISTRY: dict[str, MoleculeSpec] = {
         bonds=(),
         composition={"C": 6, "H": 12, "O": 6},
     ),
+    "HCl": MoleculeSpec(
+        id="HCl",
+        formula="HCl",
+        name="Hydrochloric acid",
+        geometry="linear",
+        bond_angle="180°",
+        atoms=(AtomNode("H", -0.36, 0.0, 0.24), AtomNode("Cl", 0.36, 0.0, 0.36)),
+        bonds=(BondEdge(0, 1, "single"),),
+        composition={"H": 1, "Cl": 1},
+    ),
+    "NaOH": MoleculeSpec(
+        id="NaOH",
+        formula="NaOH",
+        name="Sodium hydroxide",
+        geometry="ionic pair (simplified)",
+        bond_angle=None,
+        atoms=(
+            AtomNode("Na", -0.62, 0.0, 0.34, charge="+"),
+            AtomNode("O", 0.22, 0.0, 0.33, charge="−"),
+            AtomNode("H", 0.78, 0.0, 0.22),
+        ),
+        bonds=(BondEdge(0, 1, "ionic"), BondEdge(1, 2, "single")),
+        composition={"Na": 1, "O": 1, "H": 1},
+    ),
+    "H2O2": MoleculeSpec(
+        id="H2O2",
+        formula="H₂O₂",
+        name="Hydrogen peroxide",
+        geometry="skewed chain (2D projection)",
+        bond_angle=None,
+        atoms=(
+            AtomNode("H", -0.78, -0.25, 0.22),
+            AtomNode("O", -0.32, 0.16, 0.32),
+            AtomNode("O", 0.32, -0.16, 0.32),
+            AtomNode("H", 0.78, 0.25, 0.22),
+        ),
+        bonds=(BondEdge(0, 1, "single"), BondEdge(1, 2, "single"), BondEdge(2, 3, "single")),
+        composition={"H": 2, "O": 2},
+    ),
 }
 
 # ChemicalBondRegistry
@@ -311,6 +350,61 @@ REACTION_REGISTRY: dict[str, ReactionSpec] = {
         reactants=((6, "CO2"), (6, "H2O")),
         products=((1, "C6H12O6"), (6, "O2")),
     ),
+    "acid_base_neutralization": ReactionSpec(
+        id="acid_base_neutralization",
+        name="Acid-Base Neutralization",
+        equation="HCl + NaOH → NaCl + H₂O",
+        reactants=((1, "HCl"), (1, "NaOH")),
+        products=((1, "NaCl"), (1, "H2O")),
+    ),
+    "hydrogen_peroxide_decomp": ReactionSpec(
+        id="hydrogen_peroxide_decomp",
+        name="Decomposition of Hydrogen Peroxide",
+        equation="2H₂O₂ → 2H₂O + O₂",
+        reactants=((2, "H2O2"),),
+        products=((2, "H2O"), (1, "O2")),
+    ),
+}
+
+
+@dataclass(frozen=True)
+class PhSubstanceSpec:
+    name: str
+    ph: int
+    kind: str  # acid | neutral | base
+    color: str
+
+
+PH_SUBSTANCE_REGISTRY: tuple[PhSubstanceSpec, ...] = (
+    PhSubstanceSpec("Battery Acid", 1, "acid", "#DC2626"),
+    PhSubstanceSpec("Lemon Juice", 2, "acid", "#EA580C"),
+    PhSubstanceSpec("Vinegar", 3, "acid", "#F59E0B"),
+    PhSubstanceSpec("Pure Water", 7, "neutral", "#16A34A"),
+    PhSubstanceSpec("Baking Soda", 9, "base", "#0EA5E9"),
+    PhSubstanceSpec("Soap", 10, "base", "#2563EB"),
+    PhSubstanceSpec("Bleach", 13, "base", "#6D28D9"),
+    PhSubstanceSpec("NaOH", 14, "base", "#581C87"),
+)
+
+PH_SCALE_COLORS: tuple[str, ...] = (
+    "#B91C1C", "#DC2626", "#EA580C", "#F59E0B", "#EAB308",
+    "#A3E635", "#4ADE80", "#16A34A", "#14B8A6", "#0EA5E9",
+    "#2563EB", "#4F46E5", "#6D28D9", "#7E22CE", "#581C87",
+)
+
+PERIODIC_TREND_ROWS: tuple[tuple[str, ...], ...] = (
+    ("Li", "Be", "B", "C", "N", "O", "F", "Ne"),
+    ("Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"),
+)
+
+ELEMENT_RADIUS_PM: dict[str, int] = {
+    "Li": 152, "Be": 112, "B": 85, "C": 77, "N": 70, "O": 66, "F": 64, "Ne": 38,
+    "Na": 186, "Mg": 160, "Al": 143, "Si": 117, "P": 110, "S": 104, "Cl": 99, "Ar": 71,
+}
+
+ELEMENT_ELECTRONEGATIVITY: dict[str, float] = {
+    "Li": 1.0, "Be": 1.6, "B": 2.0, "C": 2.6, "N": 3.0, "O": 3.4, "F": 4.0, "Ne": 0.0,
+    "Na": 0.9, "Mg": 1.3, "Al": 1.6, "Si": 1.9, "P": 2.2, "S": 2.6, "Cl": 3.2, "Ar": 0.0,
 }
 
 # LaboratoryObjectRegistry

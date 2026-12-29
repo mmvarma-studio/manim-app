@@ -95,8 +95,70 @@ def test_unsupported_and_gibberish_prompts_fail_honestly() -> None:
     engine = SubjectRecognitionEngine()
     validator = ScientificCorrectnessValidator()
 
-    for bad_prompt in ("asdfgh", "   ", "Explain quantum chromodynamics lattice renormalization"):
+    for bad_prompt in ("asdfgh", "   ", "qwerty"):
         plan = engine.recognize(bad_prompt)
         assert plan.supported is False
         assert plan.unsupported_reason
         assert validator.validate(plan).ok is False
+
+
+def test_arbitrary_math_and_physics_prompts_use_universal_explainer() -> None:
+    engine = SubjectRecognitionEngine()
+    validator = ScientificCorrectnessValidator()
+
+    qcd = engine.recognize("Explain quantum chromodynamics lattice renormalization")
+    assert qcd.supported is True
+    assert qcd.subject == "physics"
+    assert qcd.scene_kind == "universal_explainer"
+    assert validator.validate(qcd).ok is True
+    assert "universal_explainer" in MULTI_SUBJECT_DISPATCH
+
+    calc = engine.recognize("Explain calculus derivatives with f'(x) = 2x and y = x^2")
+    assert calc.supported is True
+    assert calc.subject == "mathematics"
+    assert calc.scene_kind == "universal_explainer"
+    assert any("y = x²" in eq for eq in calc.equations)
+    assert validator.validate(calc).ok is True
+
+
+def test_llm_meta_prompts_do_not_fail_and_strip_boilerplate() -> None:
+    engine = SubjectRecognitionEngine()
+    validator = ScientificCorrectnessValidator()
+
+    math_meta = engine.recognize(
+        "COMPLETE MATHEMATICS TOPIC EXPLANATION PROMPT Act as an expert Mathematics prof"
+    )
+    assert math_meta.supported is True
+    assert math_meta.subject == "mathematics"
+    assert math_meta.scene_kind == "universal_explainer"
+    assert "act as" not in math_meta.title.lower()
+    assert validator.validate(math_meta).ok is True
+
+    phys_meta = engine.recognize(
+        "UNIVERSAL PHYSICS TOPIC EXPLANATION PROMPT Act as a highly experienced Physics "
+    )
+    assert phys_meta.supported is True
+    assert phys_meta.subject == "physics"
+    assert phys_meta.scene_kind == "universal_explainer"
+    assert "act as" not in phys_meta.title.lower()
+    assert validator.validate(phys_meta).ok is True
+
+    with_topic = engine.recognize(
+        "COMPLETE MATHEMATICS TOPIC EXPLANATION PROMPT Act as an expert Mathematics professor. "
+        "Topic: Quadratic Equations. Formula: x^2 - 5x + 6 = 0"
+    )
+    assert with_topic.supported is True
+    assert with_topic.subject == "mathematics"
+    assert with_topic.scene_kind == "universal_explainer"
+    assert "quadratic equations" in with_topic.title.lower()
+    assert any("x² - 5x + 6 = 0" in eq for eq in with_topic.equations)
+    assert validator.validate(with_topic).ok is True
+
+    with_template = engine.recognize(
+        "UNIVERSAL PHYSICS TOPIC EXPLANATION PROMPT Act as a highly experienced Physics teacher. "
+        "Explain Newton's third law using a rocket."
+    )
+    assert with_template.supported is True
+    assert with_template.subject == "physics"
+    assert with_template.scene_kind == "phys_newtons_third_law"
+    assert validator.validate(with_template).ok is True

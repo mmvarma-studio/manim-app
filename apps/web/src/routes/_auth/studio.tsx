@@ -1,5 +1,6 @@
 import {
   RENDER_PRESETS,
+  estimatePromptPacing,
   type Category,
   type RenderPresetId,
 } from "@manim-app/scene-engine";
@@ -11,6 +12,8 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Code2,
+  Copy,
   Download,
   Film,
   Layers,
@@ -18,10 +21,12 @@ import {
   Lock,
   Menu,
   Plus,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Trash2,
   Video,
+  Wrench,
   X,
   XCircle,
 } from "lucide-react";
@@ -194,23 +199,69 @@ Show student marks and calculate highest, lowest, total, and average:
 - Neha: 85
 - Sam: 80`;
 
-const QUICK_CHIPS = [
-  { label: "★ A Day at School (10 scenes)", prompt: DAY_AT_SCHOOL_10_SCENE_SAMPLE },
-  { label: "★ Graphs & Charts (11 scenes)", prompt: GRAPHS_11_SCENE_SAMPLE },
-  { label: "★ MATRICES (16 scenes)", prompt: MATRICES_16_SCENE_SAMPLE },
-  { label: "Math · Addition (apples)", prompt: "Explain addition using apples." },
-  { label: "Physics · Newton's 3rd Law", prompt: "Explain Newton's third law using a rocket." },
-  { label: "Physics · Electric Circuit", prompt: "How does an electric circuit work?" },
-  { label: "Physics · Car Speed Graph", prompt: "Explain how a car's speed changes over time." },
-  { label: "Chem · Atom Structure", prompt: "Explain the structure of an atom." },
-  { label: "Chem · Water Formation (H₂O)", prompt: "How are water molecules formed?" },
-  { label: "Chem · Ionic vs Covalent", prompt: "Explain ionic and covalent bonding." },
-  { label: "Bio · Photosynthesis", prompt: "Explain photosynthesis." },
-  { label: "Bio · Human Heart", prompt: "Show how the human heart pumps blood." },
-  { label: "CS · Binary Addition", prompt: "Explain binary addition." },
-  { label: "CS · CPU Processor", prompt: "Explain the working of a computer processor." },
-  { label: "Geo · Water Cycle", prompt: "Show the water cycle." },
-] as const;
+const ICE_MELTING_6_SCENE_SAMPLE = `Create a visually attractive 2D/2.5D Manim educational physics animation explaining **"Why Does Ice Melt When We Heat It?"**
+
+Show a transparent glass containing ice cubes placed on a table.
+
+1. **Starting condition:** Show solid ice cubes at 0°C. Zoom inside the ice and show water molecules arranged in an organized structure, vibrating around fixed positions.
+
+2. **Heating process:** Show heat energy transferring from the surroundings into the ice. Display animated heat-flow arrows moving toward the ice.
+
+3. **Particle visualization:** Gradually increase the vibration of the water molecules as energy is supplied.
+
+4. **Melting process:** Show the ice structure breaking down and changing into liquid water. Animate the molecules becoming less organized and moving past one another.
+
+5. **Thermometer:** Display an animated thermometer. Explain that during melting at standard atmospheric pressure, pure ice and water remain at approximately 0°C until the ice has melted.
+
+6. **Final result:** Show the completely melted ice becoming liquid water. Display the difference between solid and liquid particle arrangements.
+
+Narration:
+"When we give heat energy to ice, its particles gain energy. At its melting point, the ice begins changing into liquid water. The particles can now move past one another. This process is called melting."`;
+
+type SubjectFilter = "all" | "math" | "physics" | "chemistry" | "other";
+
+const QUICK_CHIPS: ReadonlyArray<{
+  label: string;
+  subject: Exclude<SubjectFilter, "all">;
+  featured?: boolean;
+  prompt: string;
+}> = [
+  { label: "★ Why Does Ice Melt? (6 scenes)", subject: "physics", featured: true, prompt: ICE_MELTING_6_SCENE_SAMPLE },
+  { label: "★ A Day at School (10 scenes)", subject: "math", featured: true, prompt: DAY_AT_SCHOOL_10_SCENE_SAMPLE },
+  { label: "★ Graphs & Charts (11 scenes)", subject: "math", featured: true, prompt: GRAPHS_11_SCENE_SAMPLE },
+  { label: "★ MATRICES (16 scenes)", subject: "math", featured: true, prompt: MATRICES_16_SCENE_SAMPLE },
+  { label: "Math · Addition (apples)", subject: "math", prompt: "Explain addition using apples." },
+  { label: "Physics · Gravity (Apple)", subject: "physics", prompt: "Explain gravity using a falling apple and Earth." },
+  { label: "Physics · Newton's 2nd Law (F=ma)", subject: "physics", prompt: "Explain Newton's second law F = m × a using mass and acceleration." },
+  { label: "Physics · Newton's 3rd Law", subject: "physics", prompt: "Explain Newton's third law using a rocket." },
+  { label: "Physics · Projectile Motion", subject: "physics", prompt: "Explain projectile motion and its parabolic trajectory." },
+  { label: "Physics · Waves & Sound", subject: "physics", prompt: "Explain waves, wavelength, frequency, and sound waves." },
+  { label: "Physics · Optics & Refraction", subject: "physics", prompt: "Explain refraction, Snell's law, and convex lens ray diagram." },
+  { label: "Physics · Pendulum Energy", subject: "physics", prompt: "Explain kinetic and potential energy conservation using a pendulum." },
+  { label: "Physics · Electric Circuit", subject: "physics", prompt: "How does an electric circuit work?" },
+  { label: "Physics · Car Speed Graph", subject: "physics", prompt: "Explain how a car's speed changes over time." },
+  { label: "Chem · States of Matter", subject: "chemistry", prompt: "Explain states of matter: solid, liquid, and gas." },
+  { label: "Chem · Acids, Bases & pH Scale", subject: "chemistry", prompt: "Explain acids, bases, pH scale, and neutralization." },
+  { label: "Chem · Balancing Equations (CH₄)", subject: "chemistry", prompt: "Explain balancing chemical equation for combustion of methane CH4 + O2." },
+  { label: "Chem · Periodic Trends", subject: "chemistry", prompt: "Explain periodic table trends: atomic radius and electronegativity." },
+  { label: "Chem · Reaction Types & Energy", subject: "chemistry", prompt: "Explain types of chemical reactions, exothermic and endothermic." },
+  { label: "Chem · Atom Structure", subject: "chemistry", prompt: "Explain the structure of an atom." },
+  { label: "Chem · Water Formation (H₂O)", subject: "chemistry", prompt: "How are water molecules formed?" },
+  { label: "Chem · Ionic vs Covalent", subject: "chemistry", prompt: "Explain ionic and covalent bonding." },
+  { label: "Bio · Photosynthesis", subject: "other", prompt: "Explain photosynthesis." },
+  { label: "Bio · Human Heart", subject: "other", prompt: "Show how the human heart pumps blood." },
+  { label: "CS · Binary Addition", subject: "other", prompt: "Explain binary addition." },
+  { label: "CS · CPU Processor", subject: "other", prompt: "Explain the working of a computer processor." },
+  { label: "Geo · Water Cycle", subject: "other", prompt: "Show the water cycle." },
+];
+
+const SUBJECT_FILTER_TABS: ReadonlyArray<{ id: SubjectFilter; label: string }> = [
+  { id: "all", label: "All Subjects" },
+  { id: "math", label: "Math" },
+  { id: "physics", label: "Physics" },
+  { id: "chemistry", label: "Chemistry" },
+  { id: "other", label: "Bio / CS / Geo" },
+];
 
 const ACTIVE_STATUSES = new Set([
   "queued",
@@ -252,9 +303,12 @@ function statusToStep(status: string): number {
   }
 }
 
-function detectSceneCount(text: string): number {
-  const matches = text.match(/^\s*#{0,3}\s*SCENE\s+\d+\s*[:\-–]/gim);
-  return matches && matches.length >= 2 ? Math.min(25, matches.length) : 1;
+function formatEstDuration(seconds: number): string {
+  const s = Math.max(1, Math.round(seconds));
+  if (s < 60) return `~${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return rem === 0 ? `~${m}m` : `~${m}m ${rem}s`;
 }
 
 function formatShortDate(date: Date | string): string {
@@ -273,14 +327,18 @@ function StudioPage() {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [promptExpanded, setPromptExpanded] = useState(false);
   const [visualPlanOpen, setVisualPlanOpen] = useState(false);
+  const [planTab, setPlanTab] = useState<"scenes" | "completeness" | "code" | "validation">("scenes");
 
   const [prompt, setPrompt] = useState("");
   const [category, setCategory] = useState<Category | "auto">("auto");
   const [preset, setPreset] = useState<RenderPresetId>("480p15");
+  const [theme, setTheme] = useState<"light" | "dark_3b1b">("light");
+  const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>("all");
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [selectedSceneId, setSelectedSceneId] = useState<string | null>(null);
 
-  const detectedScenes = useMemo(() => detectSceneCount(prompt), [prompt]);
+  const pacing = useMemo(() => estimatePromptPacing(prompt), [prompt]);
+  const detectedScenes = pacing.sceneCount;
 
   const rendererHealth = useQuery({
     ...trpc.jobs.health.queryOptions(),
@@ -312,6 +370,18 @@ function StudioPage() {
       const st = activeJobQuery.data?.status;
       return st && ACTIVE_STATUSES.has(st) ? 2000 : false;
     },
+  });
+
+  const inspectQuery = useQuery({
+    ...trpc.jobs.inspect.queryOptions({ id: selectedJobId ?? "" }),
+    enabled: Boolean(selectedJobId) && (visualPlanOpen || activeJobQuery.data?.status === "failed"),
+    retry: false,
+  });
+
+  const toolchainQuery = useQuery({
+    ...trpc.jobs.toolchain.queryOptions(),
+    enabled: visualPlanOpen && planTab === "validation",
+    retry: false,
   });
 
   useEffect(() => {
@@ -389,6 +459,7 @@ function StudioPage() {
       prompt: text,
       category: category === "auto" ? undefined : category,
       preset,
+      theme,
     });
   };
 
@@ -576,22 +647,44 @@ function StudioPage() {
                 rendering — zero AI, real downloadable MP4 videos.
               </p>
 
-              <div className="mt-7 flex flex-wrap justify-center gap-2">
-                {QUICK_CHIPS.map((chip) => (
+              <div className="mt-7 flex flex-wrap justify-center gap-1.5">
+                {SUBJECT_FILTER_TABS.map((tab) => (
                   <button
-                    key={chip.label}
+                    key={tab.id}
                     type="button"
-                    onClick={() => handleGenerate(chip.prompt)}
-                    disabled={createMutation.isPending}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs transition ${
-                      chip.label.startsWith("★")
-                        ? "border-violet-500/50 bg-violet-500/15 font-medium text-violet-200 hover:bg-violet-500/25"
-                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                    onClick={() => setSubjectFilter(tab.id)}
+                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                      subjectFilter === tab.id
+                        ? "bg-white text-zinc-950"
+                        : "bg-white/[0.05] text-zinc-400 hover:bg-white/[0.1] hover:text-zinc-200"
                     }`}
                   >
-                    {chip.label}
+                    {tab.label}
                   </button>
                 ))}
+              </div>
+
+              <div className="mt-3.5 flex flex-wrap justify-center gap-2">
+                {QUICK_CHIPS.filter((c) => subjectFilter === "all" || c.subject === subjectFilter).map((chip) => {
+                  const chipStyle = chip.featured
+                    ? "border-violet-500/50 bg-violet-500/15 font-medium text-violet-200 hover:bg-violet-500/25"
+                    : chip.subject === "physics"
+                      ? "border-sky-500/30 bg-sky-500/10 text-sky-200 hover:bg-sky-500/20"
+                      : chip.subject === "chemistry"
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20"
+                        : "border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white";
+                  return (
+                    <button
+                      key={chip.label}
+                      type="button"
+                      onClick={() => handleGenerate(chip.prompt)}
+                      disabled={createMutation.isPending}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs transition ${chipStyle}`}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           ) : (
@@ -774,30 +867,216 @@ function StudioPage() {
 
                   {visualPlanOpen && scenes.length > 0 && (
                     <div className="mt-3 rounded-xl border border-white/10 bg-[#14141B]/95 p-3.5 text-xs">
-                      <div className="mb-2 flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                        <span>Universal Multi-Subject Plan ({scenes.length} {scenes.length === 1 ? "scene" : "scenes"})</span>
-                        <span className="text-emerald-400">Zero AI · Verified · Light Theme</span>
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-1.5">
+                          {(
+                            [
+                              { id: "scenes", label: `Scenes & Plan (${scenes.length})`, Icon: Layers },
+                              { id: "completeness", label: "Completeness", Icon: ShieldCheck },
+                              { id: "code", label: "Manim Code", Icon: Code2 },
+                              { id: "validation", label: "Validation & Tools", Icon: Wrench },
+                            ] as const
+                          ).map(({ id, label, Icon }) => (
+                            <button
+                              key={id}
+                              type="button"
+                              onClick={() => setPlanTab(id)}
+                              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+                                planTab === id
+                                  ? "bg-violet-600 text-white"
+                                  : "bg-white/[0.04] text-zinc-400 hover:bg-white/[0.09] hover:text-zinc-200"
+                              }`}
+                            >
+                              <Icon className="h-3 w-3" />
+                              {label}
+                            </button>
+                          ))}
+                        </div>
+                        <span className="text-[11px] text-emerald-400">
+                          Zero AI · {inspectQuery.data?.theme === "dark_3b1b" ? "3b1b Dark" : "Light Theme"}
+                        </span>
                       </div>
-                      <div className="grid gap-1.5 sm:grid-cols-2">
-                        {scenes.map((sc) => (
-                          <div
-                            key={sc.id}
-                            className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5"
-                          >
-                            <div className="min-w-0">
-                              <div className="truncate font-medium text-zinc-200">
-                                {sc.sceneIndex + 1}. {sc.title}
+
+                      {planTab === "scenes" && (
+                        <div className="space-y-2.5">
+                          {inspectQuery.data?.selectedTools && inspectQuery.data.selectedTools.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[10px] uppercase tracking-wider text-zinc-500">Tools:</span>
+                              {inspectQuery.data.selectedTools.map((tool) => (
+                                <span
+                                  key={tool}
+                                  className="rounded border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-200"
+                                >
+                                  {tool}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <div className="grid gap-1.5 sm:grid-cols-2">
+                            {scenes.map((sc) => (
+                              <div
+                                key={sc.id}
+                                className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5"
+                              >
+                                <div className="min-w-0">
+                                  <div className="truncate font-medium text-zinc-200">
+                                    {sc.sceneIndex + 1}. {sc.title}
+                                  </div>
+                                  <div className="truncate font-mono text-[10px] text-violet-300">
+                                    {sc.sceneType}
+                                  </div>
+                                </div>
+                                <span className="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] capitalize text-zinc-400">
+                                  {sc.status}
+                                </span>
                               </div>
-                              <div className="truncate font-mono text-[10px] text-violet-300">
-                                {sc.sceneType}
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {planTab === "completeness" && (
+                        <div className="space-y-2">
+                          {inspectQuery.data?.completenessReport ? (
+                            <>
+                              <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
+                                <span className="font-medium text-zinc-200">
+                                  Prompt-to-Video Completeness Score
+                                </span>
+                                <span
+                                  className={`font-mono text-sm font-semibold ${
+                                    inspectQuery.data.completenessReport.passed
+                                      ? "text-emerald-400"
+                                      : "text-amber-300"
+                                  }`}
+                                >
+                                  {inspectQuery.data.completenessReport.scorePct}%
+                                </span>
+                              </div>
+                              <div className="grid gap-2 sm:grid-cols-2 text-[11px]">
+                                <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2">
+                                  <div className="mb-1 text-zinc-400">Covered Objects & Actions</div>
+                                  <div className="text-zinc-200">
+                                    {[
+                                      ...inspectQuery.data.completenessReport.coveredObjects,
+                                      ...inspectQuery.data.completenessReport.coveredActions,
+                                    ].join(", ") || "—"}
+                                  </div>
+                                </div>
+                                <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2">
+                                  <div className="mb-1 text-zinc-400">Formulas & Sequence</div>
+                                  <div className="text-zinc-200">
+                                    {inspectQuery.data.completenessReport.coveredFormulas.join(", ") || "No formulas"} ·{" "}
+                                    {inspectQuery.data.completenessReport.sequencePreserved
+                                      ? "Sequence OK"
+                                      : "Sequence warning"}
+                                  </div>
+                                </div>
+                              </div>
+                              {inspectQuery.data.completenessReport.illustrativeItems.length > 0 && (
+                                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-amber-200">
+                                  Illustrative note:{" "}
+                                  {inspectQuery.data.completenessReport.illustrativeItems.join(" ")}
+                                </div>
+                              )}
+                              {inspectQuery.data.completenessReport.unsupportedParts.length > 0 && (
+                                <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-2 text-[11px] text-red-200">
+                                  Unsupported parts:{" "}
+                                  {inspectQuery.data.completenessReport.unsupportedParts.join("; ")}
+                                </div>
+                              )}
+                            </>
+                          ) : (
+                            <p className="text-zinc-400">
+                              Completeness report unavailable for legacy/multi-scene script jobs.
+                            </p>
+                          )}
+                        </div>
+                      )}
+
+                      {planTab === "code" && (
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] text-zinc-400">
+                              Exact Manim CE Python code executed for this render
+                            </span>
+                            {inspectQuery.data?.generatedCode && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  void navigator.clipboard.writeText(inspectQuery.data?.generatedCode ?? "");
+                                  toast.success("Manim code copied");
+                                }}
+                                className="inline-flex items-center gap-1 rounded border border-white/10 bg-white/[0.04] px-2 py-1 text-[10px] text-zinc-200 hover:bg-white/[0.1]"
+                              >
+                                <Copy className="h-3 w-3" />
+                                Copy
+                              </button>
+                            )}
+                          </div>
+                          <pre className="max-h-72 overflow-auto rounded-lg border border-white/[0.06] bg-[#09090B] p-3 font-mono text-[10px] leading-relaxed text-zinc-200">
+                            {inspectQuery.data?.generatedCode || "# Python source unavailable for this job."}
+                          </pre>
+                        </div>
+                      )}
+
+                      {planTab === "validation" && (
+                        <div className="space-y-2.5 text-[11px]">
+                          {inspectQuery.data?.validationReport && (
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between text-zinc-300">
+                                <span className="font-medium">
+                                  Code Validation ({inspectQuery.data.validationReport.checks.length} checks)
+                                </span>
+                                <span
+                                  className={
+                                    inspectQuery.data.validationReport.ok
+                                      ? "text-emerald-400"
+                                      : "text-red-400"
+                                  }
+                                >
+                                  {inspectQuery.data.validationReport.ok ? "PASSED" : "FAILED"} ·{" "}
+                                  {inspectQuery.data.validationReport.repairAttempts} repair(s)
+                                </span>
+                              </div>
+                              <div className="max-h-36 overflow-auto rounded-lg border border-white/[0.06] bg-[#09090B] p-2 space-y-1">
+                                {inspectQuery.data.validationReport.checks.map((ck) => (
+                                  <div key={ck.id} className="flex items-start justify-between gap-2">
+                                    <span className="text-zinc-300">{ck.name}</span>
+                                    <span className={ck.passed ? "text-emerald-400" : "text-amber-300"}>
+                                      {ck.passed ? "OK" : ck.message.slice(0, 60)}
+                                    </span>
+                                  </div>
+                                ))}
                               </div>
                             </div>
-                            <span className="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] capitalize text-zinc-400">
-                              {sc.status}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
+                          )}
+                          {(toolchainQuery.data?.checks ?? inspectQuery.data?.toolchainStatus?.checks) && (
+                            <div>
+                              <div className="mb-1 font-medium text-zinc-300">Live Toolchain Status</div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {Object.entries(
+                                  toolchainQuery.data?.checks ??
+                                    inspectQuery.data?.toolchainStatus?.checks ??
+                                    {},
+                                ).map(([name, info]) => (
+                                  <span
+                                    key={name}
+                                    title={info.detail || ""}
+                                    className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                                      info.available
+                                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                                        : "border-white/10 bg-white/[0.03] text-zinc-500"
+                                    }`}
+                                  >
+                                    {name} {info.available ? "✓" : "—"}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -860,7 +1139,7 @@ function StudioPage() {
           <div className="relative w-full max-w-3xl">
             {/* Inline Settings Popover */}
             {settingsOpen && (
-              <div className="mb-2 grid gap-3 rounded-2xl border border-white/10 bg-[#15151C] p-3.5 shadow-2xl sm:grid-cols-2">
+              <div className="mb-2 grid gap-3 rounded-2xl border border-white/10 bg-[#15151C] p-3.5 shadow-2xl sm:grid-cols-3">
                 <div>
                   <div className="mb-1.5 text-[11px] font-medium text-zinc-400">
                     Resolution & FPS
@@ -892,6 +1171,30 @@ function StudioPage() {
                         }`}
                       >
                         {cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <div className="mb-1.5 text-[11px] font-medium text-zinc-400">Canvas Theme</div>
+                  <div className="grid grid-cols-2 rounded-lg border border-white/10 bg-[#09090B] p-1 text-xs">
+                    {(
+                      [
+                        { id: "light", label: "Light" },
+                        { id: "dark_3b1b", label: "3b1b Dark" },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setTheme(opt.id)}
+                        className={`rounded-md py-1 transition ${
+                          theme === opt.id
+                            ? "bg-violet-600 font-medium text-white"
+                            : "text-zinc-400 hover:text-white"
+                        }`}
+                      >
+                        {opt.label}
                       </button>
                     ))}
                   </div>
@@ -933,9 +1236,18 @@ function StudioPage() {
                 className="max-h-40 min-h-[36px] flex-1 resize-none bg-transparent py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
               />
 
-              {detectedScenes > 1 && (
-                <span className="mb-2 hidden shrink-0 rounded-full border border-violet-500/40 bg-violet-500/20 px-2 py-0.5 font-mono text-[10px] text-violet-200 sm:inline">
-                  {detectedScenes} scenes
+              {prompt.trim().length > 0 && pacing.sceneCount > 0 && (
+                <span
+                  title={`Split mode: ${pacing.mode.replace("_", " ")} (${pacing.sceneCount} ${pacing.sceneCount === 1 ? "scene" : "scenes"})`}
+                  className={`mb-2 hidden shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] sm:inline ${
+                    pacing.sceneCount > 1
+                      ? "border-violet-500/40 bg-violet-500/20 text-violet-200"
+                      : "border-white/10 bg-white/[0.04] text-zinc-300"
+                  }`}
+                >
+                  {pacing.sceneCount > 1
+                    ? `${pacing.sceneCount} scenes · ${formatEstDuration(pacing.estimatedDurationSec)}`
+                    : formatEstDuration(pacing.estimatedDurationSec)}
                 </span>
               )}
 

@@ -15,10 +15,13 @@ import { validateSceneIR } from "./validate";
 import { SUPPORTED_EXAMPLES } from "./vocabulary";
 
 export * from "./schema";
+export * from "./dsl-v2";
+export * from "./migrate";
 export * from "./normalize";
 export * from "./tokenize";
 export * from "./vocabulary";
 export * from "./parser";
+export * from "./prompt-pacing";
 export * from "./validate";
 export { planGeneralScene } from "./planners/general";
 export { planEducationalScene } from "./planners/educational";

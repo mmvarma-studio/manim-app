@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "constants": {
+    "g": { "value": 9.80665, "unit": "m/s²", "symbol": "g", "note": "Standard Earth surface gravitational acceleration." },
+    "c": { "value": 299792458, "unit": "m/s", "symbol": "c", "note": "Speed of light in vacuum." },
+    "G": { "value": 6.6743e-11, "unit": "N·m²/kg²", "symbol": "G", "note": "Newtonian gravitational constant." },
+    "NA": { "value": 6.02214076e23, "unit": "mol⁻¹", "symbol": "Nₐ", "note": "Avogadro constant." },
+    "pi": { "value": 3.141592653589793, "unit": "1", "symbol": "π", "note": "Ratio of circumference to diameter." }
+  },
+  "units": {
+    "m": { "dimension": "length", "toSiFactor": 1, "siUnit": "m" },
+    "cm": { "dimension": "length", "toSiFactor": 0.01, "siUnit": "m" },
+    "km": { "dimension": "length", "toSiFactor": 1000, "siUnit": "m" },
+    "s": { "dimension": "time", "toSiFactor": 1, "siUnit": "s" },
+    "min": { "dimension": "time", "toSiFactor": 60, "siUnit": "s" },
+    "m/s": { "dimension": "velocity", "toSiFactor": 1, "siUnit": "m/s" },
+    "km/h": { "dimension": "velocity", "toSiFactor": 0.2777777778, "siUnit": "m/s" },
+    "m/s²": { "dimension": "acceleration", "toSiFactor": 1, "siUnit": "m/s²" },
+    "kg": { "dimension": "mass", "toSiFactor": 1, "siUnit": "kg" },
+    "g": { "dimension": "mass", "toSiFactor": 0.001, "siUnit": "kg" },
+    "N": { "dimension": "force", "toSiFactor": 1, "siUnit": "N" },
+    "J": { "dimension": "energy", "toSiFactor": 1, "siUnit": "J" },
+    "°C": { "dimension": "temperature", "toSiFactor": 1, "toSiOffset": 273.15, "siUnit": "K" },
+    "°F": { "dimension": "temperature", "toSiFactor": 0.5555555556, "toSiOffset": 255.3722222222, "siUnit": "K" },
+    "K": { "dimension": "temperature", "toSiFactor": 1, "toSiOffset": 0, "siUnit": "K" }
+  },
+  "elements": {
+    "H": { "symbol": "H", "name": "Hydrogen", "atomicNumber": 1, "atomicMass": 1.008, "valency": 1, "color": "#E2E8F0", "radius": 0.34 },
+    "C": { "symbol": "C", "name": "Carbon", "atomicNumber": 6, "atomicMass": 12.011, "valency": 4, "color": "#334155", "radius": 0.48 },
+    "N": { "symbol": "N", "name": "Nitrogen", "atomicNumber": 7, "atomicMass": 14.007, "valency": 3, "color": "#3B82F6", "radius": 0.46 },
+    "O": { "symbol": "O", "name": "Oxygen", "atomicNumber": 8, "atomicMass": 15.999, "valency": 2, "color": "#EF4444", "radius": 0.52 },
+    "Na": { "symbol": "Na", "name": "Sodium", "atomicNumber": 11, "atomicMass": 22.99, "valency": 1, "color": "#A855F7", "radius": 0.58 },
+    "Cl": { "symbol": "Cl", "name": "Chlorine", "atomicNumber": 17, "atomicMass": 35.45, "valency": 1, "color": "#22C55E", "radius": 0.54 }
+  },
+  "molecules": {
+    "H2O": { "formula": "H₂O", "name": "Water", "atoms": { "H": 2, "O": 1 }, "bondAngleDeg": 104.5, "geometry": "bent", "simplified": true },
+    "CO2": { "formula": "CO₂", "name": "Carbon Dioxide", "atoms": { "C": 1, "O": 2 }, "bondAngleDeg": 180, "geometry": "linear", "simplified": true },
+    "O2": { "formula": "O₂", "name": "Oxygen", "atoms": { "O": 2 }, "bondAngleDeg": 180, "geometry": "linear", "simplified": true },
+    "H2": { "formula": "H₂", "name": "Hydrogen Gas", "atoms": { "H": 2 }, "bondAngleDeg": 180, "geometry": "linear", "simplified": true },
+    "CH4": { "formula": "CH₄", "name": "Methane", "atoms": { "C": 1, "H": 4 }, "bondAngleDeg": 109.5, "geometry": "tetrahedral", "simplified": true },
+    "C6H12O6": { "formula": "C₆H₁₂O₆", "name": "Glucose", "atoms": { "C": 6, "H": 12, "O": 6 }, "geometry": "ring_simplified", "simplified": true }
+  },
+  "reactions": {
+    "water_formation": {
+      "equation": "2H₂ + O₂ → 2H₂O",
+      "reactants": { "H": 4, "O": 2 },
+      "products": { "H": 4, "O": 2 },
+      "note": "Exothermic synthesis of water molecules."
+    },
+    "photosynthesis": {
+      "equation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+      "reactants": { "C": 6, "H": 12, "O": 18 },
+      "products": { "C": 6, "H": 12, "O": 18 },
+      "note": "Overall balanced stoichiometry driven by sunlight in chloroplasts."
+    }
+  }
+}

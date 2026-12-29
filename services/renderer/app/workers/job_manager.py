@@ -20,16 +20,16 @@ from app.schemas.api import (
     GenerateRequest,
     LifecycleStatus,
 )
-from engine.analyzer.pipeline import analyze_prompt
 from engine.analyzer.script_parser import parse_script
-from engine.generator.concept_scenes import render_concept_to_mp4
-from engine.generator.universal_runner import render_universal_plan_to_mp4
+from engine.planner.universal_planner import plan_prompt_to_dsl_v2
+from engine.renderer.code_runner import execute_validated_bundle, verify_mp4_playable
+from engine.renderer.manim_code_gen import generate_manim_code_for_dsl, generate_scene_code_bundle
 from engine.renderer.segment_stitcher import (
     render_script_scene_segment,
     stitch_mp4_segments,
 )
-from engine.subjects.recognition import SubjectRecognitionEngine
-from engine.subjects.validator import ScientificCorrectnessValidator
+from engine.toolchain.toolchain import probe_toolchain
+from engine.validator.auto_repair import validate_and_repair_bundle
 
 logger = get_logger("manim.worker")
 
@@ -211,6 +211,30 @@ class JobManager:
                 return None
             return [asdict(s) for s in job.scenes]
 
+    def get_inspection(self, job_id: str) -> dict[str, object] | None:
+        job_dir = resolve_safe_child(self.generated_dir, job_id)
+        inspect_file = job_dir / "inspection.json"
+        if inspect_file.is_file():
+            try:
+                return json.loads(inspect_file.read_text(encoding="utf-8"))
+            except Exception as exc:
+                logger.warning("Failed to read inspection.json for %s: %s", job_id, exc)
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if not job:
+                return None
+            return {
+                "title": job.title,
+                "prompt": job.prompt,
+                "sceneSpec": None,
+                "completenessReport": None,
+                "validationReport": None,
+                "generatedCode": "",
+                "sceneFiles": [],
+                "selectedTools": [],
+                "toolchainStatus": probe_toolchain(run_latex_test=False),
+            }
+
     def enqueue(self, req: GenerateRequest) -> dict[str, object]:
         job_id = req.jobId or f"job_{uuid.uuid4().hex[:16]}"
         video_id = f"vid_{job_id}"
@@ -261,119 +285,106 @@ class JobManager:
                 self._execute_multi_scene(job_id, script, req, width, height, out_mp4, cfg.render_timeout_sec, cancel_event)
                 return
 
-            # Single-scene prompt flow -> Universal Multi-Subject Pipeline
-            uni_engine = SubjectRecognitionEngine()
-            sci_validator = ScientificCorrectnessValidator()
-            plan = uni_engine.recognize(req.prompt)
+            # Unified code-first pipeline for ALL natural-language prompts
+            self._set_stage(job_id, "planning", 18, "Analyzing complete prompt, discourse order, and formulas.")
+            dsl = plan_prompt_to_dsl_v2(
+                req.prompt,
+                theme=req.theme,
+                export_profile={"width": width, "height": height, "fps": req.fps, "format": "mp4", "codec": "h264"},
+            )
             if cancel_event.is_set():
-                raise RenderCancelled("Cancelled during analysis.")
+                raise RenderCancelled("Cancelled during planning.")
 
-            validation = sci_validator.validate(plan)
-            if not plan.supported or not validation.ok:
-                reason = plan.unsupported_reason or "; ".join(validation.errors) or "Unsupported prompt."
+            # Block honestly ONLY when zero visual meaning can be extracted
+            if all(s.templateKind == "unsupported" for s in dsl.scenes) or (
+                dsl.completeness.unsupportedParts and dsl.conceptId is None and not any(s.objects for s in dsl.scenes)
+            ):
+                reason = "; ".join(dsl.completeness.unsupportedParts or dsl.validation.warnings) or "Prompt could not be understood into visual animation scenes."
                 self._set_stage(job_id, "failed", 0, reason, error=reason[:500])
                 return
 
-            def on_stage(stage: str, pct: int) -> None:
-                if stage == "encoding":
-                    self._set_stage(job_id, "encoding", 85, "Encoding web-ready H.264 MP4.")
-                elif stage == "rendering":
-                    self._set_stage(job_id, "rendering", max(40, min(80, pct)), "Rendering Manim animation.")
-
-            if plan.scene_kind != "legacy_concept":
-                self._set_stage(
-                    job_id,
-                    "planning",
-                    20,
-                    f"Recognized subject='{plan.subject}' concept='{plan.concept}' ({plan.scene_kind}).",
-                    title=plan.title,
-                )
-                sc_id = f"{job_id}_scene_1"
-                st = SceneState(
-                    id=sc_id,
-                    jobId=job_id,
-                    sceneIndex=0,
-                    sceneType=plan.scene_kind,
-                    title=plan.title,
-                    status="generating",
-                    progress=30,
-                    sceneData=plan.to_dict(),
-                )
-                with self._lock:
-                    job = self._jobs[job_id]
-                    job.scenes = [st]
-                    self._scene_index[sc_id] = job_id
-                    job.status = "generating"
-                    job.progress = 30
-                    job.logs.append(f"[generating] Verified {len(plan.checks)} scientific checks; rendering {plan.subject} scene.")
-                    self._persist_locked()
-
-                render_universal_plan_to_mp4(
-                    job_id,
-                    plan,
-                    out_mp4,
-                    width=width,
-                    height=height,
-                    fps=req.fps,
-                    timeout_sec=cfg.render_timeout_sec,
-                    cancel_event=cancel_event,
-                    on_stage=on_stage,
-                )
-                self._finalize_job(job_id, out_mp4)
-                return
-
-            # Legacy single-scene fallback (Pythagorean, shapes, bounce, walk, etc.)
-            analysis = analyze_prompt(req.prompt)
             self._set_stage(
                 job_id,
-                "planning",
-                20,
-                f"Matched concept '{analysis.concept}' (object={analysis.primary_object}).",
-                title=analysis.title,
+                "generating",
+                28,
+                f"Planned {len(dsl.scenes)} scene(s) across {', '.join(dsl.domains or [dsl.subject])}. Completeness: {dsl.completeness.scorePct}%. Generating Manim Python code.",
+                title=dsl.title,
             )
+            bundle = generate_scene_code_bundle(dsl)
+            bundle, code_report = validate_and_repair_bundle(bundle, dsl)
+            dsl.codeValidation = code_report
+            combined_code = generate_manim_code_for_dsl(dsl)
 
-            sc_id = f"{job_id}_scene_1"
-            st = SceneState(
-                id=sc_id,
-                jobId=job_id,
-                sceneIndex=0,
-                sceneType=analysis.concept,
-                title=analysis.title,
-                status="generating",
-                progress=30,
-                sceneData=analysis.__dict__,
-            )
+            job_dir = resolve_safe_child(self.generated_dir, job_id)
+            job_dir.mkdir(parents=True, exist_ok=True)
+            cache_dir = resolve_safe_child(self.generated_dir, "scene_cache")
+
+            if not code_report.ok:
+                err_msg = "Code validation failed: " + "; ".join(code_report.errors[:4])
+                # Save inspection artifacts even on validation failure so users can debug honestly
+                from engine.renderer.code_runner import save_inspection_artifacts
+
+                save_inspection_artifacts(job_dir, dsl, bundle, combined_code)
+                self._set_stage(job_id, "failed", 0, err_msg, error=err_msg[:500])
+                return
+
+            scene_states: list[SceneState] = []
             with self._lock:
                 job = self._jobs[job_id]
-                job.scenes = [st]
-                self._scene_index[sc_id] = job_id
-                job.status = "generating"
-                job.progress = 30
-                job.logs.append(f"[generating] Preparing Manim scene for '{analysis.concept}'.")
+                for idx, sc in enumerate(dsl.scenes):
+                    st = SceneState(
+                        id=sc.id,
+                        jobId=job_id,
+                        sceneIndex=idx,
+                        sceneType=sc.templateKind,
+                        title=sc.title,
+                        status="queued",
+                        progress=0,
+                        sceneData={"domain": sc.domain, "purpose": sc.purpose, "tools": sc.requiredTools},
+                    )
+                    scene_states.append(st)
+                    self._scene_index[f"{job_id}_{sc.id}"] = job_id
+                job.scenes = scene_states
+                job.status = "rendering"
+                job.progress = 34
+                job.logs.append(f"[generating] Validation PASSED ({len(code_report.checks)} checks, {code_report.repairAttempts} repair passes). Executing exact Python scene files.")
                 self._persist_locked()
 
-            if req.sceneIR is not None and analysis.concept in {"pythagorean_theorem", "triangle_sides"}:
-                render_scene_to_mp4(
-                    job_id,
-                    req.sceneIR,
-                    out_mp4,
-                    timeout_sec=cfg.render_timeout_sec,
-                    cancel_event=cancel_event,
-                    on_stage=on_stage,
-                )
-            else:
-                render_concept_to_mp4(
-                    job_id,
-                    analysis,
-                    out_mp4,
-                    width=width,
-                    height=height,
-                    fps=req.fps,
-                    timeout_sec=cfg.render_timeout_sec,
-                    cancel_event=cancel_event,
-                    on_stage=on_stage,
-                )
+            def _on_prog(idx: int, total: int, sid: str, st_name: str, seg_path: Path | None, dur: float | None) -> None:
+                with self._lock:
+                    job = self._jobs.get(job_id)
+                    if not job or idx >= len(job.scenes):
+                        return
+                    if st_name == "rendering":
+                        job.scenes[idx].status = "rendering"
+                        job.scenes[idx].progress = 30
+                        job.progress = 35 + int((idx / max(1, total)) * 48)
+                        job.logs.append(f"[rendering] Scene {idx + 1}/{total}: {job.scenes[idx].title}")
+                    elif st_name == "completed":
+                        job.scenes[idx].status = "completed"
+                        job.scenes[idx].progress = 100
+                        job.scenes[idx].durationSec = dur
+                        job.scenes[idx].videoPath = seg_path.name if seg_path else None
+                        job.scenes[idx].videoUrl = f"/api/videos/{job_id}?scene={sid}"
+                        job.progress = 35 + int(((idx + 1) / max(1, total)) * 48)
+                    job.updatedAt = _utc_now()
+                    self._persist_locked()
 
+            execute_validated_bundle(
+                job_id,
+                dsl,
+                bundle,
+                combined_code,
+                out_mp4,
+                cache_dir=cache_dir,
+                job_dir=job_dir,
+                width=width,
+                height=height,
+                fps=req.fps,
+                timeout_sec=max(120, cfg.render_timeout_sec),
+                cancel_event=cancel_event,
+                on_scene_progress=_on_prog,
+            )
             self._finalize_job(job_id, out_mp4)
 
         except RenderCancelled:
@@ -475,8 +486,8 @@ class JobManager:
         self._finalize_job(job_id, out_mp4)
 
     def _finalize_job(self, job_id: str, out_mp4: Path) -> None:
-        self._set_stage(job_id, "uploading", 95, "Finalizing video asset metadata.")
-        info = probe_video(out_mp4)
+        self._set_stage(job_id, "uploading", 95, "Verifying final MP4 playability with ffprobe.")
+        info = verify_mp4_playable(out_mp4)
         with self._lock:
             job = self._jobs[job_id]
             for sc in job.scenes:

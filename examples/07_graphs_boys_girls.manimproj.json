@@ -1,0 +1,1163 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Animated Bar Chart Comparison",
+  "prompt": "Compare the number of boys and girls using a clear animated bar chart with labels and values.",
+  "language": "en",
+  "subject": "statistics",
+  "conceptId": "stats_bar_chart",
+  "style": "professional_presentation",
+  "defaultEnvironment": "clean_math",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "Data Comparison",
+      "description": "Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "engine": "manim",
+      "templateKind": "stats_bar_chart_introduction",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_boy",
+          "assetId": "boy",
+          "category": "characters",
+          "label": "Boy",
+          "groupId": null,
+          "continuityKey": "boy",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'boys' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_girl",
+          "assetId": "girl",
+          "category": "characters",
+          "label": "Girl",
+          "groupId": null,
+          "continuityKey": "girl",
+          "color": "#EC4899",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'girls' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_bar_chart",
+          "assetId": "bar_chart",
+          "category": "diagrams",
+          "label": "Bar Chart",
+          "groupId": null,
+          "continuityKey": "bar_chart",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'stats_bar_chart'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_boy",
+            "obj_girl",
+            "obj_bar_chart"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s1_introduction_chart",
+          "type": "chart_grow",
+          "targetId": null,
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "labels": [
+              "Boys",
+              "Girls"
+            ],
+            "values": [
+              14,
+              18
+            ],
+            "unit": "students",
+            "illustrative": true
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Data Comparison. Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "Data Comparison. Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "stats_bar_chart",
+        "stepIndex": 0,
+        "stepRole": "introduction"
+      },
+      "chartData": {
+        "labels": [
+          "Boys",
+          "Girls"
+        ],
+        "values": [
+          14,
+          18
+        ],
+        "unit": "students",
+        "illustrative": true
+      }
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Identify Categories",
+      "description": "Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "engine": "manim",
+      "templateKind": "stats_bar_chart_setup",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_boy",
+          "assetId": "boy",
+          "category": "characters",
+          "label": "Boy",
+          "groupId": null,
+          "continuityKey": "boy",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'boys' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_girl",
+          "assetId": "girl",
+          "category": "characters",
+          "label": "Girl",
+          "groupId": null,
+          "continuityKey": "girl",
+          "color": "#EC4899",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'girls' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_bar_chart",
+          "assetId": "bar_chart",
+          "category": "diagrams",
+          "label": "Bar Chart",
+          "groupId": null,
+          "continuityKey": "bar_chart",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'stats_bar_chart'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_boy",
+            "obj_girl",
+            "obj_bar_chart"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s2_setup_chart",
+          "type": "chart_grow",
+          "targetId": null,
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "labels": [
+              "Boys",
+              "Girls"
+            ],
+            "values": [
+              14,
+              18
+            ],
+            "unit": "students",
+            "illustrative": true
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Identify Categories",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "Identify Categories",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "stats_bar_chart",
+        "stepIndex": 1,
+        "stepRole": "setup"
+      },
+      "chartData": {
+        "labels": [
+          "Boys",
+          "Girls"
+        ],
+        "values": [
+          14,
+          18
+        ],
+        "unit": "students",
+        "illustrative": true
+      }
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Animate Bar Chart",
+      "description": "Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "engine": "manim",
+      "templateKind": "stats_bar_chart_demonstration",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_boy",
+          "assetId": "boy",
+          "category": "characters",
+          "label": "Boy",
+          "groupId": null,
+          "continuityKey": "boy",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'boys' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_girl",
+          "assetId": "girl",
+          "category": "characters",
+          "label": "Girl",
+          "groupId": null,
+          "continuityKey": "girl",
+          "color": "#EC4899",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'girls' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_bar_chart",
+          "assetId": "bar_chart",
+          "category": "diagrams",
+          "label": "Bar Chart",
+          "groupId": null,
+          "continuityKey": "bar_chart",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'stats_bar_chart'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_boy",
+            "obj_girl",
+            "obj_bar_chart"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s3_demonstration_chart",
+          "type": "chart_grow",
+          "targetId": null,
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "labels": [
+              "Boys",
+              "Girls"
+            ],
+            "values": [
+              14,
+              18
+            ],
+            "unit": "students",
+            "illustrative": true
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Animate Bar Chart",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.65,
+          "text": "Animate Bar Chart",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "stats_bar_chart",
+        "stepIndex": 2,
+        "stepRole": "demonstration"
+      },
+      "chartData": {
+        "labels": [
+          "Boys",
+          "Girls"
+        ],
+        "values": [
+          14,
+          18
+        ],
+        "unit": "students",
+        "illustrative": true
+      }
+    },
+    {
+      "id": "s4_result",
+      "role": "result",
+      "title": "Compare Exact Values",
+      "description": "Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "engine": "manim",
+      "templateKind": "stats_bar_chart_result",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_boy",
+          "assetId": "boy",
+          "category": "characters",
+          "label": "Boy",
+          "groupId": null,
+          "continuityKey": "boy",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'boys' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_girl",
+          "assetId": "girl",
+          "category": "characters",
+          "label": "Girl",
+          "groupId": null,
+          "continuityKey": "girl",
+          "color": "#EC4899",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'girls' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_bar_chart",
+          "assetId": "bar_chart",
+          "category": "diagrams",
+          "label": "Bar Chart",
+          "groupId": null,
+          "continuityKey": "bar_chart",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'stats_bar_chart'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_boy",
+            "obj_girl",
+            "obj_bar_chart"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s4_result_chart",
+          "type": "chart_grow",
+          "targetId": null,
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "labels": [
+              "Boys",
+              "Girls"
+            ],
+            "values": [
+              14,
+              18
+            ],
+            "unit": "students",
+            "illustrative": true
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Compare Exact Values",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Compare Exact Values",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "stats_bar_chart",
+        "stepIndex": 3,
+        "stepRole": "result"
+      },
+      "chartData": {
+        "labels": [
+          "Boys",
+          "Girls"
+        ],
+        "values": [
+          14,
+          18
+        ],
+        "unit": "students",
+        "illustrative": true
+      }
+    },
+    {
+      "id": "s5_summary",
+      "role": "summary",
+      "title": "Summary",
+      "description": "Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "engine": "manim",
+      "templateKind": "stats_bar_chart_summary",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_boy",
+          "assetId": "boy",
+          "category": "characters",
+          "label": "Boy",
+          "groupId": null,
+          "continuityKey": "boy",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'boys' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_girl",
+          "assetId": "girl",
+          "category": "characters",
+          "label": "Girl",
+          "groupId": null,
+          "continuityKey": "girl",
+          "color": "#EC4899",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'girls' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_bar_chart",
+          "assetId": "bar_chart",
+          "category": "diagrams",
+          "label": "Bar Chart",
+          "groupId": null,
+          "continuityKey": "bar_chart",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'stats_bar_chart'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_boy",
+            "obj_girl",
+            "obj_bar_chart"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s5_summary_chart",
+          "type": "chart_grow",
+          "targetId": null,
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "labels": [
+              "Boys",
+              "Girls"
+            ],
+            "values": [
+              14,
+              18
+            ],
+            "unit": "students",
+            "illustrative": true
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Summary. Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.05,
+          "text": "Summary. Clear side-by-side animated bar chart comparing categorical quantities with axes, ticks, labels, and exact values.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "stats_bar_chart",
+        "stepIndex": 4,
+        "stepRole": "summary"
+      },
+      "chartData": {
+        "labels": [
+          "Boys",
+          "Girls"
+        ],
+        "values": [
+          14,
+          18
+        ],
+        "unit": "students",
+        "illustrative": true
+      }
+    }
+  ],
+  "relationships": [],
+  "validation": {
+    "ok": true,
+    "fidelity": "exact",
+    "checks": [
+      {
+        "id": "chart_values_non_negative",
+        "passed": true,
+        "fidelity": "exact",
+        "message": "Bar chart values valid (2 bars, total=32)."
+      }
+    ],
+    "warnings": [],
+    "approximations": [],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

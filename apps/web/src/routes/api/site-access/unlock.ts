@@ -132,6 +132,7 @@ export const Route = createFileRoute("/api/site-access/unlock")({
         const cookie = buildSessionCookie(session.token, {
           maxAgeSec: session.maxAgeSec,
           secure,
+          sessionOnly: true,
         });
 
         return jsonNoStore(

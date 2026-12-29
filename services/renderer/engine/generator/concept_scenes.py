@@ -28,7 +28,10 @@ from engine.actions.choreography import (
     animate_count_and_group,
     animate_drive,
     animate_fall_and_bounce,
+    animate_idle_float,
     animate_rain_and_evaporate,
+    animate_sparkle_burst,
+    make_soft_card,
 )
 from engine.analyzer.pipeline import AnalysisResult
 from engine.analyzer.script_parser import ParsedScene
@@ -79,16 +82,10 @@ class ConceptScene(Scene):
 
 
 def _build_countable_object(name: str, scale: float = 0.9) -> Any:
-    if name == "banana":
-        return make_banana(scale=scale)
-    if name == "orange":
-        return make_orange(scale=scale)
-    if name == "ball":
-        return make_ball(radius=0.38 * scale)
-    if name == "house":
-        return make_house(scale=0.58 * scale)
     if default_registry.find_exact(name):
         return default_registry.build(name, scale=scale)
+    if default_registry.find_exact("apple"):
+        return default_registry.build("apple", scale=scale)
     return make_apple(scale=scale)
 
 
@@ -111,10 +108,14 @@ def _play_addition(scene: Any, res: AnalysisResult) -> None:
     animate_combine(scene, group_a, group_b, center=(0.0, 0.55))
     animate_count_and_group(scene, list(group_a) + list(group_b), color=C_BLUE)
 
-    eq = Text(f"{a} + {b} = {total}", font_size=52, color=C_GREEN, weight="BOLD").move_to(np.array([0, -1.45, 0]))
-    scene.play(Write(eq), run_time=0.75)
+    eq = Text(f"{a} + {b} = {total}", font_size=48, color=C_GREEN, weight="BOLD")
+    eq_card = make_soft_card(eq.width + 0.9, eq.height + 0.42, accent=C_GREEN, fill="#F0FDF4").move_to(np.array([0, -1.45, 0]))
+    eq.move_to(eq_card[-1].get_center())
+    scene.play(FadeIn(eq_card, scale=0.85), Write(eq), run_time=0.72)
+    animate_sparkle_burst(scene, (0.0, -1.45), color=C_GREEN, radius=1.1, run_time=0.45)
+    animate_idle_float(scene, list(group_a) + list(group_b), amplitude=0.06, run_time=0.75)
     show_caption(scene, f"{total} {obj_name}{'s' if total != 1 else ''} altogether")
-    scene.wait(1.0)
+    scene.wait(0.8)
 
 
 def _play_subtraction(scene: Any, res: AnalysisResult) -> None:
@@ -180,22 +181,33 @@ def _play_car_motion(scene: Any, res: AnalysisResult) -> None:
     rig = draw_environment(scene, "road")
     scene_header(scene, "MOTION", "Rolling Wheels", accent=C_BLUE)
 
-    car, _rw, _fw = make_car(color=res.color or C_BLUE, scale=1.08)
+    car = default_registry.build("car", scale=1.10)
+    tree = default_registry.build("tree", scale=0.92)
+    sun = default_registry.build("sun", scale=0.72)
+    scene.play(FadeIn(sun.move_to(np.array([-5.1, 2.0, 0])), scale=0.7), FadeIn(tree.move_to(np.array([4.6, rig.ground_y + tree.height / 2.0 + 0.05, 0])), shift=np.array([0, 0.2, 0])), run_time=0.55)
     animate_appear_with_shadow(scene, car, (-4.1, rig.ground_y + 0.88), run_time=0.55)
-    animate_drive(scene, car, dx=8.2, run_time=2.9)
+    animate_drive(scene, car, dx=7.6, run_time=2.8)
     show_caption(scene, "Wheels spin as the car moves forward")
-    scene.wait(0.9)
+    scene.wait(0.8)
 
 
 def _play_ball_bounce(scene: Any, res: AnalysisResult) -> None:
     rig = draw_environment(scene, "garden")
     scene_header(scene, "GRAVITY", "Bouncing Ball", accent=C_GREEN)
 
-    ball = make_ball(color=res.color or C_SKY, radius=0.48)
+    ball = default_registry.build("ball", scale=1.15)
+    tree = default_registry.build("tree", scale=0.95)
+    flower = default_registry.build("flower", scale=0.78)
+    scene.play(
+        FadeIn(tree.move_to(np.array([4.4, rig.ground_y + tree.height / 2.0, 0]))),
+        FadeIn(flower.move_to(np.array([2.6, rig.ground_y + flower.height / 2.0, 0]))),
+        run_time=0.45,
+    )
     animate_appear_with_shadow(scene, ball, (-2.2, 1.8), with_shadow=False, run_time=0.5)
     animate_fall_and_bounce(scene, ball, floor_y=rig.ground_y, bounces=3, run_time_scale=0.95)
+    animate_sparkle_burst(scene, (ball.get_center()[0], rig.ground_y + 0.3), color=C_GREEN, radius=0.75, run_time=0.38)
     show_caption(scene, "Gravity pulls down; bounces lose energy")
-    scene.wait(0.9)
+    scene.wait(0.8)
 
 
 def _play_human_walk(scene: Any, res: AnalysisResult) -> None:
@@ -250,17 +262,21 @@ def _play_water_cycle(scene: Any, res: AnalysisResult) -> None:
     rig = draw_environment(scene, "nature")
     scene_header(scene, "WATER CYCLE", "Earth's Water Cycle", accent=C_SKY)
 
-    sun = make_sun(scale=0.88).move_to(np.array([-4.8, 1.85, 0]))
-    cloud = make_cloud(scale=1.28).move_to(np.array([1.9, 1.82, 0]))
-    scene.play(FadeIn(sun), FadeIn(cloud, shift=np.array([0.25, 0, 0])), run_time=0.8)
+    sun = default_registry.build("sun", scale=0.88).move_to(np.array([-4.6, 1.78, 0]))
+    cloud = default_registry.build("cloud", scale=1.18).move_to(np.array([1.7, 1.78, 0]))
+    mountain = default_registry.build("mountain", scale=1.08).move_to(np.array([4.3, rig.ground_y + 0.82, 0]))
+    tree = default_registry.build("tree", scale=0.88).move_to(np.array([-4.1, rig.ground_y + 0.72, 0]))
+    drop = default_registry.build("water_drop", scale=0.68).move_to(np.array([-1.2, 0.35, 0]))
+    scene.play(FadeIn(mountain), FadeIn(tree), FadeIn(sun, scale=0.75), FadeIn(cloud, shift=np.array([0.25, 0, 0])), FadeIn(drop, scale=0.6), run_time=0.85)
     scene.play(
         FadeIn(add_object_tag(sun, "Sun Heat", C_ORANGE, buff=0.10)),
         FadeIn(add_object_tag(cloud, "Condensation", C_SKY, buff=0.10)),
         run_time=0.45,
     )
     animate_rain_and_evaporate(scene, cloud, water_y=rig.ground_y - 0.15)
+    animate_idle_float(scene, [sun, cloud, drop], amplitude=0.07, run_time=0.85)
     show_caption(scene, "Evaporate → Condense → Rain → Repeat")
-    scene.wait(1.0)
+    scene.wait(0.8)
 
 
 def _play_basic_shape(scene: Any, res: AnalysisResult) -> None:
@@ -282,14 +298,19 @@ def _play_basic_shape(scene: Any, res: AnalysisResult) -> None:
 
 def _play_topic_explainer(scene: Any, res: AnalysisResult) -> None:
     """Delegate generic prompts straight into the visual-first object/metaphor engine."""
+    from engine.analyzer.script_parser import chunk_caption_beats, estimate_scene_duration
+
+    full_text = "\n".join(res.beats) if res.beats else res.title
     ps = ParsedScene(
         scene_index=0,
         scene_id="scene_1",
         title=res.title,
         kind="generic_visual",
-        raw_text="\n".join(res.beats) if res.beats else res.title,
-        bullets=list(res.beats[:4]),
-        caption=res.beats[0] if res.beats else res.title,
+        raw_text=full_text,
+        bullets=list(res.beats),
+        caption=full_text,
+        caption_beats=chunk_caption_beats(full_text),
+        estimated_duration_sec=estimate_scene_duration(full_text),
     )
     play_storyboard_fallback(scene, ps)
 

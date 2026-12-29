@@ -1,0 +1,1271 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Visual Addition by Grouping",
+  "prompt": "Explain 2 + 2 using two groups of apples. Show two apples, introduce two more, combine them, count all four and explain the answer.",
+  "language": "en",
+  "subject": "mathematics",
+  "conceptId": "math_visual_addition",
+  "style": "educational_cartoon",
+  "defaultEnvironment": "clean_math",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_intro",
+      "role": "introduction",
+      "title": "Visual Addition: 2 + 2",
+      "description": "",
+      "engine": "manim",
+      "templateKind": "arithmetic_intro",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "grpA_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_a",
+          "continuityKey": "grpA_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.725,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "grpB_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_b",
+          "continuityKey": "grpB_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.675,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "a1",
+          "type": "fade_in",
+          "targetId": "grpA_1",
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 0.8,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Let us understand 2 + 2 using Apples.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_intro_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.45,
+          "text": "Let us understand 2 + 2 using Apples.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [],
+      "markers": [],
+      "mathData": {
+        "arithmeticCheck": {
+          "lhs": 2,
+          "rhs": 2,
+          "op": "+",
+          "result": 4
+        }
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_first_group",
+      "role": "setup",
+      "title": "First Group: 2 Apples",
+      "description": "",
+      "engine": "manim",
+      "templateKind": "arithmetic_group_a",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "grpA_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_a",
+          "continuityKey": "grpA_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.725,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "grpA_2",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_a",
+          "continuityKey": "grpA_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.675,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_grp1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "grpA_1",
+            "grpA_2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.2,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "First, we start with 2 Apples.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_first_group_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "First, we start with 2 Apples.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [],
+      "markers": [],
+      "mathData": {
+        "groupA": 2,
+        "itemAssetId": "apple",
+        "objectCount": 2
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_second_group",
+      "role": "explanation",
+      "title": "Introduce 2 More",
+      "description": "",
+      "engine": "manim",
+      "templateKind": "arithmetic_group_b",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "grpA_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_a",
+          "continuityKey": "grpA_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.725,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "grpA_2",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_a",
+          "continuityKey": "grpA_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.675,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "grpB_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_b",
+          "continuityKey": "grpB_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.675,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "grpB_2",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "group_b",
+          "continuityKey": "grpB_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.725,
+              0.2,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_grp2",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "grpB_1",
+            "grpB_2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.2,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Next, we introduce 2 more Apples.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_second_group_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "Next, we introduce 2 more Apples.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [],
+      "markers": [],
+      "mathData": {
+        "groupA": 2,
+        "groupB": 2,
+        "itemAssetId": "apple",
+        "objectCount": 4
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_combine",
+      "role": "demonstration",
+      "title": "Combine Both Groups",
+      "description": "",
+      "engine": "manim",
+      "templateKind": "arithmetic_merge",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "item_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpA_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.725,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_2",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpA_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.575,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_3",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpB_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.575,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_4",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpB_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.725,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_merge",
+          "type": "group_merge",
+          "targetId": null,
+          "targetIds": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.5,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Now let us bring both groups together.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_combine_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.05,
+          "text": "Now let us bring both groups together.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "sfx_merge",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.4,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.6,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "groupA": 2,
+        "groupB": 2,
+        "itemAssetId": "apple",
+        "expectedTotal": 4,
+        "objectCount": 4
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_count",
+      "role": "step_by_step",
+      "title": "Count All 4",
+      "description": "",
+      "engine": "manim",
+      "templateKind": "arithmetic_count",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "item_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpA_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.725,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_2",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpA_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.575,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_3",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpB_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.575,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_4",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpB_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.725,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_count",
+          "type": "count_sequence",
+          "targetId": null,
+          "targetIds": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 2.2,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Counting one by one gives 4 Apples in total.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_count_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.25,
+          "text": "Counting one by one gives 4 Apples in total.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "sfx_tick",
+          "kind": "sfx",
+          "assetId": "count_tick",
+          "startSec": 0.3,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.5,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "groupA": 2,
+        "groupB": 2,
+        "itemAssetId": "apple",
+        "expectedTotal": 4,
+        "objectCount": 4
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_result",
+      "role": "result",
+      "title": "Result: 2 + 2 = 4",
+      "description": "",
+      "engine": "manim",
+      "templateKind": "arithmetic_result",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "item_1",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpA_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.725,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_2",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpA_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.575,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_3",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpB_1",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.575,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "item_4",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": "combined",
+          "continuityKey": "grpB_2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.725,
+              0.25,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.9,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 14.0,
+            "reasons": [
+              "matched 'apples' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "eq_final",
+          "assetId": "equation",
+          "category": "diagrams",
+          "label": "2 + 2 = 4",
+          "groupId": null,
+          "continuityKey": null,
+          "color": "#1E40AF",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": "2 + 2 = 4",
+          "latex": "2 + 2 = 4",
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -1.8,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.2,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": null,
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_eq",
+          "type": "create",
+          "targetId": "eq_final",
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Therefore, 2 plus 2 equals 4.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Therefore, 2 plus 2 equals 4.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "sfx_done",
+          "kind": "sfx",
+          "assetId": "success_chord",
+          "startSec": 0.5,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.55,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "arithmeticCheck": {
+          "lhs": 2,
+          "rhs": 2,
+          "op": "+",
+          "result": 4
+        },
+        "itemAssetId": "apple",
+        "expectedTotal": 4,
+        "objectCount": 4
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "apple",
+      "relation": "combines_with",
+      "target": "apple",
+      "description": "Two groups of apple combine together."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "exact",
+    "checks": [
+      {
+        "id": "arithmetic_sum_verified",
+        "passed": true,
+        "fidelity": "exact",
+        "message": "Verified 2 + 2 = 4"
+      }
+    ],
+    "warnings": [],
+    "approximations": [],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

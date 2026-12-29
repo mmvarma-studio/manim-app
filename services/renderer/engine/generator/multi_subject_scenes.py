@@ -11,6 +11,12 @@ from typing import Any
 
 import numpy as np
 
+from engine.actions.choreography import (
+    animate_idle_float,
+    animate_sparkle_burst,
+    make_soft_card,
+    make_tinted_icon_card,
+)
 from engine.chemistry.builders import make_atom_sphere, make_bohr_atom, make_molecule
 from engine.chemistry.registries import ELEMENT_REGISTRY
 from engine.generator.visual_math_scenes import (
@@ -31,6 +37,8 @@ from engine.generator.visual_math_scenes import (
     play_visual_math_scene,
 )
 from engine.object_registry.builders import make_cloud, make_cpu, make_keyboard, make_monitor, make_sun
+from engine.object_registry.registry import default_registry
+from engine.object_registry.svg_loader import load_contextual_icon
 from engine.subjects.models import SUBJECT_THEMES, SubjectId, UniversalPlan
 
 
@@ -45,9 +53,7 @@ def _disclaimer(scene: Any, text: str) -> Any:
 
 
 def _card(w: float, h: float, border: str, fill: str = "#FFFFFF") -> Any:
-    from manim import RoundedRectangle
-
-    return RoundedRectangle(width=w, height=h, corner_radius=0.2, color=border, stroke_width=3).set_fill(fill, opacity=0.98)
+    return make_soft_card(w, h, accent=border, fill=fill, corner_radius=0.2, stroke_width=3, with_shadow=True)
 
 
 # ---------------------------------------------------------------------------
@@ -82,24 +88,16 @@ def _scene_phys_gravity(scene: Any, plan: UniversalPlan) -> None:
     earth_lbl = Text("Earth", font_size=24, color="#FFFFFF", weight="BOLD").move_to(np.array([-2.35, -2.48, 0]))
     earth = VGroup(earth_glow, earth_ocean, land1, land2, earth_lbl)
 
-    # Simple stylized tree on Earth surface (far left) holding the apple branch
-    trunk = RoundedRectangle(width=0.26, height=1.25, corner_radius=0.06, color="#78350F", stroke_width=2).set_fill("#92400E", opacity=1.0).move_to(np.array([-4.55, -0.92, 0]))
-    canopy_a = Circle(radius=0.58, color="#15803D", stroke_width=2.5).set_fill("#22C55E", opacity=0.98).move_to(np.array([-4.78, -0.08, 0]))
-    canopy_b = Circle(radius=0.48, color="#15803D", stroke_width=2.5).set_fill("#16A34A", opacity=0.98).move_to(np.array([-4.28, 0.08, 0]))
-    branch = Line(np.array([-4.45, -0.15, 0]), np.array([-3.0, 0.65, 0]), color="#78350F", stroke_width=5)
-    tree = VGroup(branch, trunk, canopy_a, canopy_b)
-
-    # Falling apple & real-world comparison ball above Earth
-    apple = make_apple(scale=0.68).move_to(np.array([-2.6, 1.32, 0]))
-    ball = VGroup(
-        Circle(radius=0.3, color="#1D4ED8", stroke_width=3).set_fill("#60A5FA", opacity=1.0),
-        Line(np.array([-0.22, 0.14, 0]), np.array([0.22, -0.14, 0]), color="#FFFFFF", stroke_width=2.5),
-    ).move_to(np.array([-0.95, 1.32, 0]))
+    # Real illustrated SVG tree, falling apple & comparison ball above Earth
+    tree = default_registry.build("tree", scale=1.18, with_overlays=False).move_to(np.array([-4.55, -0.58, 0]))
+    apple = default_registry.build("apple", scale=0.88, with_overlays=False).move_to(np.array([-2.6, 1.32, 0]))
+    ball = default_registry.build("ball", scale=0.82, with_overlays=False).move_to(np.array([-0.95, 1.32, 0]))
     ball_lbl = Text("Ball", font_size=16, color=C_BLUE, weight="BOLD").next_to(ball, np.array([0, 1, 0]), buff=0.14)
     apple_lbl = Text("Apple", font_size=16, color=C_RED, weight="BOLD").next_to(apple, np.array([0, 1, 0]), buff=0.14)
 
     scene.play(FadeIn(earth), FadeIn(tree), run_time=0.7)
     scene.play(GrowFromCenter(apple), FadeIn(apple_lbl), GrowFromCenter(ball), FadeIn(ball_lbl), run_time=0.65)
+    animate_sparkle_burst(scene, (-1.78, 1.32), color=C_AMBER, radius=0.85, run_time=0.38)
 
     # Vertical dashed trajectory guides
     dash_apple = DashedLine(np.array([-2.6, 0.92, 0]), np.array([-2.6, -1.05, 0]), color="#94A3B8", stroke_width=2.2)
@@ -148,17 +146,12 @@ def _scene_phys_newtons_third_law(scene: Any, plan: UniversalPlan) -> None:
     pad = Rectangle(width=3.2, height=0.2, color="#334155", stroke_width=0).set_fill("#334155", opacity=1.0).move_to(np.array([-1.6, -2.52, 0]))
     scene.play(FadeIn(ground), FadeIn(pad), run_time=0.45)
 
-    # Rocket body centered left so formula/vectors sit cleanly on right
+    # Rich SVG rocket with hybrid flickering exhaust flame
     rx = -2.15
-    body = RoundedRectangle(width=0.95, height=1.85, corner_radius=0.2, color=INK, stroke_width=3).set_fill("#FFFFFF", opacity=1.0).move_to(np.array([rx, -1.25, 0]))
-    nose = Polygon(np.array([rx - 0.48, -0.35, 0]), np.array([rx + 0.48, -0.35, 0]), np.array([rx, 0.55, 0]), color=C_RED, stroke_width=3).set_fill(C_RED, opacity=1.0)
-    window = Circle_w = __import__("manim").Circle(radius=0.2, color=C_SKY, stroke_width=3).set_fill("#BAE6FD", opacity=1.0).move_to(np.array([rx, -0.95, 0]))
-    fin_l = Polygon(np.array([rx - 0.48, -1.6, 0]), np.array([rx - 0.88, -2.25, 0]), np.array([rx - 0.48, -2.18, 0]), color=C_RED, stroke_width=2.5).set_fill(C_RED, opacity=1.0)
-    fin_r = Polygon(np.array([rx + 0.48, -1.6, 0]), np.array([rx + 0.88, -2.25, 0]), np.array([rx + 0.48, -2.18, 0]), color=C_RED, stroke_width=2.5).set_fill(C_RED, opacity=1.0)
-    flame_o = Polygon(np.array([rx - 0.36, -2.18, 0]), np.array([rx + 0.36, -2.18, 0]), np.array([rx, -3.15, 0]), color="#F97316", stroke_width=0).set_fill("#F97316", opacity=0.95)
-    flame_i = Polygon(np.array([rx - 0.2, -2.18, 0]), np.array([rx + 0.2, -2.18, 0]), np.array([rx, -2.8, 0]), color="#FACC15", stroke_width=0).set_fill("#FACC15", opacity=1.0)
-    flame = VGroup(flame_o, flame_i)
-    rocket = VGroup(fin_l, fin_r, body, nose, window)
+    rocket = default_registry.build("rocket", scale=1.18, with_overlays=True).move_to(np.array([rx, -1.18, 0]))
+    flame = getattr(rocket, "flame", None)
+    if flame is not None:
+        flame.set_opacity(0.0)
     scene.play(FadeIn(rocket, shift=np.array([0, 0.4, 0])), run_time=0.65)
 
     # Equal and opposite force vectors
@@ -167,12 +160,15 @@ def _scene_phys_newtons_third_law(scene: Any, plan: UniversalPlan) -> None:
     react_arrow = Arrow(np.array([rx + 1.4, -1.75, 0]), np.array([rx + 1.4, -0.25, 0]), color=C_BLUE, stroke_width=7, buff=0, max_tip_length_to_length_ratio=0.25)
     react_lbl = Text("Reaction\n(Thrust ↑)", font_size=18, color=C_BLUE, weight="BOLD").next_to(react_arrow, np.array([1, 0, 0]), buff=0.16)
 
-    scene.play(FadeIn(flame), GrowArrow(act_arrow), FadeIn(act_lbl), run_time=0.65)
+    if flame is not None:
+        scene.play(flame.animate.set_opacity(1.0), GrowArrow(act_arrow), FadeIn(act_lbl), run_time=0.65)
+    else:
+        scene.play(GrowArrow(act_arrow), FadeIn(act_lbl), run_time=0.65)
     scene.play(GrowArrow(react_arrow), FadeIn(react_lbl), run_time=0.65)
 
     # Rocket lifts upward smoothly with flame attached!
-    assembly = VGroup(rocket, flame)
-    scene.play(assembly.animate.shift(np.array([0, 1.35, 0])), run_time=1.05)
+    scene.play(rocket.animate.shift(np.array([0, 1.35, 0])), run_time=1.05)
+    animate_sparkle_burst(scene, (rx, -1.2), color=C_AMBER, radius=0.9, run_time=0.4)
 
     # Right explanation panel
     panel_eq = _pill("F_action = −F_reaction", C_BLUE, bg="#DBEAFE", font_size=26, pad_x=0.55, pad_y=0.26).move_to(np.array([3.65, 0.85, 0]))
@@ -200,12 +196,9 @@ def _scene_phys_electric_circuit(scene: Any, plan: UniversalPlan) -> None:
     wire_r = Line(np.array([rx, ty, 0]), np.array([rx, by, 0]), color="#334155", stroke_width=5)
     wire_b = Line(np.array([rx, by, 0]), np.array([lx, by, 0]), color="#334155", stroke_width=5)
 
-    # Battery on left wire
-    bat_body = RoundedRectangle(width=0.9, height=1.35, corner_radius=0.1, color=INK, stroke_width=3).set_fill("#16A34A", opacity=0.95).move_to(np.array([lx, -0.2, 0]))
-    bat_cap = Rectangle(width=0.38, height=0.18, color=INK, stroke_width=2).set_fill("#94A3B8", opacity=1.0).move_to(np.array([lx, 0.56, 0]))
-    bat_plus = Text("+", font_size=24, color="#FFFFFF", weight="BOLD").move_to(np.array([lx, 0.2, 0]))
-    bat_minus = Text("−", font_size=24, color="#FFFFFF", weight="BOLD").move_to(np.array([lx, -0.52, 0]))
-    bat_lbl = Text("9 V\nBattery", font_size=18, color=INK, weight="BOLD").next_to(bat_body, np.array([-1, 0, 0]), buff=0.2)
+    # Real SVG battery icon on left wire (Fluent battery is already vertical!)
+    bat_svg = default_registry.build("battery", scale=1.42, with_overlays=False).move_to(np.array([lx, -0.2, 0]))
+    bat_lbl = Text("9 V\nBattery", font_size=18, color=INK, weight="BOLD").next_to(bat_svg, np.array([-1, 0, 0]), buff=0.22)
 
     # Switch on top wire (initially OPEN!)
     sw_open = Line(np.array([-2.65, ty, 0]), np.array([-1.58, ty + 0.65, 0]), color=C_RED, stroke_width=6)
@@ -213,10 +206,10 @@ def _scene_phys_electric_circuit(scene: Any, plan: UniversalPlan) -> None:
     sw_lbl_open = Text("Switch: OPEN", font_size=18, color=C_RED, weight="BOLD").move_to(np.array([-2.05, ty + 0.95, 0]))
     sw_lbl_closed = Text("Switch: CLOSED", font_size=18, color=C_GREEN, weight="BOLD").move_to(np.array([-2.05, ty + 0.55, 0]))
 
-    # Light bulb on right wire
-    bulb_off = Circle(radius=0.58, color=INK, stroke_width=3).set_fill("#E2E8F0", opacity=1.0).move_to(np.array([rx, -0.2, 0]))
-    bulb_on = Circle(radius=0.58, color="#CA8A04", stroke_width=4).set_fill("#FDE047", opacity=1.0).move_to(np.array([rx, -0.2, 0]))
-    halo = Circle(radius=0.92, color="#FACC15", stroke_width=0).set_fill("#FEF08A", opacity=0.42).move_to(np.array([rx, -0.2, 0]))
+    # Real SVG light bulb on right wire (with glowing halo when CLOSED)
+    bulb_off = default_registry.build("bulb", scale=1.22, with_overlays=False).move_to(np.array([rx, -0.2, 0]))
+    halo = Circle(radius=0.88, color="#FACC15", stroke_width=0).set_fill("#FEF08A", opacity=0.48).move_to(np.array([rx, -0.1, 0]))
+    halo.set_z_index(-1)
     bulb_lbl = Text("Bulb", font_size=18, color=INK, weight="BOLD").next_to(bulb_off, np.array([-1, 0, 0]), buff=0.22)
 
     # Resistor on bottom wire
@@ -225,7 +218,7 @@ def _scene_phys_electric_circuit(scene: Any, plan: UniversalPlan) -> None:
 
     scene.play(
         Create(VGroup(wire_l, wire_t_l, wire_t_r, wire_r, wire_b)),
-        FadeIn(VGroup(bat_body, bat_cap, bat_plus, bat_minus, bat_lbl)),
+        FadeIn(VGroup(bat_svg, bat_lbl)),
         FadeIn(VGroup(bulb_off, bulb_lbl)),
         FadeIn(VGroup(res_box, res_lbl)),
         Create(sw_open),
@@ -239,7 +232,7 @@ def _scene_phys_electric_circuit(scene: Any, plan: UniversalPlan) -> None:
     # Close switch -> Bulb glows -> Conventional current arrows appear (+ to -)
     a_top = Arrow(np.array([-4.15, ty + 0.28, 0]), np.array([-3.05, ty + 0.28, 0]), color=C_AMBER, stroke_width=5, buff=0)
     a_top2 = Arrow(np.array([-0.85, ty + 0.28, 0]), np.array([0.25, ty + 0.28, 0]), color=C_AMBER, stroke_width=5, buff=0)
-    a_right = Arrow(np.array([rx + 0.36, 0.85, 0]), np.array([rx + 0.36, -1.05, 0]), color=C_AMBER, stroke_width=5, buff=0)
+    a_right = Arrow(np.array([rx + 0.72, 0.85, 0]), np.array([rx + 0.72, -1.05, 0]), color=C_AMBER, stroke_width=5, buff=0)
     a_bot = Arrow(np.array([-0.25, by + 0.28, 0]), np.array([-1.25, by + 0.28, 0]), color=C_AMBER, stroke_width=5, buff=0)
     arrows = VGroup(a_top, a_top2, a_right, a_bot)
 
@@ -249,11 +242,12 @@ def _scene_phys_electric_circuit(scene: Any, plan: UniversalPlan) -> None:
     scene.play(
         FadeOut(sw_open), FadeOut(sw_lbl_open), FadeOut(status_off),
         Create(sw_closed), FadeIn(sw_lbl_closed),
-        FadeIn(halo), bulb_off.animate.become(bulb_on),
+        FadeIn(halo), bulb_off.animate.scale(1.10),
         FadeIn(arrows, lag_ratio=0.15),
         FadeIn(status_on), GrowFromCenter(ohm_pill),
         run_time=1.0,
     )
+    animate_sparkle_burst(scene, (rx, -0.1), color="#FACC15", radius=1.0, run_time=0.4)
     _disclaimer(scene, "Arrows show conventional current (+ to −)")
     scene.wait(1.0)
 
@@ -389,9 +383,10 @@ def _scene_bio_photosynthesis(scene: Any, plan: UniversalPlan) -> None:
     theme = SUBJECT_THEMES["biology"]
     _light_header(scene, f"{theme.label} · Plant Process", "How Photosynthesis Works", theme.accent)
 
-    # Ground/soil + Sun
+    # Ground/soil + Sun (SVG) + water drop accent
     soil = Rectangle(width=12.6, height=0.95, color="#78350F", stroke_width=0).set_fill("#B45309", opacity=0.92).move_to(np.array([0, -2.15, 0]))
-    sun = make_sun(scale=0.95).move_to(np.array([-4.5, 1.05, 0]))
+    sun = default_registry.build("sun", scale=0.95, with_overlays=False).move_to(np.array([-4.5, 1.05, 0]))
+    drop_icon = load_contextual_icon("water_drop", height=0.45)
     # Plant: stem, roots, lush leaves
     stem = Line(np.array([0, -1.7, 0]), np.array([0, 0.85, 0]), color="#15803D", stroke_width=12)
     leaf_l = Ellipse(width=1.85, height=0.82, color="#15803D", stroke_width=3).set_fill("#22C55E", opacity=1.0).rotate(0.45).move_to(np.array([-0.92, 0.15, 0]))
@@ -402,7 +397,10 @@ def _scene_bio_photosynthesis(scene: Any, plan: UniversalPlan) -> None:
         Line(np.array([0, -1.7, 0]), np.array([0.0, -2.48, 0]), color="#FDE68A", stroke_width=5),
         Line(np.array([0, -1.7, 0]), np.array([0.8, -2.38, 0]), color="#FDE68A", stroke_width=5),
     )
-    scene.play(FadeIn(soil), FadeIn(sun), FadeIn(VGroup(roots, stem, leaf_l, leaf_r, leaf_t)), run_time=0.9)
+    scene.play(FadeIn(soil), FadeIn(sun, scale=0.8), FadeIn(VGroup(roots, stem, leaf_l, leaf_r, leaf_t)), run_time=0.9)
+    if drop_icon is not None:
+        drop_icon.move_to(np.array([-1.65, -2.15, 0]))
+        scene.play(FadeIn(drop_icon, scale=0.6), run_time=0.3)
 
     # Animated Inputs (Sunlight, CO₂, H₂O)
     a_sun = Arrow(np.array([-3.7, 0.85, 0]), np.array([-1.55, 0.35, 0]), color="#EAB308", stroke_width=6, buff=0)
@@ -549,8 +547,8 @@ def _scene_cs_cpu_architecture(scene: Any, plan: UniversalPlan) -> None:
     theme = SUBJECT_THEMES["computer_science"]
     _light_header(scene, f"{theme.label} · Computer Architecture", "How a Computer Processor (CPU) Works", theme.accent)
 
-    # Left: Input Keyboard
-    kb = make_keyboard(scale=0.82).move_to(np.array([-4.55, -0.1, 0]))
+    # Left: Input Keyboard (real SVG)
+    kb = default_registry.build("keyboard", scale=0.92, with_overlays=False).move_to(np.array([-4.55, -0.1, 0]))
     kb_lbl = Text("INPUT\n(Keyboard)", font_size=18, color=INK, weight="BOLD").next_to(kb, np.array([0, -1, 0]), buff=0.18)
 
     # Center: Expanded CPU box (CU, ALU, Registers)
@@ -564,8 +562,8 @@ def _scene_cs_cpu_architecture(scene: Any, plan: UniversalPlan) -> None:
     # Bottom: RAM
     ram = _pill("RAM (Main Memory)", C_TEAL, bg="#CCFBF1", font_size=19, pad_x=0.45, pad_y=0.22).move_to(np.array([0.0, -2.55, 0]))
 
-    # Right: Output Monitor
-    mon = make_monitor(scale=0.82).move_to(np.array([4.55, -0.05, 0]))
+    # Right: Output Monitor (real SVG)
+    mon = default_registry.build("monitor", scale=0.88, with_overlays=False).move_to(np.array([4.55, -0.05, 0]))
     mon_lbl = Text("OUTPUT\n(Monitor)", font_size=18, color=INK, weight="BOLD").next_to(mon, np.array([0, -1, 0]), buff=0.16)
 
     a_in = Arrow(np.array([-3.65, -0.1, 0]), np.array([-1.95, -0.1, 0]), color=C_BLUE, stroke_width=5.5, buff=0)
@@ -602,13 +600,14 @@ def _scene_geo_water_cycle(scene: Any, plan: UniversalPlan) -> None:
     theme = SUBJECT_THEMES["geography"]
     _light_header(scene, f"{theme.label} · Earth Science", "The Water Cycle", theme.accent)
 
-    sun = make_sun(scale=0.95).move_to(np.array([-4.45, 1.15, 0]))
+    sun = default_registry.build("sun", scale=0.95, with_overlays=False).move_to(np.array([-4.45, 1.15, 0]))
     ocean = Rectangle(width=6.4, height=1.35, color="#0369A1", stroke_width=3).set_fill("#38BDF8", opacity=0.92).move_to(np.array([-2.9, -2.05, 0]))
     ocean_lbl = Text("Ocean / Lake", font_size=20, color="#FFFFFF", weight="BOLD").move_to(ocean.get_center())
-    hill = Polygon(np.array([0.4, -2.72, 0]), np.array([3.2, -0.85, 0]), np.array([6.0, -2.72, 0]), color="#15803D", stroke_width=3).set_fill("#4ADE80", opacity=0.95)
-    cloud = make_cloud(scale=1.22).move_to(np.array([3.15, 1.15, 0]))
+    hill = default_registry.build("mountain", scale=1.55, with_overlays=False).move_to(np.array([3.3, -1.55, 0]))
+    cloud = default_registry.build("cloud", scale=1.18, with_overlays=False).move_to(np.array([3.15, 1.15, 0]))
+    drop = default_registry.build("water_drop", scale=0.58, with_overlays=False).move_to(np.array([3.65, -0.15, 0]))
 
-    scene.play(FadeIn(sun), FadeIn(ocean), FadeIn(ocean_lbl), FadeIn(hill), FadeIn(cloud), run_time=0.9)
+    scene.play(FadeIn(sun, scale=0.8), FadeIn(ocean), FadeIn(ocean_lbl), FadeIn(hill), FadeIn(cloud, shift=np.array([0.2, 0, 0])), FadeIn(drop, scale=0.6), run_time=0.9)
 
     # 4 crisp labeled stage arrows positioned cleanly with zero overlaps
     a_evap = Arrow(np.array([-2.6, -1.2, 0]), np.array([-2.6, 0.85, 0]), color=C_AMBER, stroke_width=6, buff=0)
@@ -630,6 +629,360 @@ def _scene_geo_water_cycle(scene: Any, plan: UniversalPlan) -> None:
     scene.wait(1.0)
 
 
+_DEFAULT_PILLARS: dict[str, list[str]] = {
+    "mathematics": ["Concept", "Formula", "Proof", "Example"],
+    "physics": ["Model", "Forces", "Laws", "Solution"],
+    "chemistry": ["Atoms", "Bonds", "Reaction", "Balance"],
+    "biology": ["Structure", "Process", "Flow", "Outcome"],
+    "computer_science": ["Input", "Algorithm", "State", "Output"],
+    "electronics": ["Source", "Signal", "Circuit", "Load"],
+    "engineering": ["Design", "Load", "Mechanism", "Output"],
+    "environmental_science": ["System", "Cycle", "Impact", "Balance"],
+    "geography": ["Source", "Process", "Landform", "Impact"],
+    "astronomy": ["Body", "Gravity", "Orbit", "Scale"],
+    "general_science": ["Observe", "Model", "Analyze", "Summary"],
+}
+
+_SUBJECT_FALLBACK_ICONS: dict[str, list[str]] = {
+    "mathematics": ["ruler", "balance_scale", "die", "circle"],
+    "physics": ["atom", "magnet", "pendulum", "rocket"],
+    "chemistry": ["beaker", "atom", "thermometer", "bulb"],
+    "biology": ["leaf", "flower", "tree", "fish"],
+    "computer_science": ["keyboard", "cpu", "monitor", "laptop"],
+    "electronics": ["battery", "bulb", "cpu", "magnet"],
+    "engineering": ["gear", "ruler", "pendulum", "rocket"],
+    "environmental_science": ["earth", "tree", "sun", "water_drop"],
+    "geography": ["mountain", "cloud", "sun", "earth"],
+    "astronomy": ["sun", "planet", "moon", "rocket"],
+    "general_science": ["atom", "beaker", "prism", "bulb"],
+}
+
+
+def _build_equation_card(eq_str: str, idx: int, col: str, cw: float, ch: float, fsz: int) -> Any:
+    from manim import Circle, RoundedRectangle, Text, VGroup
+
+    box = RoundedRectangle(
+        width=cw,
+        height=ch,
+        corner_radius=0.18,
+        color=col,
+        stroke_width=3.2,
+    ).set_fill("#FFFFFF", opacity=0.98)
+    badge_c = Circle(radius=0.22, color=col, stroke_width=0).set_fill(col, opacity=1.0)
+    badge_c.move_to(box.get_left() + np.array([0.44, 0, 0]))
+    badge_num = Text(str(idx + 1), font_size=15, color="#FFFFFF", weight="BOLD").move_to(badge_c.get_center())
+    eq_txt = Text(eq_str, font_size=fsz, color=INK, weight="BOLD")
+    max_w = cw - 1.15
+    if eq_txt.width > max_w:
+        eq_txt.scale_to_fit_width(max_w)
+    if eq_txt.height > ch - 0.32:
+        eq_txt.scale_to_fit_height(ch - 0.32)
+    eq_txt.move_to(box.get_center() + np.array([0.20, 0, 0]))
+    return VGroup(box, badge_c, badge_num, eq_txt)
+
+
+def _tint_for_hex(color_hex: str) -> str:
+    return {
+        C_BLUE: "#EFF6FF",
+        C_GREEN: "#F0FDF4",
+        C_AMBER: "#FFFBEB",
+        C_VIOLET: "#F5F3FF",
+        C_SKY: "#F0F9FF",
+        C_TEAL: "#F0FDFA",
+        C_RED: "#FEF2F2",
+        C_PINK: "#FDF2F8",
+    }.get(color_hex, "#F1F5F9")
+
+
+def _select_universal_objects(plan: UniversalPlan) -> tuple[str, list[str]]:
+    """Deterministically select a suitable environment and up to 4 real SVG object IDs."""
+    try:
+        from engine.visual_mapping.engine import AutomaticVisualObjectEngine
+
+        vp = AutomaticVisualObjectEngine().plan(f"{plan.title}. {plan.raw_prompt}")
+        if not vp.supported:
+            return "clean_math", []
+        ids: list[str] = []
+        for obj in vp.selected_objects:
+            oid = obj.id
+            if oid == "battery" and plan.subject == "biology":
+                continue
+            if vp.concept == "comparison" and oid in {"circle", "square"}:
+                continue
+            if oid not in ids and default_registry.find_exact(oid):
+                ids.append(oid)
+            if len(ids) >= 4:
+                break
+        env_id = vp.environment if ids else "clean_math"
+        return env_id, ids
+    except Exception:
+        return "clean_math", []
+
+
+def _play_signature_object_action(scene: Any, oid: str, mob: Any) -> None:
+    from engine.actions.choreography import (
+        animate_drive,
+        animate_fill_level,
+        animate_grow,
+        animate_launch_rocket,
+        animate_pulse_glow,
+        animate_rotate_gear,
+        animate_swing_pendulum,
+        animate_tick_clock,
+        animate_tip_scale,
+    )
+
+    try:
+        if oid == "clock":
+            animate_tick_clock(scene, mob, turns=0.5, run_time=0.85)
+        elif oid == "balance_scale":
+            animate_tip_scale(scene, mob, angle_rad=0.18, run_time=0.55)
+        elif oid in {"thermometer", "beaker", "bottle"}:
+            animate_fill_level(scene, mob, factor=1.35, run_time=0.6)
+        elif oid == "rocket":
+            animate_launch_rocket(scene, mob, dy=1.15, run_time=0.95)
+        elif oid == "gear":
+            animate_rotate_gear(scene, mob, turns=0.65, run_time=0.8)
+        elif oid == "pendulum":
+            animate_swing_pendulum(scene, mob, angle_rad=0.32, run_time=0.9)
+        elif oid in {"car", "bus", "bicycle", "train"}:
+            animate_drive(scene, mob, dx=0.9, run_time=0.8)
+        elif oid in {"flower", "tree", "leaf"}:
+            animate_grow(scene, mob, target_scale=1.12, run_time=0.55)
+        elif oid in {"sun", "bulb", "magnet", "prism", "cpu", "traffic_light"}:
+            animate_pulse_glow(scene, mob, color=C_AMBER, run_time=0.45)
+    except Exception:
+        pass
+
+
+def _scene_universal_explainer(scene: Any, plan: UniversalPlan) -> None:
+    """Zero-AI unified visual storyboard using bundled SVGs, environments, equation cards & flow."""
+    from manim import (
+        Arrow,
+        FadeIn,
+        GrowArrow,
+        GrowFromCenter,
+    )
+    from engine.actions.choreography import animate_curved_connector, animate_flow_tokens
+    from engine.generator.storyboard_fallback import _pick_contextual_icon_id, show_caption
+    from engine.visual_mapping.environment_renderer import draw_environment
+
+    theme = SUBJECT_THEMES.get(plan.subject, SUBJECT_THEMES["general_science"])
+    accent = theme.accent
+    tint = theme.tint_bg
+    accents = [accent, C_BLUE, C_GREEN, C_VIOLET]
+
+    raw_eqs = plan.equations or list(plan.metadata.get("equations", []))  # type: ignore[arg-type]
+    eqs = [str(e).strip() for e in raw_eqs if str(e).strip()][:4]
+    raw_pts = list(plan.metadata.get("key_points", []))  # type: ignore[arg-type]
+    pts = [str(p).strip() for p in raw_pts if str(p).strip()][:4]
+    pure_bp = bool(plan.metadata.get("pure_boilerplate", False))
+    caption = str(plan.metadata.get("caption") or "").strip()
+
+    env_id, matched_ids = _select_universal_objects(plan)
+    use_env_backdrop = bool(matched_ids) and env_id not in {"clean_math", "generic"}
+    dark_bg = False
+    if use_env_backdrop:
+        rig = draw_environment(scene, env_id)
+        dark_bg = bool(getattr(rig, "is_dark", False))
+    else:
+        _add_light_grid(scene)
+
+    _light_header(scene, theme.label, plan.title, accent)
+
+    def _play_chips(items: list[str], y: float = -2.05) -> None:
+        row_items = items[:3]
+        if not row_items:
+            return
+        xs = np.linspace(-3.6, 3.6, len(row_items)) if len(row_items) > 1 else np.array([0.0])
+        for idx, (pt, x) in enumerate(zip(row_items, xs)):
+            chip_txt = pt if len(pt) <= 24 else pt[:23].rstrip() + "…"
+            chip = _pill(chip_txt, accents[idx % len(accents)], bg="#FFFFFF" if dark_bg else tint, font_size=16, pad_x=0.34, pad_y=0.14)
+            chip.move_to(np.array([float(x), y, 0]))
+            scene.play(FadeIn(chip, shift=np.array([0, 0.14, 0])), run_time=0.28)
+
+    float_targets: list[Any] = []
+
+    if matched_ids and eqs:
+        # Case A: Matched SVG objects on top + Unicode equation cards below.
+        obj_ids = matched_ids[:3]
+        ox_span = min(7.6, max(2.8, (len(obj_ids) - 1) * 3.0))
+        oxs = np.linspace(-ox_span / 2, ox_span / 2, len(obj_ids)) if len(obj_ids) > 1 else np.array([0.0])
+        cards_top: list[Any] = []
+        for idx, (oid, x) in enumerate(zip(obj_ids, oxs)):
+            col = accents[idx % len(accents)]
+            mob = default_registry.build(oid, scale=0.76)
+            card = make_tinted_icon_card(
+                mob,
+                label=oid.replace("_", " ").title(),
+                accent=col,
+                fill=_tint_for_hex(col),
+                width=2.1,
+                height=1.72,
+                dark_bg=dark_bg,
+            ).move_to(np.array([float(x), 1.05, 0]))
+            scene.play(GrowFromCenter(card), run_time=0.40)
+            cards_top.append(card)
+            float_targets.append(card)
+            if idx == 0:
+                animate_sparkle_burst(scene, (float(x), 1.05), color=col, radius=0.82, run_time=0.28)
+        for i in range(len(cards_top) - 1):
+            animate_curved_connector(
+                scene,
+                cards_top[i].get_right() + np.array([0.08, 0.12, 0]),
+                cards_top[i + 1].get_left() + np.array([-0.08, 0.12, 0]),
+                color=accents[i % len(accents)],
+                angle=0.24 if i % 2 == 0 else -0.24,
+                run_time=0.35,
+            )
+
+        eq_show = eqs[:2]
+        if len(eq_show) == 1:
+            ec = _build_equation_card(eq_show[0], 0, accent, 8.6, 1.15, 28).move_to(np.array([0.0, -1.02, 0]))
+            scene.play(GrowFromCenter(ec), run_time=0.46)
+        else:
+            for idx, (eq_str, cx) in enumerate(zip(eq_show, (-2.9, 2.9))):
+                ec = _build_equation_card(eq_str, idx, accents[idx % len(accents)], 5.3, 1.10, 22).move_to(np.array([cx, -1.02, 0]))
+                scene.play(GrowFromCenter(ec), run_time=0.42)
+
+        if pts:
+            _play_chips(pts, y=-2.15)
+        if float_targets:
+            animate_idle_float(scene, float_targets[:3], amplitude=0.05, run_time=0.65)
+
+    elif matched_ids:
+        # Case B: Matched SVG objects with tinted cards, flow connectors, signature action & chips.
+        obj_ids = matched_ids[:4]
+        count = len(obj_ids)
+        span = min(9.4, max(3.6, (count - 1) * 2.95))
+        xs = np.linspace(-span / 2, span / 2, count) if count > 1 else np.array([0.0])
+        built: list[tuple[str, Any, Any]] = []
+        for idx, (oid, x) in enumerate(zip(obj_ids, xs)):
+            col = accents[idx % len(accents)]
+            mob = default_registry.build(oid, scale=0.86 if count <= 3 else 0.76)
+            card = make_tinted_icon_card(
+                mob,
+                label=oid.replace("_", " ").title(),
+                accent=col,
+                fill=_tint_for_hex(col),
+                width=2.15 if count <= 3 else 1.92,
+                height=1.92 if count <= 3 else 1.78,
+                dark_bg=dark_bg,
+            ).move_to(np.array([float(x), 0.28, 0]))
+            scene.play(GrowFromCenter(card), run_time=0.40)
+            built.append((oid, mob, card))
+            if oid not in {"car", "bus", "bicycle", "train", "rocket", "balance_scale", "pendulum"}:
+                float_targets.append(card)
+            if idx == 0:
+                animate_sparkle_burst(scene, (float(x), 0.28), color=col, radius=0.90, run_time=0.30)
+
+        for i in range(len(built) - 1):
+            if plan.subject == "computer_science":
+                animate_flow_tokens(scene, built[i][2].get_right(), built[i + 1][2].get_left(), count=3, color=C_BLUE, run_time=0.50)
+            else:
+                animate_curved_connector(
+                    scene,
+                    built[i][2].get_right() + np.array([0.08, 0.16, 0]),
+                    built[i + 1][2].get_left() + np.array([-0.08, 0.16, 0]),
+                    color=accents[i % len(accents)],
+                    angle=0.28 if i % 2 == 0 else -0.28,
+                    run_time=0.36,
+                )
+
+        _play_signature_object_action(scene, built[0][0], built[0][1])
+
+        if pts:
+            _play_chips(pts, y=-1.88)
+        if float_targets:
+            animate_idle_float(scene, float_targets[:3], amplitude=0.05, run_time=0.65)
+
+    elif eqs:
+        # Case C: Equations with no explicit physical object — sharp equation cards + subject icon accent.
+        n_eq = len(eqs)
+        if n_eq == 1:
+            specs = [(0.0, 0.35, 9.2, 1.65, 36)]
+        elif n_eq == 2:
+            specs = [(0.0, 0.95, 9.2, 1.18, 30), (0.0, -0.55, 9.2, 1.18, 30)]
+        elif n_eq == 3:
+            specs = [(-3.0, 0.85, 5.4, 1.22, 24), (3.0, 0.85, 5.4, 1.22, 24), (0.0, -0.75, 6.2, 1.22, 26)]
+        else:
+            specs = [
+                (-3.0, 0.85, 5.4, 1.22, 24),
+                (3.0, 0.85, 5.4, 1.22, 24),
+                (-3.0, -0.75, 5.4, 1.22, 24),
+                (3.0, -0.75, 5.4, 1.22, 24),
+            ]
+
+        for idx, (eq_str, (cx, cy, cw, ch, fsz)) in enumerate(zip(eqs, specs)):
+            col = accents[idx % len(accents)]
+            card = _build_equation_card(eq_str, idx, col, cw, ch, fsz).move_to(np.array([cx, cy, 0]))
+            scene.play(GrowFromCenter(card), run_time=0.52)
+
+        subj_icons = _SUBJECT_FALLBACK_ICONS.get(plan.subject, _SUBJECT_FALLBACK_ICONS["general_science"])
+        corner_icon = load_contextual_icon(subj_icons[0], height=0.66)
+        if corner_icon is not None:
+            corner_icon.move_to(np.array([5.55, 2.55, 0]))
+            scene.play(FadeIn(corner_icon, scale=0.82), run_time=0.28)
+
+        if pts:
+            _play_chips(pts, y=-2.05)
+    else:
+        # Case D: General/abstract topic — subject-themed SVG pillar cards connected by flow arrows.
+        labels = (
+            _DEFAULT_PILLARS.get(plan.subject, _DEFAULT_PILLARS["general_science"])
+            if (pure_bp or not pts)
+            else pts[:4]
+        )
+        icon_pool = _SUBJECT_FALLBACK_ICONS.get(plan.subject, _SUBJECT_FALLBACK_ICONS["general_science"])
+        count = len(labels)
+        span = min(9.8, max(3.6, (count - 1) * 3.15))
+        xs = np.linspace(-span / 2, span / 2, count) if count > 1 else np.array([0.0])
+
+        nodes = []
+        for idx, (label, x) in enumerate(zip(labels, xs)):
+            col = accents[idx % len(accents)]
+            ctx_icon = _pick_contextual_icon_id(label, idx)
+            icon_id = ctx_icon if ctx_icon != "bulb" or plan.subject in {"electronics", "general_science"} else icon_pool[idx % len(icon_pool)]
+            icon_mob = load_contextual_icon(icon_id, height=0.88) or load_contextual_icon(icon_pool[idx % len(icon_pool)], height=0.88) or default_registry.build("bulb", scale=0.8, with_overlays=False)
+            tag_txt = label if len(label) <= 20 else label[:19].rstrip() + "…"
+            node = make_tinted_icon_card(
+                icon_mob,
+                label=tag_txt,
+                accent=col,
+                fill=_tint_for_hex(col),
+                width=2.15 if count <= 3 else 1.92,
+                height=1.78,
+                dark_bg=dark_bg,
+            ).move_to(np.array([float(x), 0.25, 0]))
+
+            scene.play(GrowFromCenter(node), run_time=0.42)
+            if idx == 0:
+                animate_sparkle_burst(scene, (float(x), 0.25), color=col, radius=0.9, run_time=0.32)
+            nodes.append(node)
+            if idx > 0:
+                arr = Arrow(
+                    nodes[idx - 1].get_right(),
+                    node.get_left(),
+                    buff=0.10,
+                    color=col,
+                    stroke_width=4,
+                    max_tip_length_to_length_ratio=0.22,
+                )
+                scene.play(GrowArrow(arr), run_time=0.30)
+        if nodes:
+            animate_idle_float(scene, nodes, amplitude=0.06, run_time=0.70)
+
+    if caption:
+        show_caption(scene, caption, run_time=0.35)
+    elif plan.simplified_note:
+        show_caption(scene, plan.simplified_note, run_time=0.35)
+
+    scene.wait(1.2)
+
+
+from engine.generator.chemistry_scenes import CHEMISTRY_SCENE_DISPATCH
+from engine.generator.physics_scenes import PHYSICS_SCENE_DISPATCH
+
 MULTI_SUBJECT_DISPATCH = {
     "phys_gravity": _scene_phys_gravity,
     "phys_newtons_third_law": _scene_phys_newtons_third_law,
@@ -642,6 +995,9 @@ MULTI_SUBJECT_DISPATCH = {
     "cs_binary_addition": _scene_cs_binary_addition,
     "cs_cpu_architecture": _scene_cs_cpu_architecture,
     "geo_water_cycle": _scene_geo_water_cycle,
+    "universal_explainer": _scene_universal_explainer,
+    **PHYSICS_SCENE_DISPATCH,
+    **CHEMISTRY_SCENE_DISPATCH,
 }
 
 
@@ -649,7 +1005,8 @@ def play_universal_plan(scene: Any, plan: UniversalPlan) -> bool:
     """Render any bright 2D UniversalPlan across Math, Physics, Chemistry, Biology, CS & Geography."""
     fn = MULTI_SUBJECT_DISPATCH.get(plan.scene_kind)
     if fn is not None:
-        _add_light_grid(scene)
+        if plan.scene_kind != "universal_explainer":
+            _add_light_grid(scene)
         fn(scene, plan)
         return True
 

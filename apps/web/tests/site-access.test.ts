@@ -108,6 +108,18 @@ describe("site-access crypto & helpers", () => {
     expect(cookie).toContain("Path=/");
     expect(cookie).toContain("Max-Age=86400");
 
+    const sessionCookie = buildSessionCookie("abc-123_xyz", {
+      maxAgeSec: 86400,
+      secure: true,
+      sessionOnly: true,
+    });
+    expect(sessionCookie).toContain(`${SITE_ACCESS_COOKIE_NAME}=abc-123_xyz`);
+    expect(sessionCookie).toContain("HttpOnly");
+    expect(sessionCookie).toContain("SameSite=Lax");
+    expect(sessionCookie).toContain("Secure");
+    expect(sessionCookie).toContain("Path=/");
+    expect(sessionCookie).not.toContain("Max-Age");
+
     expect(parseCookie(`other=1; ${SITE_ACCESS_COOKIE_NAME}=abc-123_xyz`, SITE_ACCESS_COOKIE_NAME)).toBe(
       "abc-123_xyz",
     );

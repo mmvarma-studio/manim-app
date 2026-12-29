@@ -76,7 +76,51 @@ def _header(scene: Any, label: str, title_text: str, accent: str = "#38BDF8") ->
 
 
 def _fruit_icon(name: str, scale: float = 0.7) -> Any:
+    from engine.object_registry.svg_loader import load_contextual_icon
+
     low = name.lower()
+    keyword_map = (
+        ("apple", "apple"),
+        ("banana", "banana"),
+        ("orange", "orange"),
+        ("mango", "mango"),
+        ("pizza", "pizza"),
+        ("cake", "cake"),
+        ("chocolat", "chocolate"),
+        ("book", "book"),
+        ("ball", "ball"),
+        ("car", "car"),
+        ("bus", "bus"),
+        ("bike", "bicycle"),
+        ("bicycle", "bicycle"),
+        ("train", "train"),
+        ("plane", "airplane"),
+        ("rocket", "rocket"),
+        ("boat", "boat"),
+        ("house", "house"),
+        ("school", "school"),
+        ("sun", "sun"),
+        ("cloud", "cloud"),
+        ("tree", "tree"),
+        ("flower", "flower"),
+        ("leaf", "leaf"),
+        ("bird", "bird"),
+        ("fish", "fish"),
+        ("boy", "boy"),
+        ("girl", "girl"),
+        ("child", "child"),
+        ("human", "human"),
+        ("person", "human"),
+        ("coin", "coin"),
+        ("phone", "phone"),
+        ("laptop", "laptop"),
+        ("clock", "clock"),
+    )
+    for kw, oid in keyword_map:
+        if kw in low:
+            svg = load_contextual_icon(oid, height=max(0.32, 0.78 * scale))
+            if svg is not None:
+                return svg
     if "apple" in low:
         return make_apple(scale=scale)
     if "banana" in low:

@@ -20,6 +20,7 @@ services/renderer/.venv
 services/renderer/work
 services/renderer/generated
 services/renderer/storage
+services/renderer/media
 __pycache__
 .pytest_cache
 

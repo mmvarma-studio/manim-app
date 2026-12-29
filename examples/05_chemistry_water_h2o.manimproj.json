@@ -1,0 +1,1698 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Formation of Water Molecules (H₂O)",
+  "prompt": "Explain how water molecules are formed, showing hydrogen and oxygen atoms and the bonds between them.",
+  "language": "en",
+  "subject": "chemistry",
+  "conceptId": "chemistry_water_molecule",
+  "style": "chemistry_viz",
+  "defaultEnvironment": "laboratory",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "Building Water (H₂O)",
+      "description": "Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "engine": "manim",
+      "templateKind": "chemistry_water_molecule_introduction",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_h2o",
+          "assetId": "molecule_h2o",
+          "category": "science",
+          "label": "Water Molecule (H₂O)",
+          "groupId": null,
+          "continuityKey": "molecule_h2o",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'water molecule' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom",
+          "assetId": "atom",
+          "category": "science",
+          "label": "Atom",
+          "groupId": null,
+          "continuityKey": "atom",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'atoms' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_h",
+          "assetId": "atom_h",
+          "category": "science",
+          "label": "Hydrogen Atom",
+          "groupId": null,
+          "continuityKey": "atom_h",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'hydrogen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_h2o",
+            "obj_atom",
+            "obj_atom_h",
+            "obj_atom_o",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Building Water (H₂O). Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "Building Water (H₂O). Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "chemistry_water_molecule",
+        "stepIndex": 0,
+        "stepRole": "introduction"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Meet H and O Atoms",
+      "description": "Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "engine": "manim",
+      "templateKind": "chemistry_water_molecule_setup",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_h2o",
+          "assetId": "molecule_h2o",
+          "category": "science",
+          "label": "Water Molecule (H₂O)",
+          "groupId": null,
+          "continuityKey": "molecule_h2o",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'water molecule' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom",
+          "assetId": "atom",
+          "category": "science",
+          "label": "Atom",
+          "groupId": null,
+          "continuityKey": "atom",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'atoms' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_h",
+          "assetId": "atom_h",
+          "category": "science",
+          "label": "Hydrogen Atom",
+          "groupId": null,
+          "continuityKey": "atom_h",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'hydrogen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_h2o",
+            "obj_atom",
+            "obj_atom_h",
+            "obj_atom_o",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Meet H and O Atoms",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Meet H and O Atoms",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "chemistry_water_molecule",
+        "stepIndex": 1,
+        "stepRole": "setup"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Covalent Bonding",
+      "description": "Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "engine": "manim",
+      "templateKind": "chemistry_water_molecule_demonstration",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_h2o",
+          "assetId": "molecule_h2o",
+          "category": "science",
+          "label": "Water Molecule (H₂O)",
+          "groupId": null,
+          "continuityKey": "molecule_h2o",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'water molecule' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom",
+          "assetId": "atom",
+          "category": "science",
+          "label": "Atom",
+          "groupId": null,
+          "continuityKey": "atom",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'atoms' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_h",
+          "assetId": "atom_h",
+          "category": "science",
+          "label": "Hydrogen Atom",
+          "groupId": null,
+          "continuityKey": "atom_h",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'hydrogen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_h2o",
+            "obj_atom",
+            "obj_atom_h",
+            "obj_atom_o",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Covalent Bonding",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.25,
+          "text": "Covalent Bonding",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "chemistry_water_molecule",
+        "stepIndex": 2,
+        "stepRole": "demonstration"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "Bent 104.5° Shape",
+      "description": "Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "engine": "manim",
+      "templateKind": "chemistry_water_molecule_step_by_step",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_h2o",
+          "assetId": "molecule_h2o",
+          "category": "science",
+          "label": "Water Molecule (H₂O)",
+          "groupId": null,
+          "continuityKey": "molecule_h2o",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'water molecule' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom",
+          "assetId": "atom",
+          "category": "science",
+          "label": "Atom",
+          "groupId": null,
+          "continuityKey": "atom",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'atoms' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_h",
+          "assetId": "atom_h",
+          "category": "science",
+          "label": "Hydrogen Atom",
+          "groupId": null,
+          "continuityKey": "atom_h",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'hydrogen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_h2o",
+            "obj_atom",
+            "obj_atom_h",
+            "obj_atom_o",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Bent 104.5° Shape",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Bent 104.5° Shape",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "chemistry_water_molecule",
+        "stepIndex": 3,
+        "stepRole": "step_by_step"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "Balanced Equation",
+      "description": "Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "engine": "manim",
+      "templateKind": "chemistry_water_molecule_result",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_h2o",
+          "assetId": "molecule_h2o",
+          "category": "science",
+          "label": "Water Molecule (H₂O)",
+          "groupId": null,
+          "continuityKey": "molecule_h2o",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'water molecule' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom",
+          "assetId": "atom",
+          "category": "science",
+          "label": "Atom",
+          "groupId": null,
+          "continuityKey": "atom",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'atoms' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_h",
+          "assetId": "atom_h",
+          "category": "science",
+          "label": "Hydrogen Atom",
+          "groupId": null,
+          "continuityKey": "atom_h",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'hydrogen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_h2o",
+            "obj_atom",
+            "obj_atom_h",
+            "obj_atom_o",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Balanced Equation: 2H₂ + O₂ → 2H₂O",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "Balanced Equation: 2H₂ + O₂ → 2H₂O",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "chemistry_water_molecule",
+        "stepIndex": 4,
+        "stepRole": "result"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Atom Conservation Check",
+      "description": "Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "engine": "manim",
+      "templateKind": "chemistry_water_molecule_summary",
+      "environment": "laboratory",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.3,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_h2o",
+          "assetId": "molecule_h2o",
+          "category": "science",
+          "label": "Water Molecule (H₂O)",
+          "groupId": null,
+          "continuityKey": "molecule_h2o",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'water molecule' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom",
+          "assetId": "atom",
+          "category": "science",
+          "label": "Atom",
+          "groupId": null,
+          "continuityKey": "atom",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'atoms' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_h",
+          "assetId": "atom_h",
+          "category": "science",
+          "label": "Hydrogen Atom",
+          "groupId": null,
+          "continuityKey": "atom_h",
+          "color": "#E2E8F0",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'hydrogen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_h2o",
+            "obj_atom",
+            "obj_atom_h",
+            "obj_atom_o",
+            "obj_water_drop"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Atom Conservation Check. Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.15,
+          "text": "Atom Conservation Check. Two hydrogen atoms share electron pairs covalently with one oxygen atom to form bent H₂O (~104.5° bond angle).",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "chemistry_water_molecule",
+        "stepIndex": 5,
+        "stepRole": "summary"
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "atom_h",
+      "relation": "bonds_with",
+      "target": "atom_o",
+      "description": "Two hydrogen atoms bond covalently with one oxygen atom to form H₂O."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "simplified",
+    "checks": [
+      {
+        "id": "model_fidelity_notice",
+        "passed": true,
+        "fidelity": "simplified",
+        "message": "Uses 2D ball-and-stick / shared-pair schematic (~104.5° bent angle) rather than quantum orbitals."
+      },
+      {
+        "id": "water_atom_conservation",
+        "passed": true,
+        "fidelity": "exact",
+        "message": "2H₂ + O₂ → 2H₂O atom counts {'H': 4, 'O': 2} == {'H': 4, 'O': 2}"
+      }
+    ],
+    "warnings": [
+      "Approximation notice: Uses 2D ball-and-stick / shared-pair schematic (~104.5° bent angle) rather than quantum orbitals."
+    ],
+    "approximations": [
+      "Uses 2D ball-and-stick / shared-pair schematic (~104.5° bent angle) rather than quantum orbitals."
+    ],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

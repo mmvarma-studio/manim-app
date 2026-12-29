@@ -92,6 +92,8 @@ importers:
         specifier: 1.10.0
         version: 1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(jsdom@31.3.0(@noble/hashes@2.5.1))(typescript@6.0.3)(yaml@2.9.1)
 
+  apps/desktop: {}
+
   apps/renderer-worker: {}
 
   apps/web:
@@ -223,6 +225,9 @@ importers:
       '@manim-app/db':
         specifier: workspace:*
         version: link:../db
+      '@manim-app/knowledge-library':
+        specifier: workspace:*
+        version: link:../knowledge-library
       '@manim-app/scene-engine':
         specifier: workspace:*
         version: link:../scene-engine
@@ -334,6 +339,19 @@ importers:
       varlock:
         specifier: 'catalog:'
         version: 1.26.0
+
+  packages/knowledge-library:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@manim-app/config':
+        specifier: workspace:*
+        version: link:../config
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   packages/scene-engine:
     dependencies:

@@ -74,7 +74,10 @@ CONCEPT_DEFAULTS: dict[str, tuple[str, list[str]]] = {
     "comparison": ("General", ["circle", "square"]),
 }
 
-NON_MEANINGFUL_PATTERNS = re.compile(r"^(?:[a-z]{1,2}|asdf+|qwerty|test123|flurb.*|quux.*)$", re.IGNORECASE)
+NON_MEANINGFUL_PATTERNS = re.compile(
+    r"^(?:asdf[a-z]*|qwert[a-z]*|zxcv[a-z]*|hjkl[a-z]*|test123|flurb.*|quux.*|([a-z])\1{2,})$",
+    re.IGNORECASE,
+)
 
 
 def _has_word(lower: str, words: tuple[str, ...]) -> bool:

@@ -14,21 +14,60 @@ from typing import Any
 import numpy as np
 
 from engine.analyzer.script_parser import DataPoint, ParsedScene
-from engine.object_registry.builders import (
-    make_apple,
-    make_ball,
-    make_banana,
-    make_basket,
-    make_boy,
-    make_car,
-    make_child,
-    make_chocolate,
-    make_girl,
-    make_mango,
-    make_orange,
-    make_pizza,
-    make_tree,
-)
+from engine.object_registry.registry import default_registry
+
+
+def make_apple(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("apple", scale=scale, with_overlays=False)
+
+
+def make_ball(color: str = "#38BDF8", radius: float = 0.42, **kw: Any) -> Any:
+    return default_registry.build("ball", scale=max(0.45, radius / 0.42), with_overlays=False)
+
+
+def make_banana(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("banana", scale=scale, with_overlays=False)
+
+
+def make_basket(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("basket", scale=scale, with_overlays=False)
+
+
+def make_boy(color: str = "#2563EB", scale: float = 0.85, **kw: Any) -> Any:
+    return default_registry.build("boy", scale=scale, with_overlays=False)
+
+
+def make_car(color: str = "#2563EB", scale: float = 1.0, **kw: Any) -> tuple[Any, Any, Any]:
+    car = default_registry.build("car", scale=scale, with_overlays=True)
+    return car, getattr(car, "rear_wheel", car), getattr(car, "front_wheel", car)
+
+
+def make_child(color: str = "#16A34A", scale: float = 0.72, **kw: Any) -> Any:
+    return default_registry.build("child", scale=scale, with_overlays=False)
+
+
+def make_chocolate(scale: float = 0.85, **kw: Any) -> Any:
+    return default_registry.build("chocolate", scale=scale, with_overlays=False)
+
+
+def make_girl(color: str = "#EC4899", scale: float = 0.85, **kw: Any) -> Any:
+    return default_registry.build("girl", scale=scale, with_overlays=False)
+
+
+def make_mango(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("mango", scale=scale, with_overlays=False)
+
+
+def make_orange(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("orange", scale=scale, with_overlays=False)
+
+
+def make_pizza(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("pizza", scale=scale, with_overlays=False)
+
+
+def make_tree(scale: float = 1.0, **kw: Any) -> Any:
+    return default_registry.build("tree", scale=scale, with_overlays=False)
 
 # Unified bright 2D educational light theme palette
 LIGHT_BG = "#F8FAFC"

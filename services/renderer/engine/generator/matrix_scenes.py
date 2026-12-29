@@ -583,22 +583,33 @@ def _scene_inverse(scene: Any, ps: ParsedScene) -> None:
 
 def _scene_applications(scene: Any, ps: ParsedScene) -> None:
     from manim import Create, FadeIn, Rotate, Square, Text, VGroup, Write
+    from engine.object_registry.svg_loader import load_contextual_icon
 
     _header(scene, "Scene 14 · Real World", "Real-World Applications of Matrices", COLOR_ROW)
 
-    marks_lbl = Text("Student Marks Table", font_size=22, color=COLOR_GOLD).move_to(np.array([-3.3, 1.35, 0]))
+    marks_lbl = Text("Student Marks Table", font_size=22, color=COLOR_GOLD).move_to(np.array([-3.0, 1.35, 0]))
+    marks_icon = load_contextual_icon("student", height=0.52)
     marks_mat, _, _ = _build_bracket_matrix([["85", "92"], ["78", "88"], ["90", "95"]], bracket_color=COLOR_A, cell_w=0.85, cell_h=0.65, font_size=28)
-    marks_mat.move_to(np.array([-3.3, 0.0, 0]))
+    marks_mat.move_to(np.array([-3.3, -0.05, 0]))
 
-    gfx_lbl = Text("2D Graphics Transform", font_size=22, color=COLOR_GOLD).move_to(np.array([2.9, 1.35, 0]))
-    sq = Square(side_length=1.4, color=COLOR_B, stroke_width=5).set_fill(COLOR_B, opacity=0.3).move_to(np.array([2.9, 0.0, 0]))
+    gfx_lbl = Text("2D Graphics Transform", font_size=22, color=COLOR_GOLD).move_to(np.array([3.1, 1.35, 0]))
+    gfx_icon = load_contextual_icon("laptop", height=0.52)
+    sq = Square(side_length=1.4, color=COLOR_B, stroke_width=5).set_fill(COLOR_B, opacity=0.3).move_to(np.array([2.9, -0.05, 0]))
 
     footer = VGroup(*[
         Text(s, font_size=20, color=COLOR_MUTED)
         for s in ("Data Tables", "·", "3D Games & CGI", "·", "Engineering Systems", "·", "Physics")
     ]).arrange(np.array([1, 0, 0]), buff=0.3).move_to(np.array([0, -2.35, 0]))
 
-    scene.play(Write(marks_lbl), Create(marks_mat), Write(gfx_lbl), Create(sq), FadeIn(footer), run_time=1.0)
+    extra_icons = []
+    if marks_icon is not None:
+        marks_icon.next_to(marks_lbl, np.array([-1, 0, 0]), buff=0.16)
+        extra_icons.append(FadeIn(marks_icon, scale=0.7))
+    if gfx_icon is not None:
+        gfx_icon.next_to(gfx_lbl, np.array([-1, 0, 0]), buff=0.16)
+        extra_icons.append(FadeIn(gfx_icon, scale=0.7))
+
+    scene.play(Write(marks_lbl), Create(marks_mat), Write(gfx_lbl), Create(sq), FadeIn(footer), *extra_icons, run_time=1.0)
     scene.play(Rotate(sq, angle=math.pi / 4), sq.animate.scale(1.15), run_time=1.2)
     scene.play(Rotate(sq, angle=-math.pi / 4), sq.animate.shift(np.array([0.5, 0, 0])), run_time=1.0)
     scene.wait(0.8)
@@ -663,6 +674,34 @@ def _scene_generic(scene: Any, ps: ParsedScene) -> None:
     scene.wait(1.4)
 
 
+def _subject_for_scene_kind(kind: str) -> str:
+    if kind.startswith("chem_"):
+        return "chemistry"
+    if kind.startswith("phys_"):
+        return "physics"
+    if kind.startswith("bio_"):
+        return "biology"
+    if kind.startswith("cs_"):
+        return "computer_science"
+    if kind.startswith("geo_"):
+        return "geography"
+    return "general_science"
+
+
+def _maybe_play_extra_caption_beats(scene: Any, ps: ParsedScene, base_specialist_sec: float = 7.0) -> None:
+    """When a specialist scene comes from a long prompt, cycle remaining caption beats."""
+    from engine.generator.storyboard_fallback import play_timed_caption_beats
+
+    beats = ps.caption_beats or []
+    if len(beats) >= 2 and ps.estimated_duration_sec > base_specialist_sec:
+        play_timed_caption_beats(
+            scene,
+            beats,
+            target_duration_sec=ps.estimated_duration_sec,
+            elapsed_sec=min(base_specialist_sec, ps.estimated_duration_sec - 2.0),
+        )
+
+
 def play_parsed_scene(scene: Any, ps: ParsedScene) -> None:
     """Dispatch a single ParsedScene to algebra identity, multi-subject, visual math, chart, matrix, or storyboard fallback."""
     from engine.generator.algebra_identity_scenes import play_algebra_identity_scene
@@ -673,24 +712,47 @@ def play_parsed_scene(scene: Any, ps: ParsedScene) -> None:
     from engine.subjects.models import UniversalPlan
 
     if ps.kind.startswith("alg_") and play_algebra_identity_scene(scene, ps):
+        _maybe_play_extra_caption_beats(scene, ps)
         return
 
     if ps.kind in MULTI_SUBJECT_DISPATCH:
+        meta: dict[str, object] = dict(ps.params)
+        if ps.caption:
+            meta["caption"] = ps.caption
+        eqs = list(ps.equations)
+        if ps.kind == "universal_explainer":
+            from engine.subjects.recognition import _extract_equations, _extract_key_points
+
+            if not eqs:
+                eqs = _extract_equations(f"{ps.title}. {ps.raw_text}")
+            if eqs:
+                meta["equations"] = eqs
+            if ps.bullets:
+                meta["key_points"] = list(ps.bullets[:4])
+            elif ps.raw_text:
+                pts = _extract_key_points(ps.raw_text)
+                if pts:
+                    meta["key_points"] = pts
         plan = UniversalPlan(
             supported=True,
-            subject="general_science",
+            subject=_subject_for_scene_kind(ps.kind),
             concept=ps.kind,
             scene_kind=ps.kind,
             title=ps.title,
             raw_prompt=ps.raw_text,
+            equations=eqs,
+            metadata=meta,
         )
         if play_universal_plan(scene, plan):
+            _maybe_play_extra_caption_beats(scene, ps)
             return
 
     if play_visual_math_scene(scene, ps):
+        _maybe_play_extra_caption_beats(scene, ps)
         return
 
     if play_chart_scene(scene, ps):
+        _maybe_play_extra_caption_beats(scene, ps)
         return
 
     dispatch = {
@@ -716,6 +778,7 @@ def play_parsed_scene(scene: Any, ps: ParsedScene) -> None:
         scene.camera.background_color = BG_COLOR
         _add_grid(scene)
         fn(scene, ps)
+        _maybe_play_extra_caption_beats(scene, ps)
         return
 
     play_storyboard_fallback(scene, ps)

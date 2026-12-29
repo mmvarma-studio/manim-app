@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 
+from engine.analyzer.script_parser import strip_prompt_boilerplate
 from engine.chemistry.registries import REACTION_REGISTRY, find_element_in_prompt
 from engine.subjects.models import SubjectId, UniversalPlan
 
@@ -17,20 +18,187 @@ SUPPORTED_SUBJECTS_SUMMARY = (
 )
 
 SUBJECT_TAXONOMY: dict[SubjectId, tuple[str, ...]] = {
-    "mathematics": ("addition", "subtraction", "multiplication", "division", "fraction", "fractions", "matrix", "matrices", "graph", "chart", "algebra", "geometry", "area", "perimeter", "statistics", "probability", "pythagorean", "equation"),
-    "physics": ("newton", "rocket", "thrust", "force", "gravity", "speed", "velocity", "acceleration", "circuit", "electric", "electricity", "voltage", "current", "resistance", "ohm", "magnet", "magnetism", "optics", "lens", "mirror", "wave", "waves", "motion"),
-    "chemistry": ("atom", "atomic", "electron", "proton", "neutron", "molecule", "molecules", "water molecule", "h2o", "co2", "ch4", "nh3", "bond", "bonding", "ionic", "covalent", "reaction", "chemical", "acid", "base", "ph", "periodic table", "beaker", "flask"),
-    "biology": ("cell", "organelle", "nucleus", "mitochondria", "dna", "photosynthesis", "heart", "blood", "circulatory", "lungs", "brain", "digestive", "plant", "roots", "leaf", "chloroplast", "oxygen", "glucose"),
-    "computer_science": ("binary", "cpu", "processor", "ram", "memory", "computer", "algorithm", "sorting", "flowchart", "logic gate", "and gate", "or gate", "network", "internet", "input", "output", "fetch", "decode", "execute"),
-    "electronics": ("resistor", "capacitor", "transistor", "diode", "led", "microcontroller", "breadboard", "pcb", "voltage divider"),
-    "engineering": ("bridge", "beam", "gear", "pulley", "lever", "torque", "hydraulic", "engine", "turbine"),
-    "environmental_science": ("ecosystem", "pollution", "climate", "renewable", "solar panel", "recycling", "carbon footprint"),
-    "geography": ("water cycle", "evaporation", "condensation", "precipitation", "river", "mountain", "continent", "ocean", "weather"),
-    "astronomy": ("solar system", "planet", "planets", "orbit", "earth", "moon", "sun", "galaxy", "star", "eclipse"),
-    "general_science": ("experiment", "matter", "solid", "liquid", "gas", "energy", "heat", "temperature"),
+    "mathematics": (
+        "mathematics", "math", "maths", "addition", "subtraction", "multiplication",
+        "division", "fraction", "fractions", "matrix", "matrices", "graph", "chart",
+        "algebra", "geometry", "area", "perimeter", "statistics", "probability",
+        "pythagorean", "equation", "equations", "calculus", "derivative", "derivatives",
+        "integral", "integrals", "trigonometry", "trigonometric", "polynomial",
+        "quadratic", "linear", "logarithm", "limit", "limits", "differential",
+        "vector", "vectors", "theorem", "proof", "function", "functions", "eigenvalue",
+        "eigenvalues", "sine", "cosine", "tangent", "arithmetic", "number theory",
+    ),
+    "physics": (
+        "physics", "newton", "rocket", "thrust", "force", "forces", "gravity", "speed",
+        "velocity", "acceleration", "circuit", "electric", "electricity", "voltage",
+        "current", "resistance", "ohm", "magnet", "magnetism", "magnetic", "optics",
+        "lens", "mirror", "refraction", "snell", "wave", "waves", "sound wave",
+        "wavelength", "frequency", "amplitude", "projectile", "trajectory", "pendulum",
+        "kinetic energy", "potential energy", "energy", "momentum", "impulse", "work",
+        "power", "friction", "pressure", "buoyancy", "density", "torque", "angular",
+        "kinematics", "mechanics", "thermodynamics", "entropy", "electromagnetism",
+        "electromagnetic", "quantum", "chromodynamics", "relativity", "coulomb",
+        "doppler", "melting", "melt", "ice", "heat", "thermometer", "phase change",
+        "motion", "field", "charge",
+    ),
+    "chemistry": (
+        "chemistry", "atom", "atomic", "electron", "proton", "neutron", "molecule",
+        "molecules", "water molecule", "h2o", "co2", "ch4", "nh3", "bond", "bonding",
+        "ionic", "covalent", "reaction", "chemical", "acid", "acids", "base", "bases",
+        "ph", "ph scale", "neutralization", "litmus", "periodic table", "periodic trends",
+        "electronegativity", "atomic radius", "stoichiometry", "balance equation",
+        "combustion", "exothermic", "endothermic", "states of matter", "solid", "liquid",
+        "gas", "beaker", "flask", "molarity", "mole", "oxidation", "reduction",
+    ),
+    "biology": (
+        "biology", "cell", "organelle", "nucleus", "mitochondria", "dna", "rna",
+        "photosynthesis", "heart", "blood", "circulatory", "lungs", "brain", "digestive",
+        "plant", "roots", "leaf", "chloroplast", "oxygen", "glucose", "mitosis",
+        "meiosis", "genetics", "evolution", "enzyme", "neuron", "protein",
+    ),
+    "computer_science": (
+        "computer science", "binary", "cpu", "processor", "ram", "memory", "computer",
+        "algorithm", "sorting", "flowchart", "logic gate", "and gate", "or gate",
+        "network", "internet", "input", "output", "fetch", "decode", "execute",
+        "recursion", "graph theory", "data structure", "hash table", "tree", "stack", "queue",
+    ),
+    "electronics": ("electronics", "resistor", "capacitor", "transistor", "diode", "led", "microcontroller", "breadboard", "pcb", "voltage divider"),
+    "engineering": ("engineering", "bridge", "beam", "gear", "pulley", "lever", "torque", "hydraulic", "engine", "turbine"),
+    "environmental_science": ("environmental science", "ecosystem", "pollution", "climate", "renewable", "solar panel", "recycling", "carbon footprint"),
+    "geography": ("geography", "water cycle", "evaporation", "condensation", "precipitation", "river", "mountain", "continent", "ocean", "weather"),
+    "astronomy": ("astronomy", "solar system", "planet", "planets", "orbit", "earth", "moon", "sun", "galaxy", "star", "eclipse", "black hole"),
+    "general_science": ("science", "experiment", "matter", "solid", "liquid", "gas", "energy", "heat", "temperature"),
 }
 
-GIBBERISH_RE = re.compile(r"^(?:[a-z]{1,2}|asdf+|qwerty|zxcv|test\d*|lorem ipsum|flurb.*|quux.*)$", re.IGNORECASE)
+GIBBERISH_RE = re.compile(
+    r"^(?:asdf[a-z]*|qwert[a-z]*|zxcv[a-z]*|hjkl[a-z]*|qazwsx[a-z]*|test\d*|lorem ipsum|flurb.*|quux.*|([a-z])\1{2,})$",
+    re.IGNORECASE,
+)
+_KNOWN_MATH_SYMBOLS = set("πΔθλμσφψωΩ∫∑√∂∞αβγ")
+
+
+def _is_gibberish_prompt(raw: str, tokens: list[str]) -> bool:
+    """Return True only for empty, punctuation-only, or obvious keyboard-mash prompts."""
+    if any(ch in _KNOWN_MATH_SYMBOLS for ch in raw):
+        return False
+    if not tokens:
+        return True
+    if len(tokens) == 1:
+        tok = tokens[0]
+        if GIBBERISH_RE.match(tok):
+            return True
+        # Reject repeated 2-char keyboard spam like "ababab" or "xzxzxz"
+        if len(tok) >= 6 and len(tok) % 2 == 0 and tok == tok[:2] * (len(tok) // 2):
+            return True
+        # Reject long vowel-less lowercase keyboard mash unless uppercase acronym (e.g. DNA/CPU/HTTP)
+        if (
+            len(tok) >= 6
+            and tok.isalpha()
+            and not raw.strip().isupper()
+            and not re.search(r"[aeiouy]", tok, re.IGNORECASE)
+        ):
+            return True
+    return False
+
+_EQ_OP_RE = re.compile(r"\s*(?:=|≈|≤|≥|→|∝)\s*")
+_PROSE_STOP_WORDS = frozenset({
+    "a", "an", "the", "and", "or", "but", "with", "where", "when", "while",
+    "from", "for", "of", "to", "in", "on", "at", "by", "as", "is", "are",
+    "was", "were", "using", "show", "explain", "describe", "formula", "equation",
+    "topic", "example", "like", "such", "that", "this", "then", "also",
+    "calculus", "derivative", "derivatives", "integral", "integrals", "physics",
+    "mathematics", "math", "algebra", "geometry", "chemistry", "biology",
+})
+_MATH_TERM_CHARS = r"[A-Za-z0-9ΔθλμφπσωΩ∫∑√∂()_^\-+′'²³⁴₀₁₂₃₄*/×·÷.]"
+_EQ_CHUNK_RE = re.compile(
+    rf"({_MATH_TERM_CHARS}+(?:[ \t]+[+\-*/×·÷][ \t]+{_MATH_TERM_CHARS}+)*"
+    rf"[ \t]*(?:=|≈|≤|≥|→|∝)[ \t]*"
+    rf"{_MATH_TERM_CHARS}+(?:[ \t]+[+\-*/×·÷][ \t]+{_MATH_TERM_CHARS}+)*)"
+)
+_LEADING_FILLER_RE = re.compile(
+    r"^(?:explain|describe|show|teach\s+me|what\s+is|what\s+are|how\s+does|how\s+do|why\s+does|why\s+do|"
+    r"create|make|generate|animate|visualize|illustrate)\s+(?:a\s+|an\s+|the\s+)?(?:video\s+(?:about|on|for)\s+)?",
+    re.IGNORECASE,
+)
+
+
+def _extract_equations(text: str, limit: int = 4) -> list[str]:
+    """Extract readable plain-text / Unicode equations & formulas (no LaTeX required)."""
+    found: list[str] = []
+    seen: set[str] = set()
+    for m in _EQ_CHUNK_RE.finditer(text):
+        eq = re.sub(r"\s+", " ", m.group(1)).strip(" .,;:!?\"'")
+        if not eq or len(eq) < 3 or len(eq) > 52:
+            continue
+        parts = _EQ_OP_RE.split(eq, maxsplit=1)
+        if len(parts) != 2:
+            continue
+        lhs, rhs = parts[0].strip(), parts[1].strip()
+        if not lhs or not rhs:
+            continue
+        if lhs.lower() in _PROSE_STOP_WORDS or rhs.lower() in _PROSE_STOP_WORDS:
+            continue
+        # Convert simple ASCII superscripts for nicer Manim Text rendering
+        pretty = (
+            eq.replace("^2", "²")
+            .replace("^3", "³")
+            .replace("^4", "⁴")
+            .replace("*", "·")
+        )
+        key = pretty.lower().replace(" ", "")
+        if key not in seen:
+            seen.add(key)
+            found.append(pretty)
+            if len(found) >= limit:
+                break
+    return found
+
+
+def _extract_key_points(cleaned: str, limit: int = 4) -> list[str]:
+    """Extract up to `limit` short ordered concept phrases for visual storyboard cards."""
+    if not cleaned:
+        return []
+    raw_parts = [p.strip() for p in re.split(r"[\n;]+|(?<=[.!?])\s+", cleaned) if p.strip()]
+    points: list[str] = []
+    for part in raw_parts:
+        s = re.sub(r"^[#\-•*\d.)\s]+", "", part).strip()
+        s = _LEADING_FILLER_RE.sub("", s).strip(" .:")
+        if len(s) < 4:
+            continue
+        words = s.split()
+        if len(words) > 6:
+            s = " ".join(words[:6]).rstrip(",;:")
+        if len(s) > 42:
+            s = s[:41].rstrip() + "…"
+        points.append(s)
+        if len(points) >= limit:
+            break
+    return points
+
+
+def _derive_clean_title(
+    cleaned: str,
+    subject: SubjectId,
+    explicit_topic: str | None,
+    pure_boilerplate: bool,
+) -> str:
+    if explicit_topic:
+        t = explicit_topic.strip().rstrip(".!?")
+        return t[:60] if t else "Concept Explainer"
+    if not pure_boilerplate and cleaned:
+        first_line = next((l.strip() for l in cleaned.splitlines() if l.strip()), cleaned)
+        first_line = re.sub(r"^[#\-•*\d.)\s]+", "", first_line).strip()
+        first_line = _LEADING_FILLER_RE.sub("", first_line).strip()
+        first_line = re.split(r"[.!?]", first_line)[0].strip()
+        words = first_line.split()
+        if len(words) > 8:
+            first_line = " ".join(words[:8])
+        if len(first_line) > 58:
+            first_line = first_line[:57].rstrip() + "…"
+        if first_line:
+            return first_line[:1].upper() + first_line[1:]
+    label = subject.replace("_", " ").title() if subject != "unknown" else "Educational"
+    return f"{label} Topic Overview"
 
 
 def _has(lower: str, *terms: str) -> bool:
@@ -54,10 +222,13 @@ class SubjectRecognitionEngine:
 
     def recognize(self, prompt: str) -> UniversalPlan:
         raw = prompt.strip()
-        lower = re.sub(r"\s+", " ", raw).lower().strip()
-        tokens = re.findall(r"[a-z0-9]+", lower)
+        cleaned, explicit_topic, had_boilerplate = strip_prompt_boilerplate(raw)
+        match_source = cleaned if (had_boilerplate and cleaned) else raw
+        lower_raw = re.sub(r"\s+", " ", raw).lower().strip()
+        lower = re.sub(r"\s+", " ", match_source).lower().strip()
+        tokens = re.findall(r"[a-z0-9]+", lower_raw)
 
-        if not tokens or (len(tokens) == 1 and GIBBERISH_RE.match(tokens[0])):
+        if _is_gibberish_prompt(raw, tokens):
             return UniversalPlan(
                 supported=False,
                 subject="unknown",
@@ -87,7 +258,25 @@ class SubjectRecognitionEngine:
                 metadata={"reaction_id": "nacl_synthesis", "bonds": ["ionic_nacl", "covalent_h2"]},
             )
 
-        if (_has(lower, "water") and _has(lower, "molecule", "molecules", "formed", "formation", "h2o", "hydrogen", "oxygen")) or _has(lower, "2h2", "h2o"):
+        is_phase_change_prompt = _has(
+            lower,
+            "melt",
+            "melting",
+            "ice",
+            "freeze",
+            "freezing",
+            "boil",
+            "boiling",
+            "evaporation",
+            "condensation",
+            "thermometer",
+            "phase change",
+        )
+        explicit_water_synthesis = _has(lower, "hydrogen", "oxygen", "2h2", "formation", "formed", "synthesis", "reaction")
+        if (
+            (_has(lower, "water") and _has(lower, "molecule", "molecules", "formed", "formation", "h2o", "hydrogen", "oxygen"))
+            or _has(lower, "2h2", "h2o")
+        ) and (not is_phase_change_prompt or explicit_water_synthesis):
             rxn = REACTION_REGISTRY["water_formation"]
             return UniversalPlan(
                 supported=True,
@@ -103,7 +292,7 @@ class SubjectRecognitionEngine:
                 metadata={"reaction_id": "water_formation"},
             )
 
-        if _has(lower, "atom", "atomic", "atomic structure", "bohr", "proton", "protons", "neutron", "neutrons"):
+        if _has(lower, "atom", "atomic", "atomic structure", "bohr", "proton", "protons", "neutron", "neutrons") and not _has(lower, "periodic table", "periodic trends", "atomic radius", "electronegativity"):
             el = find_element_in_prompt(lower, default="C")
             return UniversalPlan(
                 supported=True,
@@ -185,7 +374,179 @@ class SubjectRecognitionEngine:
                 simplified_note="Simplified von Neumann architecture diagram.",
             )
 
+        # ---- NEW CHEMISTRY HANDLERS ----
+        if _has(lower, "ph", "ph scale", "acid", "acids", "base", "bases", "neutralization", "neutralize", "litmus", "hcl", "naoh"):
+            return UniversalPlan(
+                supported=True,
+                subject="chemistry",
+                concept="acids_bases_ph",
+                scene_kind="chem_ph_neutralization",
+                title="Acids, Bases & the pH Scale",
+                raw_prompt=raw,
+                objects=["ph_scale", "beaker", "dropper", "HCl", "NaOH", "NaCl", "H2O"],
+                relationships=["acid_base_neutralization"],
+                equations=["HCl + NaOH → NaCl + H₂O"],
+                simplified_note="Universal indicator color bar shows pH 0–14 at 25°C.",
+                metadata={"reaction_id": "acid_base_neutralization", "sample_ph": 7.0},
+            )
+
+        if _has(lower, "balance equation", "balancing equation", "balancing chemical", "balance chemical", "combustion of methane", "methane combustion", "stoichiometry") or (_has(lower, "ch4", "methane") and _has(lower, "o2", "oxygen", "combustion", "balance")):
+            rxn = REACTION_REGISTRY["methane_combustion"]
+            return UniversalPlan(
+                supported=True,
+                subject="chemistry",
+                concept="equation_balancing",
+                scene_kind="chem_equation_balancing",
+                title="Balancing Equations: Methane Combustion",
+                raw_prompt=raw,
+                objects=["CH4", "O2", "CO2", "H2O"],
+                relationships=["reactants_equal_products_atom_counts"],
+                equations=[rxn.equation],
+                simplified_note="Atom counts conserve mass on both sides of the arrow.",
+                metadata={"reaction_id": "methane_combustion"},
+            )
+
+        if _has(lower, "periodic table", "periodic trends", "electronegativity", "atomic radius") or (_has(lower, "groups", "periods") and _has(lower, "periodic", "elements")):
+            return UniversalPlan(
+                supported=True,
+                subject="chemistry",
+                concept="periodic_trends",
+                scene_kind="chem_periodic_trends",
+                title="Periodic Trends: Radius & Electronegativity",
+                raw_prompt=raw,
+                objects=["period_2", "period_3", "trend_arrow"],
+                relationships=["radius_decreases_left_to_right", "electronegativity_increases_left_to_right"],
+                equations=["Z ↑ across period ⇒ smaller radius, higher EN"],
+                simplified_note="Shows main-group Periods 2 & 3 (noble gases excluded from EN).",
+            )
+
+        if _has(lower, "exothermic", "endothermic", "types of reactions", "types of chemical reactions", "synthesis reaction", "decomposition reaction", "displacement reaction", "activation energy"):
+            return UniversalPlan(
+                supported=True,
+                subject="chemistry",
+                concept="reaction_types",
+                scene_kind="chem_reaction_types",
+                title="Types of Reactions & Energy Curves",
+                raw_prompt=raw,
+                objects=["energy_curve", "activation_energy"],
+                relationships=["exothermic_releases_heat", "endothermic_absorbs_heat"],
+                equations=["ΔH < 0 Exothermic · ΔH > 0 Endothermic"],
+                simplified_note="Potential energy profiles are schematic (not to scale).",
+                metadata={"exo_dh": -1.0, "endo_dh": 1.0},
+            )
+
+        if _has(lower, "states of matter") or (_has(lower, "solid") and _has(lower, "liquid") and _has(lower, "gas")):
+            return UniversalPlan(
+                supported=True,
+                subject="chemistry",
+                concept="states_of_matter",
+                scene_kind="chem_states_of_matter",
+                title="States of Matter: Solid, Liquid & Gas",
+                raw_prompt=raw,
+                objects=["solid", "liquid", "gas", "particles"],
+                relationships=["solid_lt_liquid_lt_gas_kinetic_energy"],
+                equations=["Solid → Liquid → Gas (Heat Added)"],
+                simplified_note="Schematic particle spacing & motion (not to molecular scale).",
+                metadata={"ke_order": ["solid", "liquid", "gas"]},
+            )
+
         # ---- PHYSICS ----
+        if _has(lower, "ice", "melt", "melting", "phase change", "melting point", "latent heat") and _has(lower, "heat", "ice", "melt", "melting", "thermometer", "0°c", "liquid", "solid", "phase"):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="phase_change",
+                scene_kind="phys_phase_change",
+                title="Why Does Ice Melt When We Heat It?",
+                raw_prompt=raw,
+                objects=["glass", "ice_cube", "heat_arrow", "water_molecules", "thermometer"],
+                relationships=["heat_increases_vibration", "temp_constant_at_melting_point"],
+                equations=["0°C Melting Point (1 atm) · Heat ≠ Temperature"],
+                simplified_note="Pure ice & water remain near 0°C at 1 atm until fully melted.",
+                metadata={"melting_point_c": 0.0, "step_mode": "full"},
+            )
+
+        if _has(lower, "newton") and (_has(lower, "second", "2nd", "f=ma", "f = ma", "f = m", "mass", "acceleration")):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="newtons_second_law",
+                scene_kind="phys_newtons_second_law",
+                title="Newton's Second Law: F = m × a",
+                raw_prompt=raw,
+                objects=["box_light", "box_heavy", "force_arrow"],
+                relationships=["inverse_mass_acceleration"],
+                equations=["F = m × a", "a = F / m"],
+                simplified_note="Simplified frictionless horizontal surface.",
+                metadata={
+                    "force_n": 12.0,
+                    "mass_light_kg": 2.0,
+                    "accel_light_ms2": 6.0,
+                    "mass_heavy_kg": 6.0,
+                    "accel_heavy_ms2": 2.0,
+                },
+            )
+
+        if _has(lower, "projectile", "parabolic trajectory", "launch angle", "trajectory"):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="projectile_motion",
+                scene_kind="phys_projectile_motion",
+                title="Projectile Motion: Parabolic Trajectory",
+                raw_prompt=raw,
+                objects=["ball", "trajectory", "vx_arrow", "vy_arrow"],
+                relationships=["constant_vx_gravity_vy"],
+                equations=["R = v₀² sin(2θ) / g"],
+                simplified_note="Air resistance neglected; uniform gravity g ≈ 9.8 m/s².",
+                metadata={"v0_ms": 20.0, "angle_deg": 45.0, "gravity_ms2": 9.8},
+            )
+
+        if _has(lower, "wave", "waves", "wavelength", "sound wave", "transverse", "longitudinal", "amplitude") and not _has(lower, "water cycle"):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="waves_sound",
+                scene_kind="phys_waves_sound",
+                title="Waves & Sound: v = f × λ",
+                raw_prompt=raw,
+                objects=["transverse_wave", "longitudinal_dots", "wavelength_arrow"],
+                relationships=["speed_equals_freq_times_wavelength"],
+                equations=["v = f × λ"],
+                simplified_note="Schematic sine wave and longitudinal compression model.",
+                metadata={"frequency_hz": 2.0, "wavelength_m": 1.5, "speed_ms": 3.0},
+            )
+
+        if _has(lower, "optics", "refraction", "snell", "snell's law", "convex lens", "concave lens", "ray diagram", "focal point"):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="optics_refraction",
+                scene_kind="phys_optics_refraction",
+                title="Refraction (Snell's Law) & Convex Lens",
+                raw_prompt=raw,
+                objects=["glass_block", "normal_line", "light_ray", "convex_lens"],
+                relationships=["bends_toward_normal", "parallel_rays_converge_to_F"],
+                equations=["n₁ sin θ₁ = n₂ sin θ₂"],
+                simplified_note="Thin-lens paraxial approximation.",
+                metadata={"n1": 1.0, "n2": 1.5, "theta1_deg": 45.0},
+            )
+
+        if _has(lower, "pendulum") or (_has(lower, "kinetic", "potential") and _has(lower, "energy", "conservation")):
+            return UniversalPlan(
+                supported=True,
+                subject="physics",
+                concept="energy_pendulum",
+                scene_kind="phys_energy_pendulum",
+                title="Conservation of Energy: Pendulum",
+                raw_prompt=raw,
+                objects=["pendulum", "pe_bar", "ke_bar"],
+                relationships=["pe_plus_ke_constant"],
+                equations=["PE + KE = Total Energy"],
+                simplified_note="Frictionless ideal pendulum (no air drag).",
+                metadata={"total_energy_j": 10.0, "sample_pe_j": 6.0, "sample_ke_j": 4.0},
+            )
+
         if _has(lower, "newton") and (_has(lower, "third", "3rd", "action", "reaction", "rocket")):
             return UniversalPlan(
                 supported=True,
@@ -377,21 +738,38 @@ class SubjectRecognitionEngine:
                 raw_prompt=raw,
             )
 
-        # ---- Honest rejection for unsupported/ambiguous prompts ----
-        scores = _score_subjects(lower)
-        detected = max(scores, key=lambda k: scores[k]) if scores else "unknown"
+        # ---- Universal Zero-AI Explainer fallback for any valid non-gibberish prompt ----
+        scores = _score_subjects(lower) or _score_subjects(lower_raw)
+        detected: SubjectId = max(scores, key=lambda k: scores[k]) if scores else "general_science"
+        cleaned_tokens = re.findall(r"[a-z0-9]+", lower) if had_boilerplate else tokens
+        pure_boilerplate = bool(had_boilerplate and len(cleaned_tokens) < 3 and not explicit_topic)
+
+        equations = _extract_equations(match_source if not pure_boilerplate else "")
+        key_points = _extract_key_points(cleaned if (had_boilerplate and not pure_boilerplate) else ("" if pure_boilerplate else raw))
+        title = _derive_clean_title(cleaned if had_boilerplate else raw, detected, explicit_topic, pure_boilerplate)
+        caption = (
+            "Add a specific topic or equation for a tailored animation."
+            if pure_boilerplate
+            else (equations[0] if equations else (key_points[0] if key_points else title))
+        )
+
         return UniversalPlan(
-            supported=False,
+            supported=True,
             subject=detected,
-            concept="unsupported",
-            scene_kind="unsupported",
-            title="Topic Not Yet Supported",
+            concept="universal_explainer",
+            scene_kind="universal_explainer",
+            title=title,
             raw_prompt=raw,
-            unsupported_reason=(
-                f"Detected subject '{detected}', but no verified visual demonstration template matches "
-                f"'{raw[:80]}' yet. Try topics like addition with apples, Newton's third law with a rocket, "
-                "electric circuit, atom structure, water molecule formation (2H₂ + O₂ → 2H₂O), "
-                "ionic/covalent bonding, photosynthesis, human heart, binary addition, car speed graph, "
-                "water cycle, or CPU architecture."
-            ),
+            objects=["equation_card", "concept_node"] if equations else ["concept_node"],
+            relationships=["visual_concept_breakdown"],
+            equations=equations,
+            simplified_note="Generated via Zero-AI universal explainer (Unicode equation cards & visual storyboard).",
+            metadata={
+                "equations": equations,
+                "key_points": key_points,
+                "stripped_boilerplate": had_boilerplate,
+                "pure_boilerplate": pure_boilerplate,
+                "explicit_topic": explicit_topic,
+                "caption": caption,
+            },
         )

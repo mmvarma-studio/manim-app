@@ -11,11 +11,77 @@ import ast
 import re
 from dataclasses import dataclass, field
 
-MAX_SCRIPT_SCENES = 25
+MAX_SCRIPT_SCENES = 40
+
+WORDS_PER_SECOND = 2.5
+MIN_SCENE_DURATION_SEC = 4.0
+MAX_SCENE_DURATION_SEC = 25.0
+PROSE_SPLIT_WORD_THRESHOLD = 24
+PROSE_SPLIT_SENTENCE_THRESHOLD = 2
+MICRO_CAPTION_CHUNK_MAX = 60
+TARGET_WORDS_PER_PROSE_SCENE = 20
 
 SCENE_HEADER_RE = re.compile(
     r"^\s*(?:#{0,3}\s*SCENE\s+(\d+)\s*[:\-–]\s*(.+?)|#{1,3}\s*(\d+)\s*[\.\):\-–]\s*(.+?))\s*$",
     re.IGNORECASE | re.MULTILINE,
+)
+
+# Fallback for prompts written as numbered bold steps or Step/Part lines:
+#   1. **Starting condition:** Show solid ice cubes...
+#   Step 1: Starting condition
+NUMBERED_STEP_HEADER_RE = re.compile(
+    r"^\s*(?:"
+    r"(\d+)\s*[\.\)]\s*\*\*([^*:\n]{2,80}?)(?:\s*:)?\*\*\s*:?\s*"
+    r"|(?:step|part)\s+(\d+)\s*[:\-–]\s*([^\n]{2,80}?)\s*$"
+    r")",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+# Tier 2: Plain numbered list items (without bold titles) or top-level bullet items
+PLAIN_NUMBERED_ITEM_RE = re.compile(r"^\s*(\d+)\s*[\.\)]\s+(.+)$", re.MULTILINE)
+PLAIN_BULLET_ITEM_RE = re.compile(r"^\s*[-•*]\s+(.+)$", re.MULTILINE)
+DATA_KV_BULLET_RE = re.compile(
+    r"^[-•*]\s+[A-Za-z][A-Za-z0-9 ]{0,22}\s*:\s*\d+(?:\.\d+)?(?:\s*(?:°C|°F|%|cm|m|kg|students?))?$",
+    re.IGNORECASE,
+)
+SENTENCE_ABBREV_RE = re.compile(r"\b(?:e\.g|i\.e|vs|dr|mr|mrs|ms|prof|etc|fig|no|approx)\.", re.IGNORECASE)
+
+TRAILING_META_LINE_RE = re.compile(
+    r"^\s*(?:use\s+realistic|maintain\s+scientific|generate\s+a\s+complete|include\s+clear\s+educational)\b",
+    re.IGNORECASE,
+)
+
+QUOTED_TITLE_RE = re.compile(
+    r"(?:explaining|about|titled|called|topic\s*:)\s*\*{0,2}[\"“]([^\"”\n]{4,96})[\"”]\*{0,2}",
+    re.IGNORECASE,
+)
+
+BOILERPLATE_HEADER_RE = re.compile(
+    r"^\s*(?:complete|universal|master|comprehensive|detailed|ultimate|full|advanced|system)\s+"
+    r"(?:[a-z&/\-]+\s+){0,4}(?:topic\s+)?(?:explanation\s+|lesson\s+|teaching\s+|video\s+|study\s+)?"
+    r"(?:prompt|template|instructions?|guide)\b[:\-–\s]*",
+    re.IGNORECASE,
+)
+
+BOILERPLATE_PERSONA_RE = re.compile(
+    r"\b(?:act\s+as|you\s+are|behave\s+as|pretend\s+to\s+be|imagine\s+you\s+are)\s+"
+    r"(?:an?|the)\s+(?:highly\s+|very\s+|world[- ]class\s+|seasoned\s+|senior\s+|experienced\s+|expert\s+){0,4}"
+    r"[a-z&/\- ]{2,48}?(?:prof(?:essor)?\.?|teacher|tutor|educator|scientist|physicist|mathematician|chemist|biologist|engineer|instructor|lecturer|mentor|specialist|author|writer|explainer|ai|assistant)"
+    r"(?:\s+and\s+[a-z&/\- ]{2,40})?"
+    r"(?:\s+with\s+[^.!?\n]{2,60})?[.!:,;\-–\s]*",
+    re.IGNORECASE,
+)
+
+BOILERPLATE_PERSONA_TRAILING_RE = re.compile(
+    r"\b(?:act\s+as|you\s+are|behave\s+as|pretend\s+to\s+be|imagine\s+you\s+are)\s+"
+    r"(?:an?|the)\s+(?:highly\s+|very\s+|world[- ]class\s+|seasoned\s+|senior\s+|experienced\s+|expert\s+){1,4}"
+    r"[a-z&/\- ]{0,40}\s*$",
+    re.IGNORECASE,
+)
+
+EXPLICIT_TOPIC_RE = re.compile(
+    r"(?:^|\n|\.\s*|\s+)(?:lesson\s+topic|topic\s+name|topic|subject\s+topic|concept|title)\s*[:\-–]\s*([^\n.;]{3,90})",
+    re.IGNORECASE,
 )
 
 META_SECTION_HEADER_RE = re.compile(
@@ -75,6 +141,8 @@ class ParsedScene:
     data_points: list[DataPoint] = field(default_factory=list)
     caption: str = ""
     params: dict[str, str] = field(default_factory=dict)
+    caption_beats: list[str] = field(default_factory=list)
+    estimated_duration_sec: float = MIN_SCENE_DURATION_SEC
 
 
 @dataclass
@@ -177,6 +245,68 @@ def _extract_data_points(text: str) -> list[DataPoint]:
     return points[:10]
 
 
+def split_into_sentences(text: str) -> list[str]:
+    """Split prose into sentences without breaking on decimals or common abbreviations."""
+    clean = re.sub(r"\s+", " ", text.replace("\n", " ")).strip()
+    if not clean:
+        return []
+    # Protect common abbreviations and decimals from splitting.
+    sentinel = "\u0000"
+    protected = SENTENCE_ABBREV_RE.sub(lambda m: m.group(0).replace(".", sentinel), clean)
+    protected = re.sub(r"(?<=\d)\.(?=\d)", sentinel, protected)
+    parts = re.split(r"(?<=[.!?])\s+", protected)
+    return [p.replace(sentinel, ".").strip() for p in parts if p.replace(sentinel, ".").strip()]
+
+
+def chunk_caption_beats(text: str, max_chars: int = MICRO_CAPTION_CHUNK_MAX) -> list[str]:
+    """Break text into ordered single-line micro-caption chunks without dropping any words."""
+    clean = re.sub(r"^[#\-•*\s]+", "", " ".join(text.replace("\n", " ").split())).strip()
+    if not clean:
+        return []
+    sentences = split_into_sentences(clean) or [clean]
+    chunks: list[str] = []
+    for sent in sentences:
+        if len(sent) <= max_chars:
+            chunks.append(sent)
+            continue
+        # Wrap long sentences cleanly on word boundaries so zero words are dropped.
+        words = sent.split()
+        cur = ""
+        for w in words:
+            if not cur:
+                cur = w if len(w) <= max_chars else w[:max_chars]
+            elif len(cur) + 1 + len(w) <= max_chars:
+                cur = f"{cur} {w}"
+            else:
+                chunks.append(cur)
+                cur = w if len(w) <= max_chars else w[:max_chars]
+        if cur:
+            chunks.append(cur)
+    return chunks
+
+
+def estimate_scene_duration(text: str) -> float:
+    """Estimate readable scene duration (~150 WPM / 2.5 wps), clamped to [4s, 25s]."""
+    words = len(re.findall(r"\S+", text or ""))
+    raw = (words / WORDS_PER_SECOND) + 1.5
+    return round(max(MIN_SCENE_DURATION_SEC, min(MAX_SCENE_DURATION_SEC, raw)), 2)
+
+
+def _derive_block_title(text: str, fallback_idx: int) -> str:
+    """Derive a concise scene title from a prose block or list item."""
+    clean = re.sub(r"^[#\-•*\d.)\s]+", "", text.splitlines()[0] if text.splitlines() else text).strip()
+    clean = clean.strip("*_")
+    # Prefer leading "Label: rest" pattern if concise.
+    colon_m = re.match(r"^([^:]{3,42}):\s+\S", clean)
+    if colon_m:
+        return colon_m.group(1).strip()[:64]
+    first_sent = (split_into_sentences(clean) or [clean])[0]
+    words = first_sent.split()
+    if len(words) > 6:
+        return " ".join(words[:6]).rstrip(",;:.!?")
+    return first_sent.rstrip(",;:.!?") or f"Scene {fallback_idx + 1}"
+
+
 def _extract_caption(text: str) -> tuple[str, str]:
     """Extract `Voice-over:` / `Narration:` quoted text and return (caption, body_without_vo)."""
     lines = text.splitlines()
@@ -206,7 +336,7 @@ def _extract_caption(text: str) -> tuple[str, str]:
         kept_lines.append(line)
 
     caption = " ".join(p.strip() for p in caption_parts if p.strip()).strip()
-    return caption[:260], "\n".join(kept_lines).strip()
+    return caption[:2000], "\n".join(kept_lines).strip()
 
 
 def _extract_params(text: str) -> dict[str, str]:
@@ -242,6 +372,50 @@ def _strip_meta_sections(text: str) -> str:
     return text
 
 
+def strip_prompt_boilerplate(text: str) -> tuple[str, str | None, bool]:
+    """Strip LLM wrapper headers/persona preambles while preserving real lesson content.
+
+    Returns ``(cleaned_text, explicit_topic, had_boilerplate)``.
+    """
+    raw = text.strip()
+    if not raw:
+        return "", None, False
+
+    explicit_topic: str | None = None
+    topic_match = EXPLICIT_TOPIC_RE.search(raw)
+    if topic_match:
+        candidate = topic_match.group(1).strip().strip('"“”\'* ')
+        if candidate and not re.match(r"^(?:insert|enter|your|replace|\[|<)", candidate, re.IGNORECASE):
+            explicit_topic = candidate[:80]
+    if not explicit_topic:
+        qm = QUOTED_TITLE_RE.search(raw)
+        if qm:
+            explicit_topic = qm.group(1).strip().strip('"“”\'* ')[:80]
+
+    had_boilerplate = False
+    cleaned = raw
+
+    # Strip leading wrapper title line / prefix (e.g. "COMPLETE MATHEMATICS TOPIC EXPLANATION PROMPT ...")
+    m_hdr = BOILERPLATE_HEADER_RE.match(cleaned)
+    if m_hdr:
+        had_boilerplate = True
+        cleaned = cleaned[m_hdr.end() :].lstrip(" :\-–\n")
+
+    # Strip persona preamble (e.g. "Act as an expert Mathematics professor...")
+    def _drop_persona(m: re.Match[str]) -> str:
+        nonlocal had_boilerplate
+        had_boilerplate = True
+        return " "
+
+    cleaned = BOILERPLATE_PERSONA_RE.sub(_drop_persona, cleaned)
+    cleaned = BOILERPLATE_PERSONA_TRAILING_RE.sub(_drop_persona, cleaned)
+    cleaned = re.sub(r"^\s*(?:who|that)\s+(?:specializes|teaches|explains|creates|helps|breaks)[^.!?\n]{0,120}[.!?\n]*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"[ \t]+", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip(" \n:\-–")
+
+    return cleaned, explicit_topic, had_boilerplate
+
+
 def _classify_algebra_scene(title: str, body: str, scene_index: int) -> str:
     t = title.lower()
     b = body.lower()
@@ -271,6 +445,23 @@ def _classify_algebra_scene(title: str, body: str, scene_index: int) -> str:
     return "generic_explainer"
 
 
+def _classify_phase_change_step(title_l: str, body_l: str, scene_index: int) -> str:
+    combined = f"{title_l} {body_l}"
+    if "thermometer" in title_l or ("0°c" in combined and "plateau" in combined) or ("remain at" in combined and "0°c" in combined):
+        return "thermometer"
+    if "final result" in title_l or "difference between solid" in combined or "comparison" in title_l:
+        return "comparison"
+    if "starting" in title_l or "initial" in title_l or scene_index == 0:
+        return "starting"
+    if "heating process" in title_l or "heat-flow" in combined or "heat energy transferring" in combined:
+        return "heating"
+    if "particle visualization" in title_l or "increase the vibration" in combined:
+        return "particles"
+    if "melting process" in title_l or "breaking down" in combined:
+        return "melting"
+    return ("starting", "heating", "particles", "melting", "thermometer", "comparison")[min(scene_index, 5)]
+
+
 def _classify_scene(
     title: str,
     body: str,
@@ -279,6 +470,7 @@ def _classify_scene(
     doc_is_charts: bool = False,
     doc_topic: str | None = None,
     scene_index: int = 0,
+    doc_is_phase_change: bool = False,
 ) -> str:
     # Document-level topic lock prevents isolated keywords from hijacking scenes.
     if doc_topic == "algebra_identity":
@@ -287,6 +479,34 @@ def _classify_scene(
     t = title.lower()
     b = body.lower()
     combined = f"{t} {b}"
+
+    # Phase change / ice melting multi-scene script
+    if doc_is_phase_change:
+        return "phys_phase_change"
+
+    # Multi-scene Physics & Chemistry keyword routing
+    if re.search(r"\bph\b|\bph scale\b|\bneutralization\b|\bhcl\b|\bnaoh\b", combined):
+        return "chem_ph_neutralization"
+    if re.search(r"\bstates of matter\b", combined) or (
+        re.search(r"\bsolid\b", combined) and re.search(r"\bliquid\b", combined) and re.search(r"\bgas\b", combined)
+    ):
+        return "chem_states_of_matter"
+    if re.search(r"\bbalanc(?:e|ing)\s+(?:chemical\s+)?equation|\bmethane combustion\b|\bch4\b", combined):
+        return "chem_equation_balancing"
+    if re.search(r"\bperiodic trends?\b|\belectronegativity\b|\batomic radius\b", combined):
+        return "chem_periodic_trends"
+    if re.search(r"\bexothermic\b|\bendothermic\b|\btypes of(?: chemical)? reactions\b", combined):
+        return "chem_reaction_types"
+    if re.search(r"\bf\s*=\s*m\s*[×x*]?\s*a\b|\bnewton'?s\s+(?:2nd|second)\b", combined):
+        return "phys_newtons_second_law"
+    if re.search(r"\bprojectile\b|\bparabolic trajectory\b", combined):
+        return "phys_projectile_motion"
+    if re.search(r"\bwavelength\b|\bsound wave\b|\btransverse\b|\blongitudinal\b", combined):
+        return "phys_waves_sound"
+    if re.search(r"\bsnell\b|\brefraction\b|\bconvex lens\b|\bray diagram\b", combined):
+        return "phys_optics_refraction"
+    if re.search(r"\bpendulum\b", combined) and re.search(r"\benergy\b|\bpe\b|\bke\b", combined):
+        return "phys_energy_pendulum"
 
     # Object-based bright 2D math/school scenes (highest specificity, never hijack matrix scenes)
     is_matrix_ctx = doc_is_matrices or has_matrices or bool(re.search(r"\bmatrix\b|\bmatrices\b", combined))
@@ -378,6 +598,19 @@ def _classify_scene(
         return "generic_summary"
     if "practice" in t or "question" in t:
         return "generic_practice"
+
+    # Delegate unrecognized multi-subject scenes to SubjectRecognitionEngine
+    # so multi-topic or long prose prompts reuse real specialist animations.
+    if not doc_is_matrices and not doc_is_charts:
+        try:
+            from engine.subjects.recognition import SubjectRecognitionEngine
+
+            plan = SubjectRecognitionEngine().recognize(f"{title}. {body}")
+            if plan.supported and plan.scene_kind not in {"legacy_concept", "unsupported"}:
+                return plan.scene_kind
+        except Exception:
+            pass
+
     return "generic_explainer"
 
 
@@ -385,30 +618,247 @@ def _extract_title(text: str) -> str:
     m = VIDEO_TITLE_RE.search(text)
     if m and m.group(1):
         return m.group(1).strip()[:90]
-    first_heading = re.search(r"^\s*#\s+(.+?)\s*$", text, re.MULTILINE)
+    cleaned, explicit_topic, had_bp = strip_prompt_boilerplate(text)
+    if had_bp and explicit_topic:
+        return explicit_topic[:90]
+    first_heading = re.search(r"^\s*#\s+(.+?)\s*$", cleaned if had_bp and cleaned else text, re.MULTILINE)
     if first_heading and first_heading.group(1):
         t = first_heading.group(1).strip()
         if not re.match(r"scene\s+\d+", t, re.IGNORECASE):
             return t[:90]
-    first_line = next((l.strip() for l in text.splitlines() if l.strip()), "Manim Video")
+    qm = QUOTED_TITLE_RE.search(text)
+    if qm and qm.group(1):
+        return qm.group(1).strip()[:90]
+    src = cleaned if had_bp and cleaned else text
+    first_line = next((l.strip() for l in src.splitlines() if l.strip()), "Manim Video")
     return first_line[:64].rstrip(".")
+
+
+def _strip_trailing_meta_lines(text: str) -> str:
+    """Drop trailing prompt-style directive paragraphs (e.g. 'Generate a complete ... MP4')."""
+    lines = text.splitlines()
+    while lines:
+        last = lines[-1].strip()
+        if not last or TRAILING_META_LINE_RE.match(last):
+            lines.pop()
+            continue
+        break
+    return "\n".join(lines).strip()
+
+
+def _group_sentences_into_blocks(text: str) -> list[tuple[str, str]]:
+    """Group sentences into balanced prose blocks (2-4 scenes for short prose, more for long scripts)."""
+    sentences = split_into_sentences(text)
+    if len(sentences) < 2:
+        return []
+    total_words = len(re.findall(r"\S+", text))
+    # For a 3-sentence short prose prompt (<= 45 words), split into 2-3 crisp scenes instead of collapsing into 1.
+    if len(sentences) == 3 and total_words <= 45:
+        blocks_3 = [(_derive_block_title(s, i), s.strip()) for i, s in enumerate(sentences) if s.strip()]
+        return blocks_3 if len(blocks_3) >= 2 else []
+
+    blocks: list[tuple[str, str]] = []
+    cur_sents: list[str] = []
+    cur_words = 0
+
+    for sent in sentences:
+        wc = len(re.findall(r"\S+", sent))
+        if cur_sents and (cur_words + wc > TARGET_WORDS_PER_PROSE_SCENE and cur_words >= 8 or len(cur_sents) >= 2 and total_words <= 90 or len(cur_sents) >= 3):
+            body = " ".join(cur_sents).strip()
+            blocks.append((_derive_block_title(body, len(blocks)), body))
+            cur_sents = [sent]
+            cur_words = wc
+        else:
+            cur_sents.append(sent)
+            cur_words += wc
+
+    if cur_sents:
+        body = " ".join(cur_sents).strip()
+        blocks.append((_derive_block_title(body, len(blocks)), body))
+
+    # Avoid leaving a tiny orphan 1-sentence fragment if there are 2+ blocks.
+    if len(blocks) >= 2 and len(re.findall(r"\S+", blocks[-1][1])) < 6:
+        prev_title, prev_body = blocks[-2]
+        merged = f"{prev_body} {blocks[-1][1]}".strip()
+        if len(re.findall(r"\S+", merged)) <= TARGET_WORDS_PER_PROSE_SCENE + 18:
+            blocks[-2] = (prev_title, merged)
+            blocks.pop()
+
+    # For concise plain prose (<= 90 words), keep auto-splitting within 2-4 scenes.
+    if total_words <= 90 and len(blocks) > 4:
+        while len(blocks) > 4:
+            prev_title, prev_body = blocks[-2]
+            blocks[-2] = (prev_title, f"{prev_body} {blocks[-1][1]}".strip())
+            blocks.pop()
+
+    return blocks
+
+
+def _split_plain_list_items(text: str) -> list[tuple[str, str]]:
+    """Tier 2: Split plain numbered lists (1. / 2.) or non-data bullets (- / • / *)."""
+    lines = text.splitlines()
+    # 2a. Plain numbered list lines
+    num_items: list[tuple[int, str]] = []
+    for idx, line in enumerate(lines):
+        m = re.match(r"^\s*\d+\s*[\.\)]\s+(.+?)\s*$", line)
+        if m:
+            num_items.append((idx, m.group(1).strip()))
+    if len(num_items) >= 2:
+        out: list[tuple[str, str]] = []
+        for pos, (line_idx, head) in enumerate(num_items):
+            end_idx = num_items[pos + 1][0] if pos + 1 < len(num_items) else len(lines)
+            cont = "\n".join(l.strip() for l in lines[line_idx + 1 : end_idx] if l.strip())
+            body = f"{head}\n{cont}".strip() if cont else head
+            out.append((_derive_block_title(head, pos), body))
+        return out
+
+    # 2b. Plain bullet list lines (skip pure data key-value chart lists like '- Apple: 8')
+    bullet_indices: list[tuple[int, str]] = []
+    kv_count = 0
+    for idx, line in enumerate(lines):
+        s = line.strip()
+        if re.match(r"^[-•*]\s+.+", s):
+            if DATA_KV_BULLET_RE.match(s):
+                kv_count += 1
+            bullet_indices.append((idx, re.sub(r"^[-•*]\s+", "", s).strip()))
+    if len(bullet_indices) >= 2 and kv_count < len(bullet_indices):
+        out = []
+        for pos, (line_idx, head) in enumerate(bullet_indices):
+            end_idx = bullet_indices[pos + 1][0] if pos + 1 < len(bullet_indices) else len(lines)
+            cont = "\n".join(l.strip() for l in lines[line_idx + 1 : end_idx] if l.strip())
+            body = f"{head}\n{cont}".strip() if cont else head
+            out.append((_derive_block_title(head, pos), body))
+        return out
+
+    return []
+
+
+def _split_paragraphs_and_prose(text: str) -> list[tuple[str, str]]:
+    """Tier 3 (blank-line paragraphs) + Tier 4 (grouped sentences for dense prose)."""
+    raw_paras = [p.strip() for p in re.split(r"\n\s*\n+", text) if p.strip()]
+    paras = [p for p in raw_paras if not TRAILING_META_LINE_RE.match(p)]
+    if not paras:
+        return []
+
+    if len(paras) >= 2:
+        blocks: list[tuple[str, str]] = []
+        for p in paras:
+            wc = len(re.findall(r"\S+", p))
+            sents = split_into_sentences(p)
+            if wc > PROSE_SPLIT_WORD_THRESHOLD or len(sents) > PROSE_SPLIT_SENTENCE_THRESHOLD:
+                sub = _group_sentences_into_blocks(p)
+                blocks.extend(sub if sub else [(_derive_block_title(p, len(blocks)), p)])
+            else:
+                blocks.append((_derive_block_title(p, len(blocks)), p))
+        return blocks if len(blocks) >= 2 else []
+
+    # Single block: trigger Tier 4 for 3+ sentences or 25+ words.
+    single = paras[0]
+    wc = len(re.findall(r"\S+", single))
+    sents = split_into_sentences(single)
+    if wc > PROSE_SPLIT_WORD_THRESHOLD or len(sents) > PROSE_SPLIT_SENTENCE_THRESHOLD:
+        grouped = _group_sentences_into_blocks(single)
+        return grouped if len(grouped) >= 2 else []
+    return []
+
+
+def _build_parsed_scene(
+    *,
+    idx: int,
+    scene_num: int,
+    scene_title: str,
+    raw_body: str,
+    doc_params: dict[str, str],
+    doc_is_matrices: bool,
+    doc_is_charts: bool,
+    doc_topic: str | None,
+    doc_is_phase_change: bool,
+) -> ParsedScene:
+    caption, body = _extract_caption(raw_body)
+    scene_params = dict(doc_params)
+    scene_params.update(_extract_params(body))
+
+    matrices = _extract_matrices(body)
+    bullets = _extract_bullets(body)
+    equations = _extract_equations(body)
+    data_points = _extract_data_points(body)
+    num_tokens = re.findall(r"\b\d+(?:\.\d+)?\b", body)
+    kind = _classify_scene(
+        scene_title,
+        body,
+        bool(matrices),
+        doc_is_matrices,
+        doc_is_charts,
+        doc_topic=doc_topic,
+        scene_index=idx,
+        doc_is_phase_change=doc_is_phase_change,
+    )
+    if kind == "phys_phase_change" and doc_is_phase_change:
+        scene_params["step_mode"] = _classify_phase_change_step(scene_title.lower(), body.lower(), idx)
+
+    keywords = [b.rstrip(".") for b in bullets] if "summary" in kind else []
+    caption_source = caption or body or scene_title
+    caption_beats = chunk_caption_beats(caption_source, max_chars=MICRO_CAPTION_CHUNK_MAX)
+    est_dur = estimate_scene_duration(caption_source)
+
+    return ParsedScene(
+        scene_index=idx,
+        scene_id=f"scene_{scene_num}",
+        title=scene_title or f"Scene {scene_num}",
+        kind=kind,
+        raw_text=body,
+        matrices=matrices,
+        equations=equations,
+        bullets=bullets,
+        keywords=keywords,
+        numbers=num_tokens[:12],
+        data_points=data_points,
+        caption=caption,
+        params=scene_params,
+        caption_beats=caption_beats,
+        estimated_duration_sec=est_dur,
+    )
+
+
+def _find_scene_matches(text: str) -> list[re.Match[str]]:
+    explicit = list(SCENE_HEADER_RE.finditer(text))
+    if len(explicit) >= 2:
+        return explicit
+    step_matches = list(NUMBERED_STEP_HEADER_RE.finditer(text))
+    if len(step_matches) >= 2:
+        return step_matches
+    return explicit
+
+
+def _split_hierarchical_blocks(text: str) -> list[tuple[int, str, str]]:
+    """Return list of (scene_num, scene_title, raw_body) using Tiers 2 -> 3 -> 4."""
+    list_blocks = _split_plain_list_items(text)
+    if len(list_blocks) >= 2:
+        return [(i + 1, t, b) for i, (t, b) in enumerate(list_blocks)]
+    prose_blocks = _split_paragraphs_and_prose(text)
+    if len(prose_blocks) >= 2:
+        return [(i + 1, t, b) for i, (t, b) in enumerate(prose_blocks)]
+    return []
 
 
 def parse_script(prompt: str) -> ParsedScript:
     """Parse a prompt into either a multi-scene ParsedScript or a 1-scene marker."""
     text = prompt.replace("\r\n", "\n").strip()
     text = _strip_meta_sections(text)
-    matches = list(SCENE_HEADER_RE.finditer(text))
+    stripped_bp, explicit_topic, had_boilerplate = strip_prompt_boilerplate(text)
+    if had_boilerplate and len(re.findall(r"[a-zA-Z0-9]+", stripped_bp)) >= 4:
+        text = stripped_bp
+    matches = _find_scene_matches(text)
 
-    if len(matches) < 2:
-        return ParsedScript(title=_extract_title(text), is_multi_scene=False, scenes=[])
-
-    title = _extract_title(text)
+    title = explicit_topic[:90] if (had_boilerplate and explicit_topic) else _extract_title(text)
     algebra_variant = _detect_algebra_identity(text)
     doc_topic = "algebra_identity" if algebra_variant else None
     doc_is_matrices = (not doc_topic) and bool(re.search(r"\bmatrix\b|\bmatrices\b", text, re.IGNORECASE))
     doc_is_charts = (not doc_topic) and bool(
         re.search(r"\b(bar graph|line graph|pie chart|pictograph)\b", text, re.IGNORECASE)
+    )
+    doc_is_phase_change = (not doc_topic) and bool(
+        re.search(r"\bice\b", text, re.IGNORECASE) and re.search(r"\bmelt(?:ing)?\b", text, re.IGNORECASE)
     )
     doc_params = _extract_params(text)
     if algebra_variant:
@@ -416,59 +866,69 @@ def parse_script(prompt: str) -> ParsedScript:
 
     scenes: list[ParsedScene] = []
 
-    for idx, match in enumerate(matches[:MAX_SCRIPT_SCENES]):
-        scene_num_str = match.group(1) or match.group(3) or str(idx + 1)
-        scene_title_raw = match.group(2) or match.group(4) or f"Scene {idx + 1}"
-        scene_num = int(scene_num_str)
-        scene_title = scene_title_raw.strip().rstrip("#").strip()[:96]
-        start = match.end()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
-        raw_body = text[start:end].strip()
-
-        caption, body = _extract_caption(raw_body)
-        scene_params = dict(doc_params)
-        scene_params.update(_extract_params(body))
-
-        matrices = _extract_matrices(body)
-        bullets = _extract_bullets(body)
-        equations = _extract_equations(body)
-        data_points = _extract_data_points(body)
-        num_tokens = re.findall(r"\b\d+(?:\.\d+)?\b", body)
-        kind = _classify_scene(
-            scene_title,
-            body,
-            bool(matrices),
-            doc_is_matrices,
-            doc_is_charts,
-            doc_topic=doc_topic,
-            scene_index=idx,
-        )
-
-        # Keep clean keywords for summary scenes
-        keywords = [b.rstrip(".") for b in bullets] if "summary" in kind else []
-
-        scenes.append(
-            ParsedScene(
-                scene_index=idx,
-                scene_id=f"scene_{scene_num}",
-                title=scene_title or f"Scene {scene_num}",
-                kind=kind,
-                raw_text=body,
-                matrices=matrices,
-                equations=equations,
-                bullets=bullets,
-                keywords=keywords,
-                numbers=num_tokens[:12],
-                data_points=data_points,
-                caption=caption,
-                params=scene_params,
+    if len(matches) >= 2:
+        selected = matches[:MAX_SCRIPT_SCENES]
+        for idx, match in enumerate(selected):
+            scene_num_str = match.group(1) or match.group(3) or str(idx + 1)
+            scene_title_raw = match.group(2) or match.group(4) or f"Scene {idx + 1}"
+            scene_num = int(scene_num_str)
+            scene_title = scene_title_raw.strip().rstrip("#*:").strip()[:96]
+            start = match.end()
+            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+            raw_body = text[start:end].strip()
+            if idx == len(selected) - 1:
+                raw_body = _strip_trailing_meta_lines(raw_body)
+            scenes.append(
+                _build_parsed_scene(
+                    idx=idx,
+                    scene_num=scene_num,
+                    scene_title=scene_title,
+                    raw_body=raw_body,
+                    doc_params=doc_params,
+                    doc_is_matrices=doc_is_matrices,
+                    doc_is_charts=doc_is_charts,
+                    doc_topic=doc_topic,
+                    doc_is_phase_change=doc_is_phase_change,
+                )
             )
-        )
+        return ParsedScript(title=title, is_multi_scene=True, scenes=scenes)
 
-    return ParsedScript(title=title, is_multi_scene=True, scenes=scenes)
+    # Fallback Tiers 2 -> 3 -> 4 for unstructured long prompts.
+    global_caption, stripped_text = _extract_caption(text)
+    cleaned_body = _strip_trailing_meta_lines(stripped_text)
+    hierarchical_blocks = _split_hierarchical_blocks(cleaned_body)
+    if len(hierarchical_blocks) >= 2:
+        selected_blocks = hierarchical_blocks[:MAX_SCRIPT_SCENES]
+        for idx, (scene_num, scene_title, raw_body) in enumerate(selected_blocks):
+            body_with_cap = raw_body
+            if idx == len(selected_blocks) - 1 and global_caption:
+                body_with_cap = f"{raw_body}\nNarration: \"{global_caption}\""
+            scenes.append(
+                _build_parsed_scene(
+                    idx=idx,
+                    scene_num=scene_num,
+                    scene_title=scene_title,
+                    raw_body=body_with_cap,
+                    doc_params=doc_params,
+                    doc_is_matrices=doc_is_matrices,
+                    doc_is_charts=doc_is_charts,
+                    doc_topic=doc_topic,
+                    doc_is_phase_change=doc_is_phase_change,
+                )
+            )
+        return ParsedScript(title=title, is_multi_scene=True, scenes=scenes)
+
+    return ParsedScript(title=title, is_multi_scene=False, scenes=[])
 
 
 def count_detected_scenes(prompt: str) -> int:
     text = _strip_meta_sections(prompt.replace("\r\n", "\n").strip())
-    matches = list(SCENE_HEADER_RE.finditer(text))
-    return min(MAX_SCRIPT_SCENES, len(matches)) if len(matches) >= 2 else 1
+    matches = _find_scene_matches(text)
+    if len(matches) >= 2:
+        return min(MAX_SCRIPT_SCENES, len(matches))
+    _, stripped_text = _extract_caption(text)
+    cleaned_body = _strip_trailing_meta_lines(stripped_text)
+    hierarchical_blocks = _split_hierarchical_blocks(cleaned_body)
+    if len(hierarchical_blocks) >= 2:
+        return min(MAX_SCRIPT_SCENES, len(hierarchical_blocks))
+    return 1

@@ -293,10 +293,12 @@ def animate_rain_and_evaporate(scene: Any, cloud_mob: Any, water_y: float = -1.9
         Line(np.array([cx - 3.0 + i * 0.55, water_y + 0.15, 0]), np.array([cx - 2.6 + i * 0.55, cy - 0.15, 0]), color="#38BDF8", stroke_width=3.2)
         for i in range(3)
     ])
+    steam.set_z_index(-1)
     drops = VGroup(*[
-        Line(np.array([cx - 0.6 + i * 0.30, cy - 0.05, 0]), np.array([cx - 0.72 + i * 0.30, water_y + 0.25, 0]), color="#0284C7", stroke_width=3.2)
+        Line(np.array([cx - 0.6 + i * 0.30, cy - 0.05, 0]), np.array([cx - 0.72 + i * 0.30, water_y + 0.25, 0]), color="#0284C7", stroke_width=3.0)
         for i in range(5)
     ])
+    drops.set_z_index(-1)
     scene.play(Create(steam, lag_ratio=0.15), run_time=0.65)
     scene.play(Create(drops, lag_ratio=0.12), run_time=0.75)
     scene.play(FadeOut(steam), run_time=0.3)
@@ -337,7 +339,7 @@ def animate_pulse_glow(scene: Any, mob: Any, color: str = "#FACC15", run_time: f
     ring = Circle(radius=max(0.35, max(mob.width, mob.height) * 0.48), color=color, stroke_width=4).move_to(mob.get_center())
     scene.add(ring)
     scene.play(ring.animate.scale(1.45).set_stroke(opacity=0), run_time=run_time)
-    scene.play(FadeOut(ring), run_time=0.05)
+    scene.play(FadeOut(ring), run_time=0.08)
 
 
 def animate_grow(scene: Any, mob: Any, target_scale: float = 1.25, run_time: float = 0.85) -> None:
@@ -350,3 +352,168 @@ def animate_grow(scene: Any, mob: Any, target_scale: float = 1.25, run_time: flo
         run_time=run_time,
         rate_func=rate_functions.ease_out_back,
     )
+
+
+# ---------------------------------------------------------------------------
+# Attractive Card, Badge & Playful Micro-Animation Helpers
+# ---------------------------------------------------------------------------
+def make_soft_card(
+    width: float,
+    height: float,
+    accent: str = "#2563EB",
+    *,
+    fill: str = "#FFFFFF",
+    corner_radius: float = 0.22,
+    stroke_width: float = 2.6,
+    with_shadow: bool = True,
+) -> Any:
+    """Build a crisp rounded card with an optional soft offset drop shadow."""
+    from manim import RoundedRectangle, VGroup
+
+    body = RoundedRectangle(
+        width=width,
+        height=height,
+        corner_radius=corner_radius,
+        color=accent,
+        stroke_width=stroke_width,
+    ).set_fill(fill, opacity=0.98)
+    if not with_shadow:
+        return body
+    shadow = (
+        RoundedRectangle(
+            width=width,
+            height=height,
+            corner_radius=corner_radius,
+            color="#94A3B8",
+            stroke_width=0,
+        )
+        .set_fill("#0F172A", opacity=0.08)
+        .shift(np.array([0.09, -0.10, 0.0]))
+    )
+    shadow.set_z_index(-2)
+    return VGroup(shadow, body)
+
+
+def make_tinted_icon_card(
+    mob: Any,
+    label: str | None = None,
+    accent: str = "#2563EB",
+    *,
+    fill: str = "#F8FAFC",
+    width: float | None = None,
+    height: float | None = None,
+    dark_bg: bool = False,
+) -> Any:
+    """Frame any illustrated SVG object cleanly inside a soft tinted card with optional pill label."""
+    from manim import VGroup
+
+    pad_x = 0.52
+    pad_y = 0.48
+    cw = width if width is not None else max(1.65, float(mob.width) + pad_x)
+    ch = height if height is not None else max(1.65, float(mob.height) + pad_y)
+    # Proportionally fit icon inside card bounds with crisp breathing room
+    max_iw = max(0.45, cw * 0.72)
+    max_ih = max(0.45, ch * 0.72)
+    mw = float(getattr(mob, "width", 0.0) or 0.0)
+    mh = float(getattr(mob, "height", 0.0) or 0.0)
+    if mw > 1e-4 and mh > 1e-4:
+        fit = min(max_iw / mw, max_ih / mh)
+        # Scale down overflows; gently boost tiny icons up to 1.45x so cards look bold & balanced
+        if fit < 1.0 or fit > 1.25:
+            mob.scale(min(fit, 1.45))
+    card_fill = "#1E293B" if dark_bg else fill
+    card = make_soft_card(cw, ch, accent=accent, fill=card_fill, with_shadow=not dark_bg)
+    mob.move_to(card[-1].get_center())
+    parts = [card, mob]
+    if label:
+        pill = add_object_tag(card[-1], label, accent, dark_bg=dark_bg, buff=0.14)
+        parts.append(pill)
+    return VGroup(*parts)
+
+
+def animate_sparkle_burst(
+    scene: Any,
+    center: tuple[float, float] | np.ndarray,
+    *,
+    color: str = "#FACC15",
+    count: int = 6,
+    radius: float = 0.85,
+    run_time: float = 0.48,
+) -> None:
+    """Play a tiny celebratory sparkle burst around a newly revealed hero object."""
+    from manim import Dot, FadeOut, VGroup, rate_functions
+
+    c = np.array([center[0], center[1], 0.0]) if not isinstance(center, np.ndarray) else np.array([center[0], center[1], 0.0])
+    sparks = VGroup()
+    targets: list[np.ndarray] = []
+    palette = [color, "#38BDF8", "#F97316", "#22C55E"]
+    for i in range(count):
+        ang = i * (2 * math.pi / count) + 0.35
+        d = Dot(c + np.array([math.cos(ang) * radius * 0.25, math.sin(ang) * radius * 0.25, 0]), radius=0.065, color=palette[i % len(palette)])
+        sparks.add(d)
+        targets.append(c + np.array([math.cos(ang) * radius, math.sin(ang) * radius, 0]))
+    scene.add(sparks)
+    scene.play(
+        *[d.animate.move_to(t).scale(0.35).set_opacity(0.0) for d, t in zip(sparks, targets)],
+        run_time=run_time,
+        rate_func=rate_functions.ease_out_cubic,
+    )
+    scene.remove(sparks)
+
+
+def animate_idle_float(
+    scene: Any,
+    mobs: list[Any],
+    *,
+    amplitude: float = 0.08,
+    run_time: float = 1.0,
+) -> None:
+    """Gentle vertical bob/breathe motion keeping hero illustrations feeling alive."""
+    from manim import UpdateFromAlphaFunc
+
+    if not mobs:
+        return
+    starts = [m.get_center().copy() for m in mobs]
+    phases = [idx * 1.05 for idx in range(len(mobs))]
+
+    def _bob(mob: Any, alpha: float) -> None:
+        for m, st, ph in zip(mobs, starts, phases):
+            dy = amplitude * math.sin(alpha * 2 * math.pi + ph)
+            m.move_to(st + np.array([0.0, dy, 0.0]))
+
+    scene.play(UpdateFromAlphaFunc(mobs[0], _bob), run_time=run_time)
+
+
+def animate_curved_connector(
+    scene: Any,
+    start_pt: np.ndarray,
+    end_pt: np.ndarray,
+    *,
+    color: str = "#2563EB",
+    angle: float = 0.38,
+    run_time: float = 0.65,
+) -> Any:
+    """Draw a smooth curved arrow connecting two objects and send a glowing dot across."""
+    from manim import Create, CurvedArrow, Dot, FadeOut, MoveAlongPath
+
+    arr = CurvedArrow(start_pt, end_pt, angle=angle, color=color, stroke_width=3.6, tip_length=0.20)
+    scene.play(Create(arr), run_time=run_time * 0.55)
+    dot = Dot(arr.get_start(), radius=0.085, color=color)
+    scene.play(MoveAlongPath(dot, arr), run_time=run_time * 0.65)
+    scene.play(FadeOut(dot), run_time=0.12)
+    return arr
+
+
+def animate_slide_exit(
+    scene: Any,
+    mobs: list[Any],
+    *,
+    shift: tuple[float, float] = (0.0, -0.45),
+    run_time: float = 0.35,
+) -> None:
+    """Smoothly fade and slide objects off stage between visual beats."""
+    from manim import FadeOut, VGroup
+
+    if not mobs:
+        return
+    scene.play(FadeOut(VGroup(*mobs), shift=np.array([shift[0], shift[1], 0.0])), run_time=run_time)

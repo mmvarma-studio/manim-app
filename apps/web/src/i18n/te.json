@@ -1,0 +1,44 @@
+{
+  "appName": "యూనివర్సల్ యానిమేషన్ స్టూడియో",
+  "badgeNoAi": "AI-రహిత",
+  "nav": {
+    "studio": "స్టూడియో",
+    "projects": "ప్రాజెక్టులు",
+    "library": "లైబ్రరీ",
+    "batch": "బ్యాచ్",
+    "performance": "పనితీరు",
+    "plugins": "ప్లగిన్‌లు",
+    "learning": "అభ్యాసం",
+    "settings": "సెట్టింగ్‌లు"
+  },
+  "common": {
+    "save": "సేవ్ చేయండి",
+    "cancel": "రద్దు",
+    "delete": "తొలగించండి",
+    "duplicate": "నకలు",
+    "export": "ఎగుమతి",
+    "import": "దిగుమతి",
+    "preview": "ప్రివ్యూ",
+    "render": "వీడియో రెండర్",
+    "search": "వెతకండి...",
+    "undo": "వెనక్కి",
+    "redo": "మళ్ళీ",
+    "beginner": "సాధారణ మోడ్",
+    "advanced": "అధునాతన మోడ్",
+    "language": "భాష",
+    "offlineReady": "ఆఫ్‌లైన్ నియమ-ఆధారిత ఇంజిన్",
+    "lockWebsite": "వెబ్‌సైట్ లాక్",
+    "online": "రెండరర్ ఆన్‌లైన్",
+    "offline": "రెండరర్ ఆఫ్‌లైన్"
+  },
+  "studio": {
+    "promptPlaceholder": "ఏదైనా గణిత, భౌతిక, రసాయన, జీవశాస్త్ర అంశాన్ని లేదా కథను తెలుగులో లేదా ఇంగ్లీష్‌లో రాయండి...",
+    "planScene": "సీన్ ప్లాన్ చేయండి",
+    "storyboard": "స్టోరీబోర్డ్",
+    "sceneEditor": "సీన్ ఎడిటర్",
+    "characterEditor": "పాత్రలు",
+    "timeline": "టైమ్‌లైన్",
+    "audioStudio": "ఆడియో & వివరణ",
+    "codeInspector": "కోడ్ & DSL"
+  }
+}

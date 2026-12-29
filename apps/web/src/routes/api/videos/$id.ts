@@ -4,7 +4,7 @@ import { animationJob } from "@manim-app/db/schema/jobs";
 import { createFileRoute } from "@tanstack/react-router";
 import { and, eq } from "drizzle-orm";
 
-import { getRendererConfig } from "../../../context";
+import { resolveRendererConfig } from "../../../context";
 import {
   createAuth,
   getDb,
@@ -98,7 +98,7 @@ export const Route = createFileRoute("/api/videos/$id")({
           }
         }
 
-        const renderer = getRendererConfig();
+        const renderer = await resolveRendererConfig(db);
         const headers: Record<string, string> = {};
         if (renderer.apiKey) {
           headers["X-Renderer-Api-Key"] = renderer.apiKey;

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "intro_title",
+    "role": "introduction",
+    "labelEn": "Introduction",
+    "labelTe": "పరిచయం",
+    "defaultDurationSec": 3.0,
+    "defaultTransition": "fade",
+    "layout": "center"
+  },
+  {
+    "id": "topic_setup",
+    "role": "setup",
+    "labelEn": "Topic Setup",
+    "labelTe": "విషయ అమరిక",
+    "defaultDurationSec": 3.5,
+    "defaultTransition": "dissolve",
+    "layout": "full_stage"
+  },
+  {
+    "id": "main_explanation",
+    "role": "explanation",
+    "labelEn": "Main Explanation",
+    "labelTe": "ప్రధాన వివరణ",
+    "defaultDurationSec": 4.5,
+    "defaultTransition": "slide_left",
+    "layout": "split_lr"
+  },
+  {
+    "id": "visual_demo",
+    "role": "demonstration",
+    "labelEn": "Visual Demonstration",
+    "labelTe": "దృశ్య ప్రదర్శన",
+    "defaultDurationSec": 5.5,
+    "defaultTransition": "fade",
+    "layout": "full_stage"
+  },
+  {
+    "id": "step_by_step",
+    "role": "step_by_step",
+    "labelEn": "Step-by-Step Development",
+    "labelTe": "దశలవారీ వివరణ",
+    "defaultDurationSec": 5.0,
+    "defaultTransition": "slide_left",
+    "layout": "timeline_row"
+  },
+  {
+    "id": "result_conclusion",
+    "role": "result",
+    "labelEn": "Result & Conclusion",
+    "labelTe": "ఫలితం మరియు ముగింపు",
+    "defaultDurationSec": 4.0,
+    "defaultTransition": "zoom",
+    "layout": "equation_focus"
+  },
+  {
+    "id": "summary_takeaway",
+    "role": "summary",
+    "labelEn": "Summary",
+    "labelTe": "సారాంశం",
+    "defaultDurationSec": 3.5,
+    "defaultTransition": "fade",
+    "layout": "center"
+  }
+]

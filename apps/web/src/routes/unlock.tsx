@@ -9,6 +9,8 @@ type UnlockSearch = {
   redirect?: string;
 };
 
+const TAB_UNLOCK_KEY = "ms_tab_unlocked";
+
 function sanitizeClientRedirect(raw: string | undefined): string {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\") || raw.includes("\\")) {
     return "/studio";
@@ -89,9 +91,20 @@ function UnlockPage() {
         };
         if (cancelled) return;
         if (data.unlocked) {
-          window.location.replace(sanitizeClientRedirect(search.redirect));
+          if (sessionStorage.getItem(TAB_UNLOCK_KEY) === "1") {
+            window.location.replace(sanitizeClientRedirect(search.redirect));
+            return;
+          }
+          // Tab was closed and reopened while a session cookie remained active in another tab:
+          // revoke the stale session so the user is asked for the password again.
+          sessionStorage.removeItem(TAB_UNLOCK_KEY);
+          void fetch("/api/site-access/logout", {
+            method: "POST",
+            credentials: "include",
+          }).catch(() => {});
           return;
         }
+        sessionStorage.removeItem(TAB_UNLOCK_KEY);
         if (data.configured === false) {
           setNotConfigured(true);
           setError("Website access is not configured. Contact the administrator.");
@@ -166,6 +179,11 @@ function UnlockPage() {
 
       if (response.ok && data.ok) {
         setPassword("");
+        try {
+          sessionStorage.setItem(TAB_UNLOCK_KEY, "1");
+        } catch {
+          // Ignore storage errors in restricted browsing modes.
+        }
         const destination = sanitizeClientRedirect(data.redirectTo ?? redirectTarget);
         window.location.replace(destination);
         return;

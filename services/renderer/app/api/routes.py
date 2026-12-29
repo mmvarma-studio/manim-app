@@ -9,6 +9,7 @@ from app.core.security import ensure_safe_id, verify_service_api_key
 from app.schemas.api import GenerateRequest, RegenerateSceneRequest
 from app.workers.job_manager import job_manager
 from engine.objects.library import ASSET_CATALOG
+from engine.toolchain.toolchain import probe_toolchain
 
 router = APIRouter(prefix="/api", tags=["manim-api"])
 
@@ -16,6 +17,11 @@ router = APIRouter(prefix="/api", tags=["manim-api"])
 @router.get("/assets")
 def list_assets() -> dict[str, object]:
     return {"assets": ASSET_CATALOG}
+
+
+@router.get("/toolchain/status")
+def get_toolchain_status(refresh: bool = False) -> dict[str, object]:
+    return probe_toolchain(force_refresh=refresh, run_latex_test=True)
 
 
 @router.post(
@@ -53,6 +59,18 @@ def get_job_scenes(job_id: str) -> dict[str, object]:
     if scenes is None:
         raise HTTPException(status_code=404, detail="Job not found.")
     return {"jobId": job_id, "scenes": scenes}
+
+
+@router.get(
+    "/jobs/{job_id}/inspect",
+    dependencies=[Depends(verify_service_api_key)],
+)
+def get_job_inspection(job_id: str) -> dict[str, object]:
+    ensure_safe_id(job_id, "job_id")
+    data = job_manager.get_inspection(job_id)
+    if data is None:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    return data
 
 
 @router.get(

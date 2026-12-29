@@ -19,7 +19,8 @@ export const renderQueue = Cloudflare.Queues.Queue("render-queue", {
   messageRetentionPeriod: 24 * 60 * 60,
 });
 
-const containerImage = (process.env.MANIM_CONTAINER_IMAGE ?? "").trim();
+const enableLegacyContainers = process.env.ENABLE_LEGACY_CF_CONTAINERS === "true";
+const containerImage = enableLegacyContainers ? (process.env.MANIM_CONTAINER_IMAGE ?? "").trim() : "";
 const containerInstanceType = (process.env.CONTAINER_INSTANCE_TYPE ?? "standard-2").trim() as
   | "standard-1"
   | "standard-2"
@@ -45,7 +46,10 @@ export const web = Cloudflare.Website.Vite("web", {
     RENDER_QUEUE: renderQueue,
     BETTER_AUTH_SECRET: Config.Redacted("BETTER_AUTH_SECRET"),
     BETTER_AUTH_URL: Cloudflare.Worker.URL,
-    RENDER_BACKEND: process.env.RENDER_BACKEND ?? "local",
+    RENDER_BACKEND: process.env.RENDER_BACKEND ?? "db_worker",
+    WORKER_API_KEY: Config.Redacted("MANIM_SERVICE_API_KEY").pipe(
+      Config.withDefault(Redacted.make("")),
+    ),
     MANIM_SERVICE_URL:
       process.env.MANIM_SERVICE_URL ?? process.env.RENDERER_URL ?? "http://127.0.0.1:8000",
     MANIM_SERVICE_API_KEY:

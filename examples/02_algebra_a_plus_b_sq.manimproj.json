@@ -1,0 +1,949 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Geometric Proof of (a + b)²",
+  "prompt": "Explain (a+b)² using a visual square-area demonstration. Show the component areas and derive a² + 2ab + b².",
+  "language": "en",
+  "subject": "algebra",
+  "conceptId": "algebra_square_identity",
+  "style": "math_viz",
+  "defaultEnvironment": "clean_math",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "Goal: (a + b)²",
+      "description": "Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "engine": "manim",
+      "templateKind": "algebra_square_identity_introduction",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.5,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_square",
+          "assetId": "square",
+          "category": "geometry",
+          "label": "Square",
+          "groupId": null,
+          "continuityKey": "square",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.105,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'square' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_rectangle",
+          "assetId": "rectangle",
+          "category": "geometry",
+          "label": "Rectangle",
+          "groupId": null,
+          "continuityKey": "rectangle",
+          "color": "#06B6D4",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'algebra_square_identity'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_square",
+            "obj_rectangle"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Goal: (a + b)². Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.35,
+          "text": "Goal: (a + b)². Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "algebra_square_identity",
+        "stepIndex": 0,
+        "stepRole": "introduction",
+        "formula": "(a+b)² = a² + 2ab + b²"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Build Side (a + b)",
+      "description": "Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "engine": "manim",
+      "templateKind": "algebra_square_identity_setup",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_square",
+          "assetId": "square",
+          "category": "geometry",
+          "label": "Square",
+          "groupId": null,
+          "continuityKey": "square",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.105,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'square' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_rectangle",
+          "assetId": "rectangle",
+          "category": "geometry",
+          "label": "Rectangle",
+          "groupId": null,
+          "continuityKey": "rectangle",
+          "color": "#06B6D4",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'algebra_square_identity'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_square",
+            "obj_rectangle"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Build Side (a + b)",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Build Side (a + b)",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "algebra_square_identity",
+        "stepIndex": 1,
+        "stepRole": "setup",
+        "formula": "(a+b)² = a² + 2ab + b²"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Partition Into 4 Areas",
+      "description": "Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "engine": "manim",
+      "templateKind": "algebra_square_identity_demonstration",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.5,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_square",
+          "assetId": "square",
+          "category": "geometry",
+          "label": "Square",
+          "groupId": null,
+          "continuityKey": "square",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.105,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'square' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_rectangle",
+          "assetId": "rectangle",
+          "category": "geometry",
+          "label": "Rectangle",
+          "groupId": null,
+          "continuityKey": "rectangle",
+          "color": "#06B6D4",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'algebra_square_identity'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_square",
+            "obj_rectangle"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Partition Into 4 Areas",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.35,
+          "text": "Partition Into 4 Areas",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "algebra_square_identity",
+        "stepIndex": 2,
+        "stepRole": "demonstration",
+        "formula": "(a+b)² = a² + 2ab + b²"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "Measure Each Area",
+      "description": "Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "engine": "manim",
+      "templateKind": "algebra_square_identity_step_by_step",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.5,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_square",
+          "assetId": "square",
+          "category": "geometry",
+          "label": "Square",
+          "groupId": null,
+          "continuityKey": "square",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.105,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'square' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_rectangle",
+          "assetId": "rectangle",
+          "category": "geometry",
+          "label": "Rectangle",
+          "groupId": null,
+          "continuityKey": "rectangle",
+          "color": "#06B6D4",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'algebra_square_identity'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_square",
+            "obj_rectangle"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Measure Each Area",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.35,
+          "text": "Measure Each Area",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "algebra_square_identity",
+        "stepIndex": 3,
+        "stepRole": "step_by_step",
+        "formula": "(a+b)² = a² + 2ab + b²"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "Combine Terms",
+      "description": "Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "engine": "manim",
+      "templateKind": "algebra_square_identity_result",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_square",
+          "assetId": "square",
+          "category": "geometry",
+          "label": "Square",
+          "groupId": null,
+          "continuityKey": "square",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.105,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'square' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_rectangle",
+          "assetId": "rectangle",
+          "category": "geometry",
+          "label": "Rectangle",
+          "groupId": null,
+          "continuityKey": "rectangle",
+          "color": "#06B6D4",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'algebra_square_identity'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_square",
+            "obj_rectangle"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Combine Terms: (a+b)² = a² + 2ab + b²",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Combine Terms: (a+b)² = a² + 2ab + b²",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "algebra_square_identity",
+        "stepIndex": 4,
+        "stepRole": "result",
+        "formula": "(a+b)² = a² + 2ab + b²"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Verified Identity",
+      "description": "Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "engine": "manim",
+      "templateKind": "algebra_square_identity_summary",
+      "environment": "clean_math",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_square",
+          "assetId": "square",
+          "category": "geometry",
+          "label": "Square",
+          "groupId": null,
+          "continuityKey": "square",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.105,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'square' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_rectangle",
+          "assetId": "rectangle",
+          "category": "geometry",
+          "label": "Rectangle",
+          "groupId": null,
+          "continuityKey": "rectangle",
+          "color": "#06B6D4",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'algebra_square_identity'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_square",
+            "obj_rectangle"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Verified Identity. Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "Verified Identity. Partitioning a square of side (a + b) yields regions of area a², ab, ab, and b², proving (a+b)² = a² + 2ab + b².",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "algebra_square_identity",
+        "stepIndex": 5,
+        "stepRole": "summary",
+        "formula": "(a+b)² = a² + 2ab + b²"
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [],
+  "validation": {
+    "ok": true,
+    "fidelity": "exact",
+    "checks": [
+      {
+        "id": "algebra_identity_verified",
+        "passed": true,
+        "fidelity": "exact",
+        "message": "SymPy unavailable; skipped symbolic expansion check."
+      }
+    ],
+    "warnings": [],
+    "approximations": [],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

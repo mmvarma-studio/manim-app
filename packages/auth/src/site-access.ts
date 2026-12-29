@@ -254,15 +254,17 @@ export function isSecureRequest(request: Request, nodeEnv?: string): boolean {
 
 export function buildSessionCookie(
   token: string,
-  options: { maxAgeSec: number; secure: boolean },
+  options: { maxAgeSec?: number; secure: boolean; sessionOnly?: boolean },
 ): string {
   const parts = [
     `${SITE_ACCESS_COOKIE_NAME}=${encodeURIComponent(token)}`,
     "Path=/",
     "HttpOnly",
     "SameSite=Lax",
-    `Max-Age=${Math.max(0, Math.floor(options.maxAgeSec))}`,
   ];
+  if (!options.sessionOnly && typeof options.maxAgeSec === "number") {
+    parts.push(`Max-Age=${Math.max(0, Math.floor(options.maxAgeSec))}`);
+  }
   if (options.secure) {
     parts.push("Secure");
   }
@@ -432,6 +434,7 @@ const EXEMPT_EXACT_PATHS = new Set([
   "/api/site-access/status",
   "/api/site-access/unlock",
   "/api/site-access/logout",
+  "/api/renderer/register",
   "/favicon.ico",
   "/favicon.svg",
   "/robots.txt",
@@ -456,6 +459,9 @@ export function isExemptPath(pathname: string): boolean {
     return false;
   }
   if (EXEMPT_EXACT_PATHS.has(pathname)) {
+    return true;
+  }
+  if (pathname.startsWith("/api/worker/")) {
     return true;
   }
   for (const prefix of EXEMPT_PREFIXES) {

@@ -84,23 +84,41 @@ class ObjectRegistry:
         meta = self._meta.get(obj_id)
         if not meta:
             raise KeyError(f"Object {obj_id!r} is not registered.")
-        # Optional local SVG override hook if user adds assets/<category>/<id>.svg
-        svg_path = ASSETS_ROOT / meta.category.lower() / f"{meta.id}.svg"
-        if svg_path.exists():
-            from manim import SVGMobject
+        use_svg = bool(overrides.pop("use_svg", True))
+        with_overlays = bool(overrides.pop("with_overlays", True))
+        scale_val = float(overrides.get("scale", meta.default_scale))
 
-            mob = SVGMobject(str(svg_path))
-            mob.scale(overrides.get("scale", meta.default_scale))
-            return mob
-        builder = self._builders[obj_id]
-        try:
-            return builder(**overrides)
-        except TypeError:
-            scale_val = overrides.pop("scale", None)
-            mob = builder(**overrides)
-            if scale_val is not None:
-                mob.scale(scale_val)
-            return mob
+        def _call_procedural() -> Any:
+            builder = self._builders[obj_id]
+            kw = dict(overrides)
+            try:
+                return builder(**kw)
+            except TypeError:
+                s = kw.pop("scale", None)
+                mob = builder(**kw)
+                if s is not None:
+                    mob.scale(s)
+                return mob
+
+        # Prefer bundled offline SVG assets (Fluent Emoji Flat / Noto Color) unless caller
+        # opts out or object is an exact geometric/articulated procedural rig.
+        from engine.object_registry.svg_loader import (
+            PROCEDURAL_ARTICULATED_PREFERRED,
+            load_svg_mobject,
+        )
+
+        if use_svg and meta.id not in PROCEDURAL_ARTICULATED_PREFERRED:
+            mob = load_svg_mobject(
+                meta.id,
+                meta.category,
+                target_bbox=meta.bbox,
+                scale=scale_val,
+                with_overlays=with_overlays,
+                fallback_builder=_call_procedural,
+            )
+            if mob is not None:
+                return mob
+        return _call_procedural()
 
     def _seed_defaults(self) -> None:
         specs: list[ObjectMetadata] = [
@@ -142,7 +160,7 @@ class ObjectRegistry:
             ObjectMetadata("planet", "Planet", "science", ["planets"], ["solar_system", "astronomy"], bbox=(0.8, 0.8), default_color="#3B82F6", available_actions=["appear", "orbit", "highlight"]),
             ObjectMetadata("cloud", "Cloud", "science", ["clouds"], ["water_cycle", "weather"], bbox=(1.8, 1.1), default_color="#E2E8F0", available_actions=["appear", "move", "rain", "highlight"]),
             ObjectMetadata("atom", "Atom", "science", ["atoms", "molecule", "molecules"], ["chemistry", "atoms"], bbox=(1.5, 1.1), default_color="#38BDF8", available_actions=["appear", "rotate", "highlight"]),
-            ObjectMetadata("battery", "Battery", "science", ["cell", "power"], ["electricity", "circuits"], bbox=(1.1, 0.65), default_color="#22C55E", available_actions=["appear", "connect", "highlight"]),
+            ObjectMetadata("battery", "Battery", "science", ["electric cell", "battery cell", "power"], ["electricity", "circuits"], bbox=(1.1, 0.65), default_color="#22C55E", available_actions=["appear", "connect", "highlight"]),
             ObjectMetadata("bulb", "Light Bulb", "science", ["lightbulb", "lamp"], ["electricity", "circuits"], bbox=(0.8, 1.0), default_color="#FACC15", available_actions=["appear", "glow", "highlight"]),
             ObjectMetadata("circle", "Circle", "mathematics", ["circles", "disc"], ["geometry", "fractions", "transform"], bbox=(1.6, 1.6), default_color="#3B82F6", available_actions=["appear", "draw", "move", "scale", "transform", "divide", "highlight"]),
             ObjectMetadata("square", "Square", "mathematics", ["squares"], ["geometry", "area", "perimeter", "transform"], bbox=(1.5, 1.5), default_color="#22C55E", available_actions=["appear", "draw", "move", "scale", "rotate", "transform", "highlight"]),

@@ -68,6 +68,17 @@ function normalizeBaseUrl(baseUrl: string): string {
   return baseUrl.replace(/\/+$/, "");
 }
 
+function formatRendererError(action: string, status: number, body: string): string {
+  const trimmed = body.trim();
+  if (status === 530 || trimmed.includes("error code: 1033")) {
+    return "Your laptop Manim renderer tunnel is offline or outdated (Cloudflare 530 / 1033). Run start-live-renderer.ps1 on your laptop to reconnect.";
+  }
+  if (status === 502 || status === 504) {
+    return `Laptop Manim renderer is temporarily unreachable (HTTP ${status}). Make sure uvicorn is running on port 8000.`;
+  }
+  return `Renderer ${action} (${status}): ${trimmed.slice(0, 240)}`;
+}
+
 export async function checkRendererHealth(cfg: RendererConfig): Promise<RendererHealth | null> {
   if (cfg.backend === "cloudflare_containers") {
     if (!cfg.renderQueue) return null;
@@ -104,6 +115,8 @@ export async function submitRendererJob(
     resolution?: "480p" | "720p" | "1080p";
     fps?: number;
     style?: string;
+    theme?: "light" | "dark_3b1b";
+    includeAudio?: boolean;
     sceneIR?: SceneIR | null;
   } = {},
 ): Promise<RendererJobState> {
@@ -116,13 +129,15 @@ export async function submitRendererJob(
       resolution: opts.resolution ?? "480p",
       fps: opts.fps ?? 15,
       style: opts.style === "general" ? "general" : "educational",
+      theme: opts.theme ?? "light",
+      includeAudio: opts.includeAudio ?? false,
       sceneIR: opts.sceneIR ?? null,
     }),
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(`Renderer rejected job (${res.status}): ${text.slice(0, 240)}`);
+    throw new Error(formatRendererError("rejected job", res.status, text));
   }
   return (await res.json()) as RendererJobState;
 }
@@ -141,7 +156,8 @@ export async function getRendererJob(
   );
   if (res.status === 404) return null;
   if (!res.ok) {
-    throw new Error(`Renderer status check failed (${res.status}).`);
+    const text = await res.text().catch(() => "");
+    throw new Error(formatRendererError("status check failed", res.status, text));
   }
   return (await res.json()) as RendererJobState;
 }
@@ -160,7 +176,8 @@ export async function cancelRendererJob(
   );
   if (res.status === 404) return null;
   if (!res.ok) {
-    throw new Error(`Renderer cancel failed (${res.status}).`);
+    const text = await res.text().catch(() => "");
+    throw new Error(formatRendererError("cancel failed", res.status, text));
   }
   return (await res.json()) as RendererJobState;
 }
@@ -208,6 +225,108 @@ export async function getRendererScenes(
     return data.scenes ?? [];
   } catch {
     return [];
+  }
+}
+
+export type RendererInspectionData = {
+  title: string;
+  prompt: string;
+  theme?: string;
+  domains?: string[];
+  conceptId?: string | null;
+  selectedTools?: string[];
+  sceneSpec?: Record<string, unknown> | null;
+  completenessReport?: {
+    scorePct: number;
+    passed: boolean;
+    coveredObjects: string[];
+    missingObjects: string[];
+    coveredActions: string[];
+    missingActions: string[];
+    coveredConcepts: string[];
+    missingConcepts: string[];
+    coveredRelationships: string[];
+    missingRelationships: string[];
+    coveredFormulas: string[];
+    missingFormulas: string[];
+    sequencePreserved: boolean;
+    sequenceIssues: string[];
+    illustrativeItems: string[];
+    unsupportedParts: string[];
+    recommendations: string[];
+  } | null;
+  validationReport?: {
+    ok: boolean;
+    checks: Array<{ id: string; name: string; passed: boolean; message: string; severity: string }>;
+    errors: string[];
+    warnings: string[];
+    repairAttempts: number;
+    repairs: Array<{ attempt: number; sceneId: string; issue: string; action: string; resolved: boolean }>;
+  } | null;
+  scientificValidation?: {
+    ok: boolean;
+    fidelity: string;
+    checks: Array<{ id: string; passed: boolean; fidelity: string; message: string }>;
+    warnings: string[];
+    approximations: string[];
+  } | null;
+  generatedCode?: string;
+  sceneFiles?: Array<{ sceneId: string; className: string; filename: string; source: string }>;
+  toolchainStatus?: {
+    ok: boolean;
+    pythonVersion?: string;
+    miktexDetected?: boolean;
+    latexCompileVerified?: boolean;
+    recommendations?: string[];
+    checks?: Record<
+      string,
+      {
+        available: boolean;
+        optional?: boolean;
+        version?: string | null;
+        verified?: boolean;
+        detail?: string;
+        fallback?: string | null;
+      }
+    >;
+  } | null;
+};
+
+export async function getRendererJobInspect(
+  cfg: RendererConfig,
+  jobId: string,
+): Promise<RendererInspectionData | null> {
+  if (cfg.backend === "cloudflare_containers") return null;
+  try {
+    const res = await fetch(
+      `${normalizeBaseUrl(cfg.baseUrl)}/api/jobs/${encodeURIComponent(jobId)}/inspect`,
+      {
+        method: "GET",
+        headers: buildHeaders(cfg.apiKey),
+        signal: AbortSignal.timeout(6000),
+      },
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as RendererInspectionData;
+  } catch {
+    return null;
+  }
+}
+
+export async function getRendererToolchainStatus(
+  cfg: RendererConfig,
+): Promise<RendererInspectionData["toolchainStatus"]> {
+  if (cfg.backend === "cloudflare_containers") return null;
+  try {
+    const res = await fetch(`${normalizeBaseUrl(cfg.baseUrl)}/api/toolchain/status`, {
+      method: "GET",
+      headers: buildHeaders(cfg.apiKey),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as RendererInspectionData["toolchainStatus"];
+  } catch {
+    return null;
   }
 }
 

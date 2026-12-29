@@ -1,0 +1,227 @@
+[
+  {
+    "id": "clean_math",
+    "labelEn": "Clean Math Canvas",
+    "labelTe": "శుభ్రమైన గణిత కాన్వాస్",
+    "skyTop": "#F8FAFC",
+    "skyBottom": "#EEF2FF",
+    "groundColor": "#CBD5E1",
+    "groundY": -2.8,
+    "accentColor": "#2563EB",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#F8FAFC", "opacity": 1.0 },
+      { "kind": "grid", "depth": 0.1, "color": "#CBD5E1", "opacity": 0.35 }
+    ],
+    "ambientMotions": [],
+    "recommendedSubjects": ["mathematics", "algebra", "geometry", "statistics"]
+  },
+  {
+    "id": "classroom",
+    "labelEn": "Classroom",
+    "labelTe": "తరగతి గది",
+    "skyTop": "#FEFCE8",
+    "skyBottom": "#F1F5F9",
+    "groundColor": "#B45309",
+    "groundY": -2.6,
+    "accentColor": "#15803D",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "room_wall", "depth": 0, "color": "#FEFCE8", "opacity": 1.0 },
+      { "kind": "chalkboard", "depth": 0.15, "color": "#14532D", "opacity": 0.92 },
+      { "kind": "horizon", "depth": 0.4, "color": "#B45309", "opacity": 0.95 }
+    ],
+    "ambientMotions": [],
+    "recommendedSubjects": ["mathematics", "statistics", "history", "everyday"]
+  },
+  {
+    "id": "laboratory",
+    "labelEn": "Science Laboratory",
+    "labelTe": "ప్రయోగశాల",
+    "skyTop": "#ECFEFF",
+    "skyBottom": "#E2E8F0",
+    "groundColor": "#475569",
+    "groundY": -2.55,
+    "accentColor": "#0284C7",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "room_wall", "depth": 0, "color": "#F0F9FF", "opacity": 1.0 },
+      { "kind": "grid", "depth": 0.1, "color": "#94A3B8", "opacity": 0.25 },
+      { "kind": "lab_bench", "depth": 0.5, "color": "#334155", "opacity": 0.95 }
+    ],
+    "ambientMotions": ["bubbles"],
+    "recommendedSubjects": ["chemistry", "physics", "weather", "general_science"]
+  },
+  {
+    "id": "road",
+    "labelEn": "Road / Track",
+    "labelTe": "రోడ్డు",
+    "skyTop": "#BAE6FD",
+    "skyBottom": "#E0F2FE",
+    "groundColor": "#334155",
+    "groundY": -2.35,
+    "accentColor": "#FACC15",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#BAE6FD", "opacity": 1.0 },
+      { "kind": "clouds", "depth": 0.2, "color": "#FFFFFF", "opacity": 0.85 },
+      { "kind": "mountains", "depth": 0.35, "color": "#94A3B8", "opacity": 0.45 },
+      { "kind": "road", "depth": 0.7, "color": "#334155", "opacity": 1.0 }
+    ],
+    "ambientMotions": ["cloud_drift"],
+    "recommendedSubjects": ["physics", "everyday"]
+  },
+  {
+    "id": "city",
+    "labelEn": "City",
+    "labelTe": "నగరం",
+    "skyTop": "#93C5FD",
+    "skyBottom": "#E0F2FE",
+    "groundColor": "#475569",
+    "groundY": -2.4,
+    "accentColor": "#F59E0B",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#93C5FD", "opacity": 1.0 },
+      { "kind": "clouds", "depth": 0.15, "color": "#FFFFFF", "opacity": 0.8 },
+      { "kind": "buildings", "depth": 0.4, "color": "#64748B", "opacity": 0.7 },
+      { "kind": "road", "depth": 0.7, "color": "#334155", "opacity": 1.0 }
+    ],
+    "ambientMotions": ["cloud_drift"],
+    "recommendedSubjects": ["everyday", "history"]
+  },
+  {
+    "id": "mountains",
+    "labelEn": "Mountains",
+    "labelTe": "పర్వతాలు",
+    "skyTop": "#7DD3FC",
+    "skyBottom": "#E0F2FE",
+    "groundColor": "#15803D",
+    "groundY": -2.5,
+    "accentColor": "#0284C7",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#7DD3FC", "opacity": 1.0 },
+      { "kind": "clouds", "depth": 0.2, "color": "#FFFFFF", "opacity": 0.85 },
+      { "kind": "mountains", "depth": 0.45, "color": "#475569", "opacity": 0.85 },
+      { "kind": "horizon", "depth": 0.75, "color": "#16A34A", "opacity": 0.95 }
+    ],
+    "ambientMotions": ["cloud_drift"],
+    "recommendedSubjects": ["geography", "weather"]
+  },
+  {
+    "id": "space",
+    "labelEn": "Outer Space",
+    "labelTe": "అంతరిక్షం",
+    "skyTop": "#020617",
+    "skyBottom": "#0F172A",
+    "groundColor": "#1E293B",
+    "groundY": -3.1,
+    "accentColor": "#38BDF8",
+    "textColor": "#F8FAFC",
+    "isDark": true,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#020617", "opacity": 1.0 },
+      { "kind": "stars", "depth": 0.15, "color": "#E2E8F0", "opacity": 0.9 }
+    ],
+    "ambientMotions": ["star_twinkle"],
+    "recommendedSubjects": ["astronomy", "physics"]
+  },
+  {
+    "id": "forest",
+    "labelEn": "Forest",
+    "labelTe": "అడవి",
+    "skyTop": "#A7F3D0",
+    "skyBottom": "#ECFDF5",
+    "groundColor": "#15803D",
+    "groundY": -2.4,
+    "accentColor": "#16A34A",
+    "textColor": "#052E16",
+    "isDark": false,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#BAE6FD", "opacity": 1.0 },
+      { "kind": "trees", "depth": 0.4, "color": "#15803D", "opacity": 0.65 },
+      { "kind": "soil", "depth": 0.8, "color": "#78350F", "opacity": 0.95 }
+    ],
+    "ambientMotions": ["leaf_sway"],
+    "recommendedSubjects": ["biology", "storytelling"]
+  },
+  {
+    "id": "home",
+    "labelEn": "Home Interior",
+    "labelTe": "ఇల్లు",
+    "skyTop": "#FFF7ED",
+    "skyBottom": "#FFEDD5",
+    "groundColor": "#B45309",
+    "groundY": -2.6,
+    "accentColor": "#EA580C",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "room_wall", "depth": 0, "color": "#FFF7ED", "opacity": 1.0 },
+      { "kind": "horizon", "depth": 0.6, "color": "#92400E", "opacity": 0.85 }
+    ],
+    "ambientMotions": [],
+    "recommendedSubjects": ["everyday", "storytelling"]
+  },
+  {
+    "id": "outdoor",
+    "labelEn": "Outdoor Garden",
+    "labelTe": "బయటి ఉద్యానవనం",
+    "skyTop": "#7DD3FC",
+    "skyBottom": "#E0F2FE",
+    "groundColor": "#22C55E",
+    "groundY": -2.2,
+    "accentColor": "#FACC15",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#7DD3FC", "opacity": 1.0 },
+      { "kind": "clouds", "depth": 0.2, "color": "#FFFFFF", "opacity": 0.85 },
+      { "kind": "horizon", "depth": 0.6, "color": "#22C55E", "opacity": 1.0 },
+      { "kind": "soil", "depth": 0.85, "color": "#78350F", "opacity": 0.95 }
+    ],
+    "ambientMotions": ["cloud_drift", "sun_pulse"],
+    "recommendedSubjects": ["biology", "storytelling", "weather", "everyday"]
+  },
+  {
+    "id": "night_sky",
+    "labelEn": "Night Sky",
+    "labelTe": "రాత్రి ఆకాశం",
+    "skyTop": "#0F172A",
+    "skyBottom": "#1E293B",
+    "groundColor": "#020617",
+    "groundY": -2.6,
+    "accentColor": "#A855F7",
+    "textColor": "#F8FAFC",
+    "isDark": true,
+    "layers": [
+      { "kind": "gradient", "depth": 0, "color": "#0F172A", "opacity": 1.0 },
+      { "kind": "stars", "depth": 0.2, "color": "#F8FAFC", "opacity": 0.85 },
+      { "kind": "mountains", "depth": 0.5, "color": "#1E293B", "opacity": 0.9 }
+    ],
+    "ambientMotions": ["star_twinkle"],
+    "recommendedSubjects": ["astronomy", "storytelling"]
+  },
+  {
+    "id": "custom",
+    "labelEn": "Custom Background",
+    "labelTe": "అనుకూల నేపథ్యం",
+    "skyTop": "#F8FAFC",
+    "skyBottom": "#F1F5F9",
+    "groundColor": "#CBD5E1",
+    "groundY": -2.8,
+    "accentColor": "#3B82F6",
+    "textColor": "#0F172A",
+    "isDark": false,
+    "layers": [{ "kind": "gradient", "depth": 0, "color": "#F8FAFC", "opacity": 1.0 }],
+    "ambientMotions": [],
+    "recommendedSubjects": ["general_science"]
+  }
+]

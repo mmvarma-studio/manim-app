@@ -143,7 +143,7 @@ def analyze_prompt(prompt: str) -> AnalysisResult:
     equation = _extract_equation(norm)
 
     raw_beats = [b.strip() for b in re.split(r"[.!?\n;]+", norm) if b.strip()]
-    beats = raw_beats[:4] if raw_beats else [norm]
+    beats = raw_beats if raw_beats else [norm]
 
     # 1. Pythagorean theorem
     if _has_phrase(lower, ("pythagorean", "pythagoras", "hypotenuse")) or "a^2 + b^2" in lower:

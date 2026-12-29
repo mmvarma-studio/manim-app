@@ -3,6 +3,7 @@ import { animationJob, videoAsset } from "@manim-app/db/schema/jobs";
 import {
   CategorySchema,
   RenderPresetIdSchema,
+  estimatePromptPacing,
   planPromptToSceneIR,
   type ParseWarning,
 } from "@manim-app/scene-engine";
@@ -27,7 +28,9 @@ import {
   deleteRendererJob,
   getMissingRendererConfigKeys,
   getRendererJob,
+  getRendererJobInspect,
   getRendererScenes,
+  getRendererToolchainStatus,
   submitRendererJob,
 } from "../renderer-client";
 
@@ -214,6 +217,7 @@ export const jobsRouter = router({
         prompt: z.string().min(1).max(30000),
         category: CategorySchema.optional(),
         preset: RenderPresetIdSchema.default("480p15"),
+        theme: z.enum(["light", "dark_3b1b"]).default("light"),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -226,6 +230,7 @@ export const jobsRouter = router({
       }
 
       const trimmed = input.prompt.trim();
+      const pacing = estimatePromptPacing(trimmed);
       const plan = planPromptToSceneIR(trimmed, {
         category: input.category,
         preset: input.preset,
@@ -258,7 +263,12 @@ export const jobsRouter = router({
         summary,
         sceneIrJson: JSON.stringify(plan.ok ? plan.sceneIR : { prompt: trimmed }),
         warningsJson: JSON.stringify(plan.ok ? plan.sceneIR.warnings : []),
-        durationSec: plan.ok ? plan.diagnostics.estimatedDurationSec : 4,
+        durationSec:
+          pacing.sceneCount > 1
+            ? pacing.estimatedDurationSec
+            : plan.ok
+              ? Math.max(plan.diagnostics.estimatedDurationSec, pacing.estimatedDurationSec)
+              : pacing.estimatedDurationSec,
         width: presetRes.width,
         height: presetRes.height,
         fps: presetRes.fps,
@@ -279,6 +289,7 @@ export const jobsRouter = router({
             resolution: presetRes.resolution,
             fps: presetRes.fps,
             style: input.category ?? "educational",
+            theme: input.theme,
             sceneIR: plan.ok ? plan.sceneIR : null,
           });
         }
@@ -338,6 +349,25 @@ export const jobsRouter = router({
       }
       return getRendererScenes(ctx.renderer, row.id);
     }),
+
+  inspect: studioJobProcedure
+    .input(z.object({ id: z.string().min(1).max(64) }))
+    .query(async ({ ctx, input }) => {
+      const [row] = await ctx.db
+        .select({ id: animationJob.id })
+        .from(animationJob)
+        .where(and(eq(animationJob.id, input.id), eq(animationJob.userId, ctx.ownerId)))
+        .limit(1);
+
+      if (!row || ctx.renderer.backend === "cloudflare_containers") {
+        return null;
+      }
+      return getRendererJobInspect(ctx.renderer, row.id);
+    }),
+
+  toolchain: publicProcedure.query(async ({ ctx }) => {
+    return getRendererToolchainStatus(ctx.renderer);
+  }),
 
   list: studioJobProcedure
     .input(z.object({ limit: z.number().int().min(1).max(50).default(24) }).optional())

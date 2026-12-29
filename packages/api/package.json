@@ -11,6 +11,7 @@
   "dependencies": {
     "@manim-app/auth": "workspace:*",
     "@manim-app/db": "workspace:*",
+    "@manim-app/knowledge-library": "workspace:*",
     "@manim-app/scene-engine": "workspace:*",
     "@trpc/client": "catalog:",
     "@trpc/server": "catalog:",

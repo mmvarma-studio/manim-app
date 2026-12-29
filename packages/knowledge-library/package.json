@@ -1,0 +1,21 @@
+{
+  "name": "@manim-app/knowledge-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@manim-app/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

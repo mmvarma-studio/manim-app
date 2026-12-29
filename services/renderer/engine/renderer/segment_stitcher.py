@@ -120,7 +120,11 @@ def render_script_scene_segment(
             raise RenderError(f"Manim produced no MP4 for {scene.scene_id}.")
 
         raw_mp4 = max(candidates, key=lambda p: p.stat().st_size)
-        pad_bg = "#F8FAFC" if scene.kind.startswith(("obj_", "alg_", "generic_")) else "#0F172A"
+        pad_bg = (
+            "#F8FAFC"
+            if scene.kind.startswith(("obj_", "alg_", "generic_", "phys_", "chem_", "bio_", "cs_", "geo_"))
+            else "#0F172A"
+        )
         encode_mp4(raw_mp4, output_mp4, width=width, height=height, fps=fps, background_hex=pad_bg)
         return output_mp4
     finally:

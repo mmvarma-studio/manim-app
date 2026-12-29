@@ -1,0 +1,2472 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Photosynthesis in Plants",
+  "prompt": "Explain photosynthesis using a plant, sunlight, water entering the roots, carbon dioxide and oxygen release.",
+  "language": "en",
+  "subject": "biology",
+  "conceptId": "biology_photosynthesis",
+  "style": "biology_viz",
+  "defaultEnvironment": "outdoor",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "Photosynthesis",
+      "description": "Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "engine": "manim",
+      "templateKind": "biology_photosynthesis_introduction",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.5,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_co2",
+          "assetId": "molecule_co2",
+          "category": "science",
+          "label": "Carbon Dioxide (CO₂)",
+          "groupId": null,
+          "continuityKey": "molecule_co2",
+          "color": "#64748B",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'carbon dioxide' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_c",
+          "assetId": "atom_c",
+          "category": "science",
+          "label": "Carbon Atom",
+          "groupId": null,
+          "continuityKey": "atom_c",
+          "color": "#334155",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8075,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'carbon' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'plant' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_roots",
+          "assetId": "roots",
+          "category": "plants",
+          "label": "Roots",
+          "groupId": null,
+          "continuityKey": "roots",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'roots' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'sunlight' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_molecule_o2",
+          "assetId": "molecule_o2",
+          "category": "science",
+          "label": "Oxygen Gas (O₂)",
+          "groupId": null,
+          "continuityKey": "molecule_o2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'biology_photosynthesis'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_co2",
+            "obj_atom_c",
+            "obj_atom_o",
+            "obj_plant",
+            "obj_roots",
+            "obj_sun",
+            "obj_water_drop",
+            "obj_molecule_o2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Photosynthesis. Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.35,
+          "text": "Photosynthesis. Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "biology_photosynthesis",
+        "stepIndex": 0,
+        "stepRole": "introduction"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Plant, Soil & Sunlight",
+      "description": "Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "engine": "manim",
+      "templateKind": "biology_photosynthesis_setup",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_co2",
+          "assetId": "molecule_co2",
+          "category": "science",
+          "label": "Carbon Dioxide (CO₂)",
+          "groupId": null,
+          "continuityKey": "molecule_co2",
+          "color": "#64748B",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'carbon dioxide' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_c",
+          "assetId": "atom_c",
+          "category": "science",
+          "label": "Carbon Atom",
+          "groupId": null,
+          "continuityKey": "atom_c",
+          "color": "#334155",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8075,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'carbon' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'plant' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_roots",
+          "assetId": "roots",
+          "category": "plants",
+          "label": "Roots",
+          "groupId": null,
+          "continuityKey": "roots",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'roots' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'sunlight' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_molecule_o2",
+          "assetId": "molecule_o2",
+          "category": "science",
+          "label": "Oxygen Gas (O₂)",
+          "groupId": null,
+          "continuityKey": "molecule_o2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'biology_photosynthesis'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_co2",
+            "obj_atom_c",
+            "obj_atom_o",
+            "obj_plant",
+            "obj_roots",
+            "obj_sun",
+            "obj_water_drop",
+            "obj_molecule_o2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Plant, Soil & Sunlight",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "Plant, Soil & Sunlight",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "biology_photosynthesis",
+        "stepIndex": 1,
+        "stepRole": "setup"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Water Enters Roots",
+      "description": "Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "engine": "manim",
+      "templateKind": "biology_photosynthesis_demonstration",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_co2",
+          "assetId": "molecule_co2",
+          "category": "science",
+          "label": "Carbon Dioxide (CO₂)",
+          "groupId": null,
+          "continuityKey": "molecule_co2",
+          "color": "#64748B",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'carbon dioxide' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_c",
+          "assetId": "atom_c",
+          "category": "science",
+          "label": "Carbon Atom",
+          "groupId": null,
+          "continuityKey": "atom_c",
+          "color": "#334155",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8075,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'carbon' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'plant' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_roots",
+          "assetId": "roots",
+          "category": "plants",
+          "label": "Roots",
+          "groupId": null,
+          "continuityKey": "roots",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'roots' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'sunlight' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_molecule_o2",
+          "assetId": "molecule_o2",
+          "category": "science",
+          "label": "Oxygen Gas (O₂)",
+          "groupId": null,
+          "continuityKey": "molecule_o2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'biology_photosynthesis'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_co2",
+            "obj_atom_c",
+            "obj_atom_o",
+            "obj_plant",
+            "obj_roots",
+            "obj_sun",
+            "obj_water_drop",
+            "obj_molecule_o2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Water Enters Roots",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Water Enters Roots",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "biology_photosynthesis",
+        "stepIndex": 2,
+        "stepRole": "demonstration"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "CO₂ In & Light Energy",
+      "description": "Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "engine": "manim",
+      "templateKind": "biology_photosynthesis_step_by_step",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_co2",
+          "assetId": "molecule_co2",
+          "category": "science",
+          "label": "Carbon Dioxide (CO₂)",
+          "groupId": null,
+          "continuityKey": "molecule_co2",
+          "color": "#64748B",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'carbon dioxide' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_c",
+          "assetId": "atom_c",
+          "category": "science",
+          "label": "Carbon Atom",
+          "groupId": null,
+          "continuityKey": "atom_c",
+          "color": "#334155",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8075,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'carbon' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'plant' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_roots",
+          "assetId": "roots",
+          "category": "plants",
+          "label": "Roots",
+          "groupId": null,
+          "continuityKey": "roots",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'roots' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'sunlight' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_molecule_o2",
+          "assetId": "molecule_o2",
+          "category": "science",
+          "label": "Oxygen Gas (O₂)",
+          "groupId": null,
+          "continuityKey": "molecule_o2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'biology_photosynthesis'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_co2",
+            "obj_atom_c",
+            "obj_atom_o",
+            "obj_plant",
+            "obj_roots",
+            "obj_sun",
+            "obj_water_drop",
+            "obj_molecule_o2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "CO₂ In & Light Energy",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.05,
+          "text": "CO₂ In & Light Energy",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "biology_photosynthesis",
+        "stepIndex": 3,
+        "stepRole": "step_by_step"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "Oxygen Release & Glucose",
+      "description": "Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "engine": "manim",
+      "templateKind": "biology_photosynthesis_result",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_co2",
+          "assetId": "molecule_co2",
+          "category": "science",
+          "label": "Carbon Dioxide (CO₂)",
+          "groupId": null,
+          "continuityKey": "molecule_co2",
+          "color": "#64748B",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'carbon dioxide' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_c",
+          "assetId": "atom_c",
+          "category": "science",
+          "label": "Carbon Atom",
+          "groupId": null,
+          "continuityKey": "atom_c",
+          "color": "#334155",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8075,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'carbon' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'plant' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_roots",
+          "assetId": "roots",
+          "category": "plants",
+          "label": "Roots",
+          "groupId": null,
+          "continuityKey": "roots",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'roots' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'sunlight' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_molecule_o2",
+          "assetId": "molecule_o2",
+          "category": "science",
+          "label": "Oxygen Gas (O₂)",
+          "groupId": null,
+          "continuityKey": "molecule_o2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'biology_photosynthesis'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_co2",
+            "obj_atom_c",
+            "obj_atom_o",
+            "obj_plant",
+            "obj_roots",
+            "obj_sun",
+            "obj_water_drop",
+            "obj_molecule_o2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Oxygen Release & Glucose: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Oxygen Release & Glucose: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "biology_photosynthesis",
+        "stepIndex": 4,
+        "stepRole": "result"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Balanced Equation",
+      "description": "Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "engine": "manim",
+      "templateKind": "biology_photosynthesis_summary",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.5,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_molecule_co2",
+          "assetId": "molecule_co2",
+          "category": "science",
+          "label": "Carbon Dioxide (CO₂)",
+          "groupId": null,
+          "continuityKey": "molecule_co2",
+          "color": "#64748B",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.19,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 12.0,
+            "reasons": [
+              "matched 'carbon dioxide' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_c",
+          "assetId": "atom_c",
+          "category": "science",
+          "label": "Carbon Atom",
+          "groupId": null,
+          "continuityKey": "atom_c",
+          "color": "#334155",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8075,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'carbon' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_atom_o",
+          "assetId": "atom_o",
+          "category": "science",
+          "label": "Oxygen Atom",
+          "groupId": null,
+          "continuityKey": "atom_o",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.8925,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'oxygen' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_plant",
+          "assetId": "plant",
+          "category": "plants",
+          "label": "Plant",
+          "groupId": null,
+          "continuityKey": "plant",
+          "color": "#22C55E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'plant' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_roots",
+          "assetId": "roots",
+          "category": "plants",
+          "label": "Roots",
+          "groupId": null,
+          "continuityKey": "roots",
+          "color": "#92400E",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'roots' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_sun",
+          "assetId": "sun",
+          "category": "astronomy",
+          "label": "Sun",
+          "groupId": null,
+          "continuityKey": "sun",
+          "color": "#FACC15",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.275,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'sunlight' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_water_drop",
+          "assetId": "water_drop",
+          "category": "science",
+          "label": "Water Drop",
+          "groupId": null,
+          "continuityKey": "water_drop",
+          "color": "#38BDF8",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "synonym",
+            "score": 10.0,
+            "reasons": [
+              "matched 'water' (synonym)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_molecule_o2",
+          "assetId": "molecule_o2",
+          "category": "science",
+          "label": "Oxygen Gas (O₂)",
+          "groupId": null,
+          "continuityKey": "molecule_o2",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              2.85,
+              -0.902,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.935,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'biology_photosynthesis'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_molecule_co2",
+            "obj_atom_c",
+            "obj_atom_o",
+            "obj_plant",
+            "obj_roots",
+            "obj_sun",
+            "obj_water_drop",
+            "obj_molecule_o2"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Balanced Equation. Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.35,
+          "text": "Balanced Equation. Plants absorb sunlight, water through roots, and CO₂ from air to produce glucose and release oxygen.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "biology_photosynthesis",
+        "stepIndex": 5,
+        "stepRole": "summary"
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sun",
+      "relation": "shines_onto",
+      "target": "plant",
+      "description": "Sunlight reaches the plant leaves."
+    },
+    {
+      "source": "water_drop",
+      "relation": "enters",
+      "target": "roots",
+      "description": "Water enters through the roots."
+    },
+    {
+      "source": "molecule_co2",
+      "relation": "absorbed_by",
+      "target": "leaf",
+      "description": "Carbon dioxide enters the leaves."
+    },
+    {
+      "source": "leaf",
+      "relation": "releases",
+      "target": "molecule_o2",
+      "description": "Oxygen is released from the plant."
+    },
+    {
+      "source": "child",
+      "relation": "plants",
+      "target": "seed",
+      "description": "Child plants a seed in soil."
+    },
+    {
+      "source": "watering_can",
+      "relation": "waters",
+      "target": "sprout",
+      "description": "Water helps the seed sprout and grow."
+    },
+    {
+      "source": "sprout",
+      "relation": "grows_into",
+      "target": "tree",
+      "description": "Sprout grows into a full tree."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "simplified",
+    "checks": [
+      {
+        "id": "model_fidelity_notice",
+        "passed": true,
+        "fidelity": "simplified",
+        "message": "Overall schematic of light-driven photosynthesis; omits multi-step Calvin cycle intermediates."
+      },
+      {
+        "id": "photosynthesis_stoichiometry",
+        "passed": true,
+        "fidelity": "exact",
+        "message": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ atom counts verified ({'C': 6, 'H': 12, 'O': 18})"
+      }
+    ],
+    "warnings": [
+      "Approximation notice: Overall schematic of light-driven photosynthesis; omits multi-step Calvin cycle intermediates."
+    ],
+    "approximations": [
+      "Overall schematic of light-driven photosynthesis; omits multi-step Calvin cycle intermediates."
+    ],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

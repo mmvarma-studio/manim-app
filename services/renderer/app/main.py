@@ -12,7 +12,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from .api.ecosystem_routes import router as ecosystem_router
 from .api.routes import router as api_router
+from .core.fingerprint import CODE_FINGERPRINT
 from .factory import is_latex_available
 from .job_store import JobStore
 from .scene_ir import SAFE_ID_RE, SceneIR
@@ -24,6 +26,7 @@ app = FastAPI(
     description="Deterministic, strictly no-AI Manim CE + FFmpeg rendering service.",
 )
 app.include_router(api_router)
+app.include_router(ecosystem_router)
 
 allowed_origins = [
     o.strip()
@@ -78,6 +81,7 @@ def health() -> dict[str, object]:
     return {
         "status": "ok",
         "service": "manim-renderer",
+        "codeFingerprint": CODE_FINGERPRINT,
         "latexAvailable": is_latex_available(),
         "ffmpegAvailable": bool(shutil.which("ffmpeg")),
         "ffprobeAvailable": bool(shutil.which("ffprobe")),

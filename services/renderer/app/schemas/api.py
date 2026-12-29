@@ -35,6 +35,8 @@ class GenerateRequest(BaseModel):
     projectId: str | None = Field(default=None, max_length=64)
     jobId: str | None = Field(default=None, max_length=64)
     style: Literal["default", "educational", "general", "minimal"] = "educational"
+    theme: Literal["light", "dark_3b1b"] = "light"
+    includeAudio: bool = False
     resolution: Literal["480p", "720p", "1080p"] = "480p"
     fps: int = Field(default=15, ge=15, le=30)
     quality: Literal["draft", "standard", "high"] = "draft"

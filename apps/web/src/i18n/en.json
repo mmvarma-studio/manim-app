@@ -1,0 +1,44 @@
+{
+  "appName": "Universal Animation Studio",
+  "badgeNoAi": "Zero-AI",
+  "nav": {
+    "studio": "Studio",
+    "projects": "Projects",
+    "library": "Library",
+    "batch": "Batch",
+    "performance": "Performance",
+    "plugins": "Plugins",
+    "learning": "Learning",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "export": "Export",
+    "import": "Import",
+    "preview": "Preview",
+    "render": "Render Video",
+    "search": "Search...",
+    "undo": "Undo",
+    "redo": "Redo",
+    "beginner": "Beginner",
+    "advanced": "Advanced",
+    "language": "Language",
+    "offlineReady": "Offline Deterministic Engine",
+    "lockWebsite": "Lock Website",
+    "online": "Renderer Online",
+    "offline": "Renderer Offline"
+  },
+  "studio": {
+    "promptPlaceholder": "Describe any topic, math problem, physics scenario, biology process, or story...",
+    "planScene": "Plan Scene DSL v2",
+    "storyboard": "Storyboard",
+    "sceneEditor": "Scene Editor",
+    "characterEditor": "Characters",
+    "timeline": "Timeline",
+    "audioStudio": "Audio & Narration",
+    "codeInspector": "Advanced Code & DSL"
+  }
+}

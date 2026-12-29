@@ -1,0 +1,1234 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Gravity & Free Fall",
+  "prompt": "Explain gravity by showing an object falling toward Earth. Demonstrate the direction of gravitational force.",
+  "language": "en",
+  "subject": "physics",
+  "conceptId": "physics_gravity_fall",
+  "style": "physics_viz",
+  "defaultEnvironment": "outdoor",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "What Is Gravity?",
+      "description": "Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "engine": "manim",
+      "templateKind": "physics_gravity_fall_introduction",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_earth",
+          "assetId": "earth",
+          "category": "astronomy",
+          "label": "Earth",
+          "groupId": null,
+          "continuityKey": "earth",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'earth' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_apple",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": null,
+          "continuityKey": "apple",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_earth",
+            "obj_apple",
+            "obj_ball"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "What Is Gravity?. Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "What Is Gravity?. Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_gravity_fall",
+        "stepIndex": 0,
+        "stepRole": "introduction"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Object Above Earth",
+      "description": "Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "engine": "manim",
+      "templateKind": "physics_gravity_fall_setup",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_earth",
+          "assetId": "earth",
+          "category": "astronomy",
+          "label": "Earth",
+          "groupId": null,
+          "continuityKey": "earth",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'earth' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_apple",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": null,
+          "continuityKey": "apple",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_earth",
+            "obj_apple",
+            "obj_ball"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Object Above Earth",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.45,
+          "text": "Object Above Earth",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_gravity_fall",
+        "stepIndex": 1,
+        "stepRole": "setup"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Falling With Force Vector",
+      "description": "Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "engine": "manim",
+      "templateKind": "physics_gravity_fall_demonstration",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_earth",
+          "assetId": "earth",
+          "category": "astronomy",
+          "label": "Earth",
+          "groupId": null,
+          "continuityKey": "earth",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'earth' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_apple",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": null,
+          "continuityKey": "apple",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_earth",
+            "obj_apple",
+            "obj_ball"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s3_demonstration_fall",
+          "type": "physics_fall",
+          "targetId": "obj_earth",
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "gravity": 9.8,
+            "groundY": -1.6
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Falling With Force Vector",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.25,
+          "text": "Falling With Force Vector",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_gravity_fall",
+        "stepIndex": 2,
+        "stepRole": "demonstration"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "Quadratic Spacing & Speed",
+      "description": "Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "engine": "manim",
+      "templateKind": "physics_gravity_fall_step_by_step",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.0,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_earth",
+          "assetId": "earth",
+          "category": "astronomy",
+          "label": "Earth",
+          "groupId": null,
+          "continuityKey": "earth",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'earth' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_apple",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": null,
+          "continuityKey": "apple",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_earth",
+            "obj_apple",
+            "obj_ball"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s4_step_by_step_fall",
+          "type": "physics_fall",
+          "targetId": "obj_earth",
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.8,
+          "easing": "smooth",
+          "params": {
+            "gravity": 9.8,
+            "groundY": -1.6
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Quadratic Spacing & Speed",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.85,
+          "text": "Quadratic Spacing & Speed",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_gravity_fall",
+        "stepIndex": 3,
+        "stepRole": "step_by_step"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "Direction Toward Center",
+      "description": "Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "engine": "manim",
+      "templateKind": "physics_gravity_fall_result",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.6,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_earth",
+          "assetId": "earth",
+          "category": "astronomy",
+          "label": "Earth",
+          "groupId": null,
+          "continuityKey": "earth",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'earth' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_apple",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": null,
+          "continuityKey": "apple",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_earth",
+            "obj_apple",
+            "obj_ball"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Direction Toward Center: F = mg, y(t) = y₀ - ½gt²",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.45,
+          "text": "Direction Toward Center: F = mg, y(t) = y₀ - ½gt²",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_gravity_fall",
+        "stepIndex": 4,
+        "stepRole": "result"
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Summary",
+      "description": "Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "engine": "manim",
+      "templateKind": "physics_gravity_fall_summary",
+      "environment": "outdoor",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.2,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_earth",
+          "assetId": "earth",
+          "category": "astronomy",
+          "label": "Earth",
+          "groupId": null,
+          "continuityKey": "earth",
+          "color": "#2563EB",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.4,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'earth' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_apple",
+          "assetId": "apple",
+          "category": "fruits",
+          "label": "Apple",
+          "groupId": null,
+          "continuityKey": "apple",
+          "color": "#EF4444",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.765,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              1.9,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "concept_default",
+            "score": 8.0,
+            "reasons": [
+              "required by concept 'physics_gravity_fall'"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_earth",
+            "obj_apple",
+            "obj_ball"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Summary. Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.05,
+          "text": "Summary. Earth attracts objects downward along the gravitational force vector F = mg with acceleration g ≈ 9.8 m/s².",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_gravity_fall",
+        "stepIndex": 5,
+        "stepRole": "summary"
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "ball",
+      "relation": "pulled_by_gravity_toward",
+      "target": "earth",
+      "description": "ball falls toward Earth due to gravity."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "simplified",
+    "checks": [
+      {
+        "id": "model_fidelity_notice",
+        "passed": true,
+        "fidelity": "simplified",
+        "message": "Assumes uniform near-surface gravity (g = 9.8 m/s²) and negligible air resistance for visual clarity."
+      },
+      {
+        "id": "gravity_constant_verified",
+        "passed": true,
+        "fidelity": "simplified",
+        "message": "Downward free-fall uses g = 9.81 m/s² (air resistance neglected)."
+      }
+    ],
+    "warnings": [
+      "Approximation notice: Assumes uniform near-surface gravity (g = 9.8 m/s²) and negligible air resistance for visual clarity."
+    ],
+    "approximations": [
+      "Assumes uniform near-surface gravity (g = 9.8 m/s²) and negligible air resistance for visual clarity."
+    ],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

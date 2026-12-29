@@ -4,6 +4,9 @@ import {
   isSecureRequest,
   verifySameOriginCsrf,
 } from "@manim-app/auth/site-access";
+import type { Database } from "@manim-app/db";
+import { rendererConfig } from "@manim-app/db/schema/renderer-config";
+import { eq } from "drizzle-orm";
 
 import { ENV } from "./env.server";
 import {
@@ -41,6 +44,30 @@ export function getRendererConfig(): ApiContext["renderer"] {
   };
 }
 
+export async function resolveRendererConfig(db: Database): Promise<ApiContext["renderer"]> {
+  const base = getRendererConfig();
+  if (base.backend !== "local") {
+    return base;
+  }
+  try {
+    const [row] = await db
+      .select({ url: rendererConfig.url })
+      .from(rendererConfig)
+      .where(eq(rendererConfig.id, "default"))
+      .limit(1);
+    const dynamicUrl = row?.url?.trim();
+    if (dynamicUrl) {
+      return {
+        ...base,
+        baseUrl: dynamicUrl,
+      };
+    }
+  } catch {
+    // Fall back to static env URL if table is not yet initialized.
+  }
+  return base;
+}
+
 export async function createContext({
   req,
   setCookie,
@@ -65,7 +92,7 @@ export async function createContext({
   return {
     db,
     session,
-    renderer: getRendererConfig(),
+    renderer: await resolveRendererConfig(db),
     siteAccess: {
       valid: Boolean(gateSession),
       sessionId: gateSession?.id ?? null,

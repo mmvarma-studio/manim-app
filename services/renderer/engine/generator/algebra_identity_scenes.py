@@ -503,15 +503,27 @@ def _scene_garden_app(scene: Any, ps: ParsedScene) -> None:
         font_size=21,
     )
 
-    # Subtle architectural accents inside each garden section
+    # Subtle contextual SVG accents inside each garden section (kept clear of labels)
+    from engine.object_registry.svg_loader import load_contextual_icon
+
     accents = VGroup()
-    # Flowers placed cleanly near top & bottom borders (never overlapping text)
-    r2 = data["r2"]
-    for dx in (-0.34, 0.0, 0.34):
-        for dy in (-0.82, 0.82):
-            accents.add(Dot(r2.get_center() + np.array([dx, dy, 0]), radius=0.065, color="#FEF08A"))
+    r1, r2, r3, r4 = data["r1"], data["r2"], data["r3"], data["r4"]
+    # Flowers tucked cleanly near top & bottom borders of Flower Bed
+    for dy in (-0.82, 0.82):
+        fl = load_contextual_icon("flower", height=0.34)
+        if fl is not None:
+            accents.add(fl.move_to(r2.get_center() + np.array([0.0, dy, 0])))
+        else:
+            accents.add(Dot(r2.get_center() + np.array([0.0, dy, 0]), radius=0.065, color="#FEF08A"))
+    # Small tree icon in top-left corner of Main Garden
+    tr = load_contextual_icon("tree", height=0.46)
+    if tr is not None:
+        accents.add(tr.move_to(r1.get_corner(np.array([-1, 1, 0])) + np.array([0.34, -0.34, 0])))
+    # Leaf accent in Corner Plot
+    lf = load_contextual_icon("leaf", height=0.28)
+    if lf is not None:
+        accents.add(lf.move_to(r4.get_corner(np.array([1, -1, 0])) + np.array([-0.24, 0.24, 0])))
     # Grass blades tucked neatly along the bottom margin below the label
-    r3 = data["r3"]
     for dx in (-0.75, -0.38, 0.0, 0.38, 0.75):
         accents.add(Line(r3.get_center() + np.array([dx, -0.58, 0]), r3.get_center() + np.array([dx + 0.07, -0.44, 0]), color="#BBF7D0", stroke_width=2.0))
     # Outer fence border
@@ -558,10 +570,13 @@ def _scene_recap(scene: Any, ps: ParsedScene) -> None:
         run_time=0.65,
     )
 
+    from engine.actions.choreography import animate_sparkle_burst
+
     banner = _eq_box("(a + b)²  =  a²  +  2ab  +  b²", accent=COLOR_B2, font_size=38).move_to(np.array([0, -1.28, 0]))
     tagline = Text("One big square. Four smaller areas. One powerful algebraic identity!", font_size=21, color=MUTED, weight="BOLD").move_to(np.array([0, -1.96, 0]))
     scene.play(FadeIn(banner, scale=0.92), FadeIn(tagline), run_time=0.75)
-    scene.wait(2.4)
+    animate_sparkle_burst(scene, (0.0, -1.28), color=COLOR_B2, radius=1.2, run_time=0.42)
+    scene.wait(2.2)
 
 
 def play_algebra_identity_scene(scene: Any, ps: ParsedScene) -> bool:

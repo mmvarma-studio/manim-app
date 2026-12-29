@@ -1,0 +1,1028 @@
+{
+  "dslVersion": "2.0",
+  "projectId": null,
+  "title": "Motion, Velocity, Acceleration & Collision",
+  "prompt": "Show a car moving toward a ball. Explain position, velocity, acceleration and collision using appropriate visual movement.",
+  "language": "en",
+  "subject": "physics",
+  "conceptId": "physics_kinematics_collision",
+  "style": "physics_viz",
+  "defaultEnvironment": "road",
+  "exportProfile": {
+    "format": "mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "fps": 15,
+    "aspect": "landscape",
+    "bitrateKbps": 6000,
+    "quality": "high",
+    "includeAudio": true,
+    "burnSubtitles": false
+  },
+  "scenes": [
+    {
+      "id": "s1_introduction",
+      "role": "introduction",
+      "title": "Kinematics Overview",
+      "description": "Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "engine": "manim",
+      "templateKind": "physics_kinematics_collision_introduction",
+      "environment": "road",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'ball' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_car",
+          "assetId": "car",
+          "category": "vehicles",
+          "label": "Car",
+          "groupId": null,
+          "continuityKey": "car",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'car' (explicit)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_introduction_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_ball",
+            "obj_car"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Kinematics Overview. Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s1_introduction_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "Kinematics Overview. Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s1_introduction_sfx",
+          "kind": "sfx",
+          "assetId": "pop",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_kinematics_collision",
+        "stepIndex": 0,
+        "stepRole": "introduction",
+        "collisionCheck": {
+          "mCar": 1200.0,
+          "vCar0": 4.0,
+          "mBall": 2.0,
+          "vBall0": 0.0,
+          "pBefore": 4800.0,
+          "pAfter": 4800.0
+        }
+      },
+      "chartData": null
+    },
+    {
+      "id": "s2_setup",
+      "role": "setup",
+      "title": "Initial Position x₀",
+      "description": "Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "engine": "manim",
+      "templateKind": "physics_kinematics_collision_setup",
+      "environment": "road",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'ball' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_car",
+          "assetId": "car",
+          "category": "vehicles",
+          "label": "Car",
+          "groupId": null,
+          "continuityKey": "car",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'car' (explicit)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_setup_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_ball",
+            "obj_car"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Initial Position x₀",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s2_setup_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "Initial Position x₀",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s2_setup_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_kinematics_collision",
+        "stepIndex": 1,
+        "stepRole": "setup",
+        "collisionCheck": {
+          "mCar": 1200.0,
+          "vCar0": 4.0,
+          "mBall": 2.0,
+          "vBall0": 0.0,
+          "pBefore": 4800.0,
+          "pAfter": 4800.0
+        }
+      },
+      "chartData": null
+    },
+    {
+      "id": "s3_demonstration",
+      "role": "demonstration",
+      "title": "Velocity & Acceleration",
+      "description": "Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "engine": "manim",
+      "templateKind": "physics_kinematics_collision_demonstration",
+      "environment": "road",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.5,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'ball' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_car",
+          "assetId": "car",
+          "category": "vehicles",
+          "label": "Car",
+          "groupId": null,
+          "continuityKey": "car",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'car' (explicit)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_demonstration_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_ball",
+            "obj_car"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        },
+        {
+          "id": "s3_demonstration_kin",
+          "type": "physics_kinematics",
+          "targetId": "obj_ball",
+          "targetIds": [],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 2.2,
+          "easing": "smooth",
+          "params": {
+            "velocity": 2.6,
+            "acceleration": 0.6
+          }
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Velocity & Acceleration",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s3_demonstration_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.35,
+          "text": "Velocity & Acceleration",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s3_demonstration_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_kinematics_collision",
+        "stepIndex": 2,
+        "stepRole": "demonstration",
+        "collisionCheck": {
+          "mCar": 1200.0,
+          "vCar0": 4.0,
+          "mBall": 2.0,
+          "vBall0": 0.0,
+          "pBefore": 4800.0,
+          "pAfter": 4800.0
+        }
+      },
+      "chartData": null
+    },
+    {
+      "id": "s4_step_by_step",
+      "role": "step_by_step",
+      "title": "Collision & Momentum",
+      "description": "Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "engine": "manim",
+      "templateKind": "physics_kinematics_collision_step_by_step",
+      "environment": "road",
+      "customBackgroundAssetId": null,
+      "durationSec": 3.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'ball' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_car",
+          "assetId": "car",
+          "category": "vehicles",
+          "label": "Car",
+          "groupId": null,
+          "continuityKey": "car",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'car' (explicit)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_step_by_step_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_ball",
+            "obj_car"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Collision & Momentum",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s4_step_by_step_sub_1",
+          "startSec": 0.1,
+          "endSec": 3.25,
+          "text": "Collision & Momentum",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s4_step_by_step_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_kinematics_collision",
+        "stepIndex": 3,
+        "stepRole": "step_by_step",
+        "collisionCheck": {
+          "mCar": 1200.0,
+          "vCar0": 4.0,
+          "mBall": 2.0,
+          "vBall0": 0.0,
+          "pBefore": 4800.0,
+          "pAfter": 4800.0
+        }
+      },
+      "chartData": null
+    },
+    {
+      "id": "s5_result",
+      "role": "result",
+      "title": "After-Impact Motion",
+      "description": "Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "engine": "manim",
+      "templateKind": "physics_kinematics_collision_result",
+      "environment": "road",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.8,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'ball' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_car",
+          "assetId": "car",
+          "category": "vehicles",
+          "label": "Car",
+          "groupId": null,
+          "continuityKey": "car",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'car' (explicit)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s5_result_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_ball",
+            "obj_car"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "After-Impact Motion: v = dx/dt, a = dv/dt, p = mv",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s5_result_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.65,
+          "text": "After-Impact Motion: v = dx/dt, a = dv/dt, p = mv",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s5_result_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_kinematics_collision",
+        "stepIndex": 4,
+        "stepRole": "result",
+        "collisionCheck": {
+          "mCar": 1200.0,
+          "vCar0": 4.0,
+          "mBall": 2.0,
+          "vBall0": 0.0,
+          "pBefore": 4800.0,
+          "pAfter": 4800.0
+        }
+      },
+      "chartData": null
+    },
+    {
+      "id": "s6_summary",
+      "role": "summary",
+      "title": "Summary & Assumptions",
+      "description": "Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "engine": "manim",
+      "templateKind": "physics_kinematics_collision_summary",
+      "environment": "road",
+      "customBackgroundAssetId": null,
+      "durationSec": 2.4,
+      "transitionOut": "fade",
+      "transitionDurationSec": 0.45,
+      "objects": [
+        {
+          "id": "obj_ball",
+          "assetId": "ball",
+          "category": "everyday",
+          "label": "Ball",
+          "groupId": null,
+          "continuityKey": "ball",
+          "color": "#F97316",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              -0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 0.75,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'ball' (explicit)"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "id": "obj_car",
+          "assetId": "car",
+          "category": "vehicles",
+          "label": "Car",
+          "groupId": null,
+          "continuityKey": "car",
+          "color": "#3B82F6",
+          "fillOpacity": 0.85,
+          "strokeColor": null,
+          "strokeWidth": 2.0,
+          "text": null,
+          "latex": null,
+          "fontFamily": null,
+          "fontSize": null,
+          "rig": null,
+          "physics": null,
+          "transform": {
+            "position": [
+              0.95,
+              0.0,
+              0.0
+            ],
+            "rotationDeg": 0.0,
+            "scale": 1.36,
+            "opacity": 1.0,
+            "zIndex": 10
+          },
+          "keyframes": [],
+          "visibleFromSec": 0.0,
+          "visibleUntilSec": null,
+          "provenance": {
+            "source": "explicit",
+            "score": 10.0,
+            "reasons": [
+              "matched 'car' (explicit)"
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "s6_summary_act1",
+          "type": "create",
+          "targetId": null,
+          "targetIds": [
+            "obj_ball",
+            "obj_car"
+          ],
+          "targetObjectId": null,
+          "startSec": 0.0,
+          "durationSec": 1.0,
+          "easing": "smooth",
+          "params": {}
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "keyframes": []
+      },
+      "narration": "Summary & Assumptions. Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+      "dialogue": [],
+      "subtitles": [
+        {
+          "id": "s6_summary_sub_1",
+          "startSec": 0.1,
+          "endSec": 2.25,
+          "text": "Summary & Assumptions. Deterministic 1D kinematics track showing position x(t), velocity v(t), acceleration a(t), and elastic collision momentum exchange.",
+          "language": "en",
+          "speaker": null
+        }
+      ],
+      "audioCues": [
+        {
+          "id": "s6_summary_sfx",
+          "kind": "sfx",
+          "assetId": "whoosh",
+          "startSec": 0.1,
+          "durationSec": null,
+          "trimStartSec": 0.0,
+          "trimEndSec": null,
+          "volume": 0.45,
+          "fadeInSec": 0.0,
+          "fadeOutSec": 0.0,
+          "loop": false,
+          "text": null
+        }
+      ],
+      "markers": [],
+      "mathData": {
+        "conceptId": "physics_kinematics_collision",
+        "stepIndex": 5,
+        "stepRole": "summary",
+        "collisionCheck": {
+          "mCar": 1200.0,
+          "vCar0": 4.0,
+          "mBall": 2.0,
+          "vBall0": 0.0,
+          "pBefore": 4800.0,
+          "pAfter": 4800.0
+        }
+      },
+      "chartData": null
+    }
+  ],
+  "relationships": [
+    {
+      "source": "car",
+      "relation": "moves_toward",
+      "target": "ball",
+      "description": "Car moves toward the ball."
+    },
+    {
+      "source": "car",
+      "relation": "collides_with",
+      "target": "ball",
+      "description": "car collides with ball."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "fidelity": "simplified",
+    "checks": [
+      {
+        "id": "model_fidelity_notice",
+        "passed": true,
+        "fidelity": "simplified",
+        "message": "Uses idealized 1D frictionless or constant-friction elastic collision with representative masses (m_car > m_ball)."
+      },
+      {
+        "id": "momentum_conservation",
+        "passed": true,
+        "fidelity": "simplified",
+        "message": "Linear momentum: p_before=4800.00, p_after=4800.00 kg·m/s"
+      }
+    ],
+    "warnings": [
+      "Approximation notice: Uses idealized 1D frictionless or constant-friction elastic collision with representative masses (m_car > m_ball)."
+    ],
+    "approximations": [
+      "Uses idealized 1D frictionless or constant-friction elastic collision with representative masses (m_car > m_ball)."
+    ],
+    "unsupportedParts": []
+  },
+  "knowledgeVersion": "1.0.0",
+  "policy": "strict_no_ai"
+}

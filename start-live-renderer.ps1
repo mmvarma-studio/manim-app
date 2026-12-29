@@ -1,7 +1,8 @@
 # Starts the local Python Manim renderer + a free Cloudflare Tunnel (trycloudflare.com),
 # updates manim-app/.env with the tunnel URL, and optionally redeploys the Cloudflare Worker.
 param(
-  [switch]$SkipDeploy
+  [switch]$SkipDeploy,
+  [switch]$ForceDeploy
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,8 +12,10 @@ $RootEnvPath = Join-Path $RootDir ".env"
 $WebEnvPath = Join-Path $RootDir "apps\web\.env"
 $InfraDir = Join-Path $RootDir "packages\infra"
 $RendererDir = Join-Path $RootDir "services\renderer"
+$PythonExe = Join-Path $RendererDir ".venv\Scripts\python.exe"
 $UvicornExe = Join-Path $RendererDir ".venv\Scripts\uvicorn.exe"
 $LogFile = Join-Path $RootDir "cloudflared-tunnel.log"
+$DefaultWorkerUrl = "https://manim-app-web-production-pcnkll6bdcqhiuqb.mmvarma.workers.dev"
 
 function Read-EnvMap([string]$Path) {
   $map = @{}
@@ -53,7 +56,7 @@ function Set-EnvKeys([string]$Path, [hashtable]$Updates) {
       $out += "$k=$($Updates[$k])"
     }
   }
-  Set-Content -Path $Path -Value $out -Encoding UTF8
+  [System.IO.File]::WriteAllLines($Path, [string[]]$out, (New-Object System.Text.UTF8Encoding($false)))
 }
 
 function Find-Cloudflared {
@@ -72,10 +75,30 @@ if (-not (Test-Path $UvicornExe)) {
   throw "Python renderer venv not found at $UvicornExe"
 }
 
-function Test-RendererAuth([string]$ApiKey) {
+function Get-RendererCodeFingerprint {
+  try {
+    $fp = & $PythonExe -m app.core.fingerprint 2>$null
+    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($fp)) {
+      return $fp.Trim()
+    }
+  } catch {}
+  return ""
+}
+
+function Test-RendererAuth([string]$ApiKey, [string]$ExpectedFingerprint) {
   try {
     $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/health" -TimeoutSec 2 -UseBasicParsing -ErrorAction Stop
     if ($resp.StatusCode -ne 200) { return "offline" }
+    if (-not [string]::IsNullOrWhiteSpace($ExpectedFingerprint)) {
+      try {
+        $healthJson = $resp.Content | ConvertFrom-Json
+        if ($healthJson.codeFingerprint -ne $ExpectedFingerprint) {
+          return "stale_code"
+        }
+      } catch {
+        return "stale_code"
+      }
+    }
   } catch {
     return "offline"
   }
@@ -125,13 +148,19 @@ if (Test-Path $WebEnvPath) {
 
 Write-Host "[1/3] Checking Python Manim renderer on http://127.0.0.1:8000 ..." -ForegroundColor Cyan
 $rendererProc = $null
-$rendererState = Test-RendererAuth $apiKey
+$expectedFingerprint = Get-RendererCodeFingerprint
+$rendererState = Test-RendererAuth $apiKey $expectedFingerprint
 
 if ($rendererState -eq "ok") {
-  Write-Host "Python Manim renderer is already running on port 8000 with matching API key." -ForegroundColor Green
+  Write-Host "Python Manim renderer is already running on port 8000 with matching API key and code fingerprint ($expectedFingerprint)." -ForegroundColor Green
 } else {
-  if ($rendererState -eq "auth_mismatch") {
-    Write-Host "Existing renderer on port 8000 is missing or using a different API key. Restarting..." -ForegroundColor Yellow
+  if ($rendererState -eq "auth_mismatch" -or $rendererState -eq "stale_code") {
+    $reasonMsg = if ($rendererState -eq "stale_code") {
+      "Existing renderer on port 8000 is serving stale code. Restarting to load fingerprint $expectedFingerprint..."
+    } else {
+      "Existing renderer on port 8000 is missing or using a different API key. Restarting..."
+    }
+    Write-Host $reasonMsg -ForegroundColor Yellow
     $portPids = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue |
       Select-Object -ExpandProperty OwningProcess -Unique
     foreach ($pidToStop in $portPids) {
@@ -148,7 +177,7 @@ if ($rendererState -eq "ok") {
   $ready = $false
   for ($i = 0; $i -lt 20; $i++) {
     Start-Sleep -Milliseconds 500
-    if ((Test-RendererAuth $apiKey) -eq "ok") {
+    if ((Test-RendererAuth $apiKey $expectedFingerprint) -eq "ok") {
       $ready = $true
       break
     }
@@ -197,35 +226,63 @@ Set-EnvKeys $RootEnvPath @{
   RENDERER_API_KEY      = $apiKey
 }
 
+$workerUrl = $envMap["CLOUDFLARE_WORKER_URL"]
+if ([string]::IsNullOrWhiteSpace($workerUrl)) { $workerUrl = $DefaultWorkerUrl }
+$workerUrl = $workerUrl.TrimEnd("/")
+
 if (-not $SkipDeploy) {
-  Write-Host "[3/3] Updating Cloudflare Worker with tunnel URL ..." -ForegroundColor Cyan
-  # Load apps/web/.env first, then root .env so root overrides web defaults.
-  foreach ($p in @($WebEnvPath, $RootEnvPath)) {
-    if (Test-Path $p) {
-      $m = Read-EnvMap $p
-      foreach ($k in $m.Keys) {
-        [System.Environment]::SetEnvironmentVariable($k, $m[$k], "Process")
+  $registered = $false
+  if (-not $ForceDeploy) {
+    Write-Host "[3/3] Registering tunnel URL with Cloudflare Worker (instant sync) ..." -ForegroundColor Cyan
+    try {
+      $regBody = @{ url = $tunnelUrl } | ConvertTo-Json -Compress
+      $regResp = Invoke-RestMethod `
+        -Uri "$workerUrl/api/renderer/register" `
+        -Method Post `
+        -ContentType "application/json" `
+        -Headers @{ "X-Renderer-Api-Key" = $apiKey } `
+        -Body $regBody `
+        -TimeoutSec 10 `
+        -ErrorAction Stop
+      if ($regResp.ok) {
+        Write-Host "Registered live tunnel URL with Worker: $($regResp.url)" -ForegroundColor Green
+        $registered = $true
       }
+    } catch {
+      Write-Host "Instant registration unavailable ($($_.Exception.Message)). Falling back to Alchemy deploy..." -ForegroundColor Yellow
     }
   }
-  # Explicitly enforce live tunnel settings so apps/web/.env cannot override them.
-  $env:RENDER_BACKEND = "local"
-  $env:MANIM_SERVICE_URL = $tunnelUrl
-  $env:RENDERER_URL = $tunnelUrl
-  $env:MANIM_SERVICE_API_KEY = $apiKey
-  $env:RENDERER_API_KEY = $apiKey
-  Push-Location $InfraDir
-  try {
-    pnpm exec alchemy deploy --stage production --yes
-  } finally {
-    Pop-Location
+
+  if (-not $registered) {
+    Write-Host "[3/3] Updating Cloudflare Worker via Alchemy deploy ..." -ForegroundColor Cyan
+    # Load apps/web/.env first, then root .env so root overrides web defaults.
+    foreach ($p in @($WebEnvPath, $RootEnvPath)) {
+      if (Test-Path $p) {
+        $m = Read-EnvMap $p
+        foreach ($k in $m.Keys) {
+          [System.Environment]::SetEnvironmentVariable($k, $m[$k], "Process")
+        }
+      }
+    }
+    # Explicitly enforce live tunnel settings so apps/web/.env cannot override them.
+    $env:RENDER_BACKEND = "local"
+    $env:MANIM_SERVICE_URL = $tunnelUrl
+    $env:RENDERER_URL = $tunnelUrl
+    $env:MANIM_SERVICE_API_KEY = $apiKey
+    $env:RENDERER_API_KEY = $apiKey
+    Push-Location $InfraDir
+    try {
+      pnpm exec alchemy deploy --stage production --yes
+    } finally {
+      Pop-Location
+    }
   }
 }
 
 Write-Host ""
 Write-Host "Live renderer is running!" -ForegroundColor Green
 Write-Host "  Tunnel : $tunnelUrl"
-Write-Host "  Website: https://manim-app-web-production-pcnkll6bdcqhiuqb.mmvarma.workers.dev/studio"
+Write-Host "  Website: $workerUrl/studio"
 Write-Host "Keep this PowerShell window open while rendering videos (Ctrl+C to stop)."
 try {
   while (-not $tunnelProc.HasExited -and (-not $rendererProc -or -not $rendererProc.HasExited)) {

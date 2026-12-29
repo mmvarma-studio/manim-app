@@ -1,0 +1,10 @@
+{
+  "name": "@manim-app/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight Tauri v2 desktop wrapper + Windows NSIS .exe installer for Universal Animation Studio (no Docker, no AI).",
+  "scripts": {
+    "build:installer": "pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-windows-installer.ps1",
+    "dev:tauri": "cargo tauri dev"
+  }
+}
